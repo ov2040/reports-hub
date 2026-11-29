@@ -1,7 +1,7 @@
 {
  "repository": "ov2040/reports-hub",
- "last_run": "2026-11-29T20:43:17Z",
- "finished": "2026-11-29T20:46:52Z",
+ "last_run": "2026-11-29T22:55:02Z",
+ "finished": "2026-11-29T22:59:32Z",
  "harvest_method": "api-replay",
  "endpoints": [],
  "publications": 1881,
