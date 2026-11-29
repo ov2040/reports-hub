@@ -67,7 +67,6 @@
   function renderStatus() {
     const s = state.status, el = $("#run-status");
     const repo = s.repository || guessRepo();
-    $("#repo-link").href = `https://github.com/${repo}`;
     if (!s.last_run) { el.className = "run warn"; el.innerHTML = `<span class="dot"></span><span>لم يكتمل أول تشغيل بعد</span>`; return; }
     const ok = s.harvest_ok && s.nsdp_ok > 0;
     const ageH = (Date.now() - new Date(s.finished || s.last_run).getTime()) / 36e5, stale = ageH > 8;
@@ -77,7 +76,7 @@
     el.title = stale ? "تأخر الفحص الدوري أكثر من 8 ساعات؛ تحقق من سجل التشغيل" : "يُفحص موقع المركز كل ساعة خلال الدوام وكل 4 ساعات في غيره";
     const b = $("#banner");
     if (!s.harvest_ok) {
-      b.innerHTML = `<div class="banner warn"><b>تعذّرت قراءة قائمة الإصدارات في آخر تشغيل.</b> تُعرض آخر بيانات محفوظة. تفاصيل التشغيل في <a href="https://github.com/${esc(repo)}/actions">سجل التشغيل</a>.</div>`;
+      b.innerHTML = `<div class="banner warn"><b>تعذّرت قراءة قائمة الإصدارات في آخر تشغيل.</b> تُعرض آخر بيانات محفوظة.</div>`;
     } else if (s.baseline_run) {
       b.innerHTML = `<div class="banner info"><b>بدأ الرصد ${esc(dateTxt(s.monitoring_since))}.</b> كل إصدار سُجّل الآن كنسخة أولى (v1). التعديلات اللاحقة تُرصد من هذا التاريخ، ويظهر التاريخ السابق في «استُبدل بعد النشر».</div>`;
     }
@@ -359,9 +358,8 @@
     const repo = state.status.repository || guessRepo();
     const feed = new URL("data/feed.xml", location.href).href;
     $("#subscribe").innerHTML = `
-      <li>ادخل <a href="https://github.com/${esc(repo)}">المستودع على GitHub</a> بحسابك.</li>
-      <li>اضغط <b>Watch</b> ثم <b>Custom</b> وفعّل <b>Issues</b>. يصلك كل تنبيه على بريدك.</li>
-      <li>أو تابع <a href="https://github.com/${esc(repo)}/issues">صفحة التنبيهات</a> مباشرة، أو اشترك في <a href="${esc(feed)}">خلاصة RSS</a>.</li>
+      <li>تُعرض التنبيهات في هذه الصفحة أولاً بأول.</li>
+      <li>للمتابعة من تطبيق أخبار، اشترك في <a href="${esc(feed)}">خلاصة RSS</a>.</li>
       <li>يعمل الرصد تلقائياً مرتين يومياً (نحو 6 صباحاً و2 ظهراً بتوقيت مسقط).</li>`;
     $("#legend").innerHTML = Object.entries(EV).map(([k, v]) => `<li>${chip(v[0], v[1])}<span class="small">${esc(v[2])}</span></li>`).join("");
     const types = [...new Set(state.events.map((e) => e.type))];
