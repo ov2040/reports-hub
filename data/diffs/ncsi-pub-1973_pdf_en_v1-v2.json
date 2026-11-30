@@ -1,0 +1,63 @@
+{
+ "kind": "pdf",
+ "pages_old": 36,
+ "pages_new": 36,
+ "changed_cells": 0,
+ "added_rows": 2,
+ "removed_rows": 2,
+ "tables": [
+  {
+   "table": null,
+   "title": null,
+   "page": 10,
+   "changes": [
+    {
+     "row": "compared to Q1 compared to Q1",
+     "col": null,
+     "old": "2026 2025 2026 2026",
+     "new": null,
+     "page": 10,
+     "removed": true
+    },
+    {
+     "row": "compared to Q2 compared to Q1",
+     "col": null,
+     "old": null,
+     "new": "2026 2025 2026 2026",
+     "page": 10,
+     "added": true
+    },
+    {
+     "row": "للواردات في الربع الثاني",
+     "col": null,
+     "old": null,
+     "new": "11.7% 2.0%",
+     "page": 10,
+     "added": true
+    },
+    {
+     "row": "للواردات في الربع الثاني 6202م",
+     "col": null,
+     "old": "11.7% 2.0%",
+     "new": null,
+     "page": 10,
+     "removed": true
+    }
+   ],
+   "n": 4
+  }
+ ],
+ "text_pages": [
+  33
+ ],
+ "summary_ar": "صفوف أُضيفت: 2؛ صفوف حُذفت: 2؛ تغيّر نص في الصفحات 33.",
+ "id": "ncsi-pub-1973",
+ "slot": "pdf_en",
+ "from_v": 1,
+ "to_v": 2,
+ "title_ar": "النشرة الإحصائية الشهرية : نوفمبر 2026",
+ "title_en": "Monthly Statistical Bulletin :November 2026",
+ "old_url": "https://github.com/horizons2016/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf",
+ "new_url": "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1796027222.pdf",
+ "at": "2026-11-30T09:05:24Z"
+}

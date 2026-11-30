@@ -1,4 +1,57 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-11-19T10:36:29Z</updated><entry><title>[إصدار جديد] النشرة الإحصائية الشهرية : نوفمبر 2026</title><link href="https://github.com/horizons2016/reports-hub/issues/5"/><id>ncsi-pub-1973:2026-11-19T10:36:29Z:all:new</id><updated>2026-11-19T10:36:29Z</updated><content type="text">**إصدار جديد**
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-11-30T09:05:24Z</updated><entry><title>[ملف أُضيف لإصدار قائم] النشرة الإحصائية الشهرية : نوفمبر 2026 — Excel عربي (v1)</title><link href="https://github.com/ov2040/reports-hub/issues/9"/><id>ncsi-pub-1973:2026-11-30T09:05:24Z:xls_ar:file_added</id><updated>2026-11-30T09:05:24Z</updated><content type="text">**ملف أُضيف لإصدار قائم**
+
+- العنوان: النشرة الإحصائية الشهرية : نوفمبر 2026
+- Title: Monthly Statistical Bulletin :November 2026
+- الملف: Excel عربي
+- وقت الرفع لدى المركز (UTC): 2026-11-30T08:16:34Z
+- الرابط: https://api.ncsi.gov.om/uploads/xls/monthly_statistical_bulletin__november_2026_ar_1796026594.xlsx
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[ملف أُضيف لإصدار قائم] النشرة الإحصائية الشهرية : نوفمبر 2026 — Excel إنجليزي (v1)</title><link href="https://github.com/ov2040/reports-hub/issues/8"/><id>ncsi-pub-1973:2026-11-30T09:05:24Z:xls_en:file_added</id><updated>2026-11-30T09:05:24Z</updated><content type="text">**ملف أُضيف لإصدار قائم**
+
+- العنوان: النشرة الإحصائية الشهرية : نوفمبر 2026
+- Title: Monthly Statistical Bulletin :November 2026
+- الملف: Excel إنجليزي
+- وقت الرفع لدى المركز (UTC): 2026-11-30T08:16:34Z
+- الرابط: https://api.ncsi.gov.om/uploads/xls/monthly_statistical_bulletin__november_2026_1796026594.xlsx
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[ملف أُضيف لإصدار قائم] النشرة الإحصائية الشهرية : نوفمبر 2026 — PDF عربي (v1)</title><link href="https://github.com/ov2040/reports-hub/issues/7"/><id>ncsi-pub-1973:2026-11-30T09:05:24Z:pdf_ar:file_added</id><updated>2026-11-30T09:05:24Z</updated><content type="text">**ملف أُضيف لإصدار قائم**
+
+- العنوان: النشرة الإحصائية الشهرية : نوفمبر 2026
+- Title: Monthly Statistical Bulletin :November 2026
+- الملف: PDF عربي
+- وقت الرفع لدى المركز (UTC): 2026-11-30T08:27:02Z
+- الرابط: https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_ar_1796027222.pdf
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[تعديل: المحتوى تغيّر] النشرة الإحصائية الشهرية : نوفمبر 2026 — PDF إنجليزي (v2)</title><link href="https://github.com/ov2040/reports-hub/issues/6"/><id>ncsi-pub-1973:2026-11-30T09:05:24Z:pdf_en:revision</id><updated>2026-11-30T09:05:24Z</updated><content type="text">**تعديل: المحتوى تغيّر**
+
+- العنوان: النشرة الإحصائية الشهرية : نوفمبر 2026
+- Title: Monthly Statistical Bulletin :November 2026
+- الملف: PDF إنجليزي
+- وقت الرفع لدى المركز (UTC): 2026-11-30T08:27:02Z
+- الرابط: https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1796027222.pdf
+
+**النسخة السابقة v1** (رُفعت 2026-11-19T09:49:16Z)
+- https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1795081756.pdf
+- نسخة مؤرشفة: https://github.com/horizons2016/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf
+
+**ماذا تغيّر:** صفوف أُضيفت: 2؛ صفوف حُذفت: 2؛ تغيّر نص في الصفحات 33.
+- **صفحة 10:** تغييرات: 4
+  - صف حُذف: compared to Q1 compared to Q1: 2026 2025 2026 2026
+  - صف جديد: compared to Q2 compared to Q1: 2026 2025 2026 2026
+  - صف جديد: للواردات في الربع الثاني: 11.7% 2.0%
+  - صف حُذف: للواردات في الربع الثاني 6202م: 11.7% 2.0%
+
+التفاصيل الكاملة: https://ov2040.github.io/reports-hub/#revisions
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[إصدار جديد] النشرة الإحصائية الشهرية : نوفمبر 2026</title><link href="https://github.com/horizons2016/reports-hub/issues/5"/><id>ncsi-pub-1973:2026-11-19T10:36:29Z:all:new</id><updated>2026-11-19T10:36:29Z</updated><content type="text">**إصدار جديد**
 
 - العنوان: النشرة الإحصائية الشهرية : نوفمبر 2026
 - Title: Monthly Statistical Bulletin :November 2026
