@@ -1,4 +1,67 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-11-30T09:05:24Z</updated><entry><title>[ملف أُضيف لإصدار قائم] النشرة الإحصائية الشهرية : نوفمبر 2026 — Excel عربي (v1)</title><link href="https://github.com/ov2040/reports-hub/issues/9"/><id>ncsi-pub-1973:2026-11-30T09:05:24Z:xls_ar:file_added</id><updated>2026-11-30T09:05:24Z</updated><content type="text">**ملف أُضيف لإصدار قائم**
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-01T21:40:15Z</updated><entry><title>[بيانات SDMX: فترة جديدة] مسح البنك المركزي</title><link href="https://github.com/ov2040/reports-hub/issues/16"/><id>nsdp-CentralBankSurvey:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: مسح البنك المركزي
+- Title: Central Bank Survey
+- الرابط: https://nsdp.ncsi.gov.om/.%5CCentralBankSurvey.xml
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] مسح شركات الإيداع (تفصيلي)</title><link href="https://github.com/ov2040/reports-hub/issues/15"/><id>nsdp-DepositoryCorporationsDetailed:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: مسح شركات الإيداع (تفصيلي)
+- Title: Depository Corporations Survey (detailed)
+- الرابط: https://nsdp.ncsi.gov.om/.%5CDepositoryCorporationsSurveydetailedpresentationOman.XML
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] مسح شركات الإيداع</title><link href="https://github.com/ov2040/reports-hub/issues/14"/><id>nsdp-DepositoryCorporationsSurvey:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: مسح شركات الإيداع
+- Title: Depository Corporations Survey
+- الرابط: https://nsdp.ncsi.gov.om/.%5CDepositoryCorporationsSurvey.xml
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] أسعار الفائدة</title><link href="https://github.com/ov2040/reports-hub/issues/13"/><id>nsdp-InterestRates:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: أسعار الفائدة
+- Title: Interest Rates
+- الرابط: https://nsdp.ncsi.gov.om/.%5CInterestRates.xml
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] أسعار الصرف</title><link href="https://github.com/ov2040/reports-hub/issues/12"/><id>nsdp-ExchangeRates:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: أسعار الصرف
+- Title: Exchange Rates
+- الرابط: https://nsdp.ncsi.gov.om/.%5CExchangeRates.xml
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] الأصول الاحتياطية الرسمية</title><link href="https://github.com/ov2040/reports-hub/issues/11"/><id>nsdp-OfficialReserveAssets:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: الأصول الاحتياطية الرسمية
+- Title: Official Reserve Assets
+- الرابط: https://nsdp.ncsi.gov.om/.%5COfficialReserveAssets.xml
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] الرقم القياسي لأسعار المستهلكين</title><link href="https://github.com/ov2040/reports-hub/issues/10"/><id>nsdp-ConsumerPriceIndex:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: الرقم القياسي لأسعار المستهلكين
+- Title: Consumer Price Index
+- الرابط: https://nsdp.ncsi.gov.om/.%5CConsumerPriceIndex.xml
+- آخر فترة: 2026-08 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[ملف أُضيف لإصدار قائم] النشرة الإحصائية الشهرية : نوفمبر 2026 — Excel عربي (v1)</title><link href="https://github.com/ov2040/reports-hub/issues/9"/><id>ncsi-pub-1973:2026-11-30T09:05:24Z:xls_ar:file_added</id><updated>2026-11-30T09:05:24Z</updated><content type="text">**ملف أُضيف لإصدار قائم**
 
 - العنوان: النشرة الإحصائية الشهرية : نوفمبر 2026
 - Title: Monthly Statistical Bulletin :November 2026

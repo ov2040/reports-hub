@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T03:16:55Z",
+ "updated_at": "2026-12-01T21:40:56Z",
  "events": [
   {
    "at": "2026-11-15T17:16:06Z",
@@ -109,6 +109,97 @@
    "uploaded": "2026-11-30T08:16:34Z",
    "previous": null,
    "issue_url": "https://github.com/ov2040/reports-hub/issues/9"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-ConsumerPriceIndex",
+   "title_ar": "الرقم القياسي لأسعار المستهلكين",
+   "title_en": "Consumer Price Index",
+   "url": "https://nsdp.ncsi.gov.om/.%5CConsumerPriceIndex.xml",
+   "detail": {
+    "from": "2026-08",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/10"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-OfficialReserveAssets",
+   "title_ar": "الأصول الاحتياطية الرسمية",
+   "title_en": "Official Reserve Assets",
+   "url": "https://nsdp.ncsi.gov.om/.%5COfficialReserveAssets.xml",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/11"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-ExchangeRates",
+   "title_ar": "أسعار الصرف",
+   "title_en": "Exchange Rates",
+   "url": "https://nsdp.ncsi.gov.om/.%5CExchangeRates.xml",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/12"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-InterestRates",
+   "title_ar": "أسعار الفائدة",
+   "title_en": "Interest Rates",
+   "url": "https://nsdp.ncsi.gov.om/.%5CInterestRates.xml",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/13"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-DepositoryCorporationsSurvey",
+   "title_ar": "مسح شركات الإيداع",
+   "title_en": "Depository Corporations Survey",
+   "url": "https://nsdp.ncsi.gov.om/.%5CDepositoryCorporationsSurvey.xml",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/14"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-DepositoryCorporationsDetailed",
+   "title_ar": "مسح شركات الإيداع (تفصيلي)",
+   "title_en": "Depository Corporations Survey (detailed)",
+   "url": "https://nsdp.ncsi.gov.om/.%5CDepositoryCorporationsSurveydetailedpresentationOman.XML",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/15"
+  },
+  {
+   "at": "2026-12-01T21:40:15Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-CentralBankSurvey",
+   "title_ar": "مسح البنك المركزي",
+   "title_en": "Central Bank Survey",
+   "url": "https://nsdp.ncsi.gov.om/.%5CCentralBankSurvey.xml",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/16"
   }
  ]
 }
