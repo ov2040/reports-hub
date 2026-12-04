@@ -1,4 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-01T21:40:15Z</updated><entry><title>[بيانات SDMX: فترة جديدة] مسح البنك المركزي</title><link href="https://github.com/ov2040/reports-hub/issues/16"/><id>nsdp-CentralBankSurvey:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-04T01:33:26Z</updated><entry><title>[بيانات SDMX: فترة جديدة] عمليات الحكومة المركزية (المالية العامة)</title><link href="https://github.com/ov2040/reports-hub/issues/18"/><id>nsdp-CentralGovernmentOperations:2026-12-04T01:33:26Z:None:nsdp_new_period</id><updated>2026-12-04T01:33:26Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: عمليات الحكومة المركزية (المالية العامة)
+- Title: Central Government Operations
+- الرابط: https://nsdp.ncsi.gov.om/.%5CCentralGovernmentOperations.xml
+- آخر فترة: 2021-10 ← 2026-Q3
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] الرقم القياسي لأسعار المنتجين</title><link href="https://github.com/ov2040/reports-hub/issues/17"/><id>nsdp-ProducerPriceIndex:2026-12-04T01:33:26Z:None:nsdp_new_period</id><updated>2026-12-04T01:33:26Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: الرقم القياسي لأسعار المنتجين
+- Title: Producer Price Index
+- الرابط: https://nsdp.ncsi.gov.om/.%5CProducerPriceIndex.XML
+- آخر فترة: 2026-Q2 ← 2026-Q3
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] مسح البنك المركزي</title><link href="https://github.com/ov2040/reports-hub/issues/16"/><id>nsdp-CentralBankSurvey:2026-12-01T21:40:15Z:None:nsdp_new_period</id><updated>2026-12-01T21:40:15Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
 
 - العنوان: مسح البنك المركزي
 - Title: Central Bank Survey

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T02:46:22Z",
+ "updated_at": "2026-12-04T01:33:59Z",
  "events": [
   {
    "at": "2026-11-15T17:16:06Z",
@@ -200,6 +200,32 @@
     "to": "2026-09"
    },
    "issue_url": "https://github.com/ov2040/reports-hub/issues/16"
+  },
+  {
+   "at": "2026-12-04T01:33:26Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-ProducerPriceIndex",
+   "title_ar": "الرقم القياسي لأسعار المنتجين",
+   "title_en": "Producer Price Index",
+   "url": "https://nsdp.ncsi.gov.om/.%5CProducerPriceIndex.XML",
+   "detail": {
+    "from": "2026-Q2",
+    "to": "2026-Q3"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/17"
+  },
+  {
+   "at": "2026-12-04T01:33:26Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-CentralGovernmentOperations",
+   "title_ar": "عمليات الحكومة المركزية (المالية العامة)",
+   "title_en": "Central Government Operations",
+   "url": "https://nsdp.ncsi.gov.om/.%5CCentralGovernmentOperations.xml",
+   "detail": {
+    "from": "2021-10",
+    "to": "2026-Q3"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/18"
   }
  ]
 }
