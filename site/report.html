@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف نرصد تعديلات المركز: المنهجية بالأمثلة · مستودع البيانات والتقارير</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4e89'/%3E%3Cpath d='M9 22V10h3v12zm5.5 0V14h3v8zm5.5 0v-5h3v5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .rep{max-width:880px;margin:0 auto;padding:24px 20px 48px}
+  .rep h2{font-size:22px;margin:40px 0 12px;scroll-margin-top:80px}
+  .rep h3{font-size:17px;margin:24px 0 8px}
+  .rep p,.rep li{font-size:16px;line-height:1.85}
+  .rep p{margin:0 0 12px}
+  .eyebrow{color:var(--muted);font-size:13px;margin:0 0 6px}
+  .lede{font-size:18px!important;color:var(--ink)}
+  .back{font-size:14px}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:20px 0}
+  .toc ol{margin:6px 0 0;padding-inline-start:22px;columns:2;column-gap:28px}
+  .toc li{font-size:14.5px;break-inside:avoid}
+  @media (max-width:560px){.toc ol{columns:1}}
+  .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .step b{display:block;font-size:15px;margin-bottom:4px}
+  .step .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:600;font-size:13px;margin-bottom:8px}
+  @media (prefers-color-scheme:dark){.step .n{color:#0f141b}}
+  .step p{font-size:14px!important;margin:0;color:var(--muted)}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:12px 0}
+  .tw table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+  .tw th,.tw td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;line-height:1.7}
+  .tw th{background:var(--soft);font-weight:600;font-size:13.5px;color:var(--muted)}
+  .tw tr:last-child td{border-bottom:0}
+  .tw code,.rep code{font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:5px;direction:ltr;unicode-bidi:isolate}
+  .yes{color:var(--bad);font-weight:600} .no{color:var(--muted)}
+  .callout{border-radius:var(--radius);padding:14px 16px;margin:14px 0;background:var(--info-bg)}
+  .callout.warn{background:var(--warn-bg)}
+  .callout.ok{background:var(--ok-bg)}
+  .callout p{margin:0;font-size:15px!important}
+  .callout b{font-weight:600}
+  .levels{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .lvl{display:grid;grid-template-columns:88px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;align-items:start}
+  .lvl .tag{font-weight:700;color:var(--brand);font-size:14px}
+  .lvl .q{font-weight:600;margin-bottom:2px}
+  .lvl p{margin:0;font-size:14.5px!important;color:var(--muted)}
+  figure{margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .pair{display:grid;grid-template-columns:1fr;gap:10px}
+  .pair .lab{font-size:13px;font-weight:600;margin:0 0 4px}
+  .pair .lab.old{color:var(--bad)} .pair .lab.new{color:var(--ok)}
+  .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+  .phones figure{margin:0}
+  .phones img{max-height:520px;object-fit:cover;object-position:top}
+  .tl{list-style:none;margin:12px 0;padding:0;border-inline-start:2px solid var(--line)}
+  .tl li{position:relative;padding:0 18px 14px 0;font-size:15px}
+  .tl li::before{content:"";position:absolute;right:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--brand)}
+  .tl .when{display:block;font-size:13px;color:var(--muted)}
+  .do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+  .do .step b{color:var(--ink)}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0}
+  .kv div{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .kv b{display:block;font-size:24px;font-weight:600}
+  .kv span{font-size:13px;color:var(--muted)}
+  .refs li{font-size:14px}
+  hr.sep{border:0;border-top:1px solid var(--line);margin:36px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7"/><path d="M9 22V10h3v12zm5.5 0V14h3v8zm5.5 0v-5h3v5z"/></svg></div>
+      <div>
+        <h1>مستودع البيانات والتقارير</h1>
+        <p class="sub">المنهجية بالأمثلة</p>
+      </div>
+    </div>
+    <a class="back" href="index.html">← العودة إلى اللوحة</a>
+  </div>
+</header>
+
+<main class="rep">
+  <p class="eyebrow">تقرير منهجي · الإصدار 1.0 · 4 ديسمبر 2026</p>
+  <h1 style="font-size:28px;line-height:1.4;margin:0 0 12px">كيف نرصد تعديلات المركز الوطني للإحصاء والمعلومات، وما الذي نراه فعلاً</h1>
+  <p class="lede">يستبدل المركز أحياناً ملف إصدار منشور بنسخة معدّلة، دون رقم نسخة ودون ملاحظة تعديل. هذه الصفحة تشرح كيف نكشف ذلك، وما الفرق بين المصطلحات، وهل نقارن الملف كاملاً أم الأرقام داخله، ثم تعرض حالة حقيقية رصدناها.</p>
+
+  <nav class="toc" aria-label="المحتويات">
+    <b>المحتويات</b>
+    <ol>
+      <li><a href="#idea">الفكرة في دقيقة</a></li>
+      <li><a href="#terms">المصطلحات: إصدار، إعادة رفع، استبدال</a></li>
+      <li><a href="#levels">ماذا نقارن: الملف أم الأرقام؟</a></li>
+      <li><a href="#case">حالة حقيقية: النشرة الشهرية نوفمبر 2026</a></li>
+      <li><a href="#board">جولة في اللوحة</a></li>
+      <li><a href="#practice">الممارسة الصحيحة للفريق</a></li>
+      <li><a href="#findings">ما تقوله الأرقام حتى الآن</a></li>
+      <li><a href="#sources">المصادر والإطار القانوني</a></li>
+      <li><a href="#quality">الجودة والحدود</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <h2 id="idea">1. الفكرة في دقيقة</h2>
+  <div class="three">
+    <div class="step"><span class="n">1</span><b>نرصد</b><p>نقرأ قائمة إصدارات المركز كل ساعة في الدوام، ونسجّل لكل ملف رابطه ووقت رفعه وبصمة محتواه.</p></div>
+    <div class="step"><span class="n">2</span><b>نقارن</b><p>إذا تغيّرت البصمة نقارن النسخة الجديدة بالمؤرشفة: أي جدول، أي بند، أي صفحة، والقيمة قبل وبعد.</p></div>
+    <div class="step"><span class="n">3</span><b>ننبّه ونؤرشف</b><p>يُفتح تنبيه للفريق، وتُحفظ النسخة القديمة في الأرشيف فتبقى قابلة للرجوع بعد أن يحذفها المركز.</p></div>
+  </div>
+
+  <!-- 2 -->
+  <h2 id="terms">2. المصطلحات: إصدار، إعادة رفع، استبدال</h2>
+  <p>الالتباس الأكثر شيوعاً بين كلمتين متقاربتين بالإنجليزية: <b>Release</b> و<b>Replace</b>. ويزيده أن GitHub يسمي أرشيفنا «Releases».</p>
+  <div class="tw"><table>
+    <thead><tr><th>المصطلح</th><th>بالإنجليزية</th><th>ماذا يعني عندنا</th><th>تنبيه؟</th></tr></thead>
+    <tbody>
+      <tr><td><b>إصدار</b></td><td>Publication</td><td>سجل في قائمة المركز: عنوان وتصنيف وتاريخ نشر. للإصدار حتى أربعة ملفات: PDF عربي، PDF إنجليزي، Excel عربي، Excel إنجليزي، ويُتابع كل ملف منها وحده.</td><td class="no">—</td></tr>
+      <tr><td><b>نشر</b></td><td>Release / New</td><td>أول ظهور للإصدار في القائمة.</td><td class="yes">نعم</td></tr>
+      <tr><td><b>ملف أُضيف</b></td><td>File added</td><td>ظهر ملف جديد لإصدار قائم، غالباً Excel يأتي بعد PDF بأيام.</td><td class="yes">نعم</td></tr>
+      <tr><td><b>إعادة رفع</b></td><td>Re-upload</td><td>رابط جديد للملف، لكن <b>المحتوى مطابق تماماً</b> للنسخة السابقة (نفس البصمة). لم يتغيّر شيء فعلياً.</td><td class="no">لا، تسجيل فقط</td></tr>
+      <tr><td><b>استبدال (تعديل)</b></td><td>Replace / Revision</td><td>رابط جديد <b>ومحتوى مختلف</b>. يصبح عندنا نسخة جديدة: v1 ثم v2 ثم v3.</td><td class="yes">نعم</td></tr>
+      <tr><td><b>استبدال على نفس الرابط</b></td><td>In-place replace</td><td>تغيّر المحتوى دون أن يتغيّر الرابط. نكشفه بإعادة حساب البصمة خلال أول 15 يوماً.</td><td class="yes">نعم</td></tr>
+      <tr><td><b>نسخة</b></td><td>Version</td><td>ترقيم نضعه نحن (v1، v2…) لأن المركز لا يرقّم. كل محتوى مختلف للملف نفسه = نسخة.</td><td class="no">—</td></tr>
+      <tr><td><b>قيد المراجعة</b></td><td>Provisional</td><td>أول 15 يوماً من النشر، حيث يقع أغلب الاستبدال. أرقام الإصدار خلالها تُعامل كأولية.</td><td class="no">—</td></tr>
+      <tr><td><b>أرشيف GitHub</b></td><td>GitHub Releases</td><td>المكان الذي نحفظ فيه كل نسخة. <b>ليس</b> إصداراً من المركز؛ مجرد اسم الخاصية في GitHub.</td><td class="no">—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><p><b>كيف نعرف وقت الرفع؟</b> اسم كل ملف لدى المركز ينتهي برقم مثل <code>…_1796027222.pdf</code>. هذا الرقم هو لحظة الرفع بتوقيت Unix، وهو في هذا المثال يقابل 30 نوفمبر 2026 الساعة 12:27 ظهراً بتوقيت مسقط. رابط جديد لنفس الإصدار يعني رفعاً جديداً، والبصمة تحكم بعدها هل هو إعادة رفع أم استبدال.</p></div>
+
+  <!-- 3 -->
+  <h2 id="levels">3. ماذا نقارن: الملف كاملاً أم الأرقام داخله؟</h2>
+  <p>الاثنان، على ثلاثة مستويات، بالترتيب. نبدأ بالملف كاملاً لأنه سريع ولا يفوته شيء، ثم ندخل إلى داخله لنعرف هل التغيير مهم لنا.</p>
+  <div class="levels">
+    <div class="lvl"><div class="tag">المستوى 1<br>الملف كاملاً</div><div><div class="q">هل تغيّر أي شيء؟</div><p>بصمة SHA-256 للملف. تغيّر حرف واحد أو بكسل واحد يغيّر البصمة. لا يفوتها تعديل، لكنها لا تقول ما الذي تغيّر.</p></div></div>
+    <div class="lvl"><div class="tag">المستوى 2<br>الأرقام في الجداول</div><div><div class="q">أي رقم تغيّر، وأين؟</div><p>PDF: نتعرف على كل جدول من عنوانه وكل بند من تسميته، ونقارن أرقامه بنظيره في النسخة السابقة، فلا يتأثر بتغيّر ترقيم الصفحات. Excel: خلية بخلية، وهو الأدق.</p></div></div>
+    <div class="lvl"><div class="tag">المستوى 3<br>النص والرسوم</div><div><div class="q">هل تغيّرت تسمية أو رسم أو تعليق؟</div><p>صفحات تغيّر نصها خارج الجداول: عناوين، مقارنات نصية، رسوم بيانية. تظهر في التنبيه كصفحات تحتاج نظرة.</p></div></div>
+  </div>
+  <div class="callout warn"><p><b>القاعدة:</b> «استُبدل الملف» لا تعني «تغيّرت الأرقام». قد يكون التعديل تصحيح تسمية أو رسم فقط. لذلك لا يكفي التنبيه وحده؛ اقرأ «ماذا تغيّر» قبل أن تحكم. الحالة التالية مثال حي.</p></div>
+
+  <!-- 4 -->
+  <h2 id="case">4. حالة حقيقية: النشرة الإحصائية الشهرية، نوفمبر 2026</h2>
+  <ul class="tl">
+    <li><span class="when">19 نوفمبر 2026 · 1:49 م</span>نُشرت النشرة بملف PDF إنجليزي فقط (النسخة v1).</li>
+    <li><span class="when">30 نوفمبر 2026 · 12:16 م</span>رُفع ملفا Excel العربي والإنجليزي.</li>
+    <li><span class="when">30 نوفمبر 2026 · 12:27 م</span>رُفع PDF عربي لأول مرة، واستُبدل PDF الإنجليزي بنسخة جديدة (v2)، بعد 11 يوماً من النشر.</li>
+    <li><span class="when">30 نوفمبر 2026 · 1:05 م</span>رصدنا الاستبدال وأرشفنا النسختين وفُتح التنبيه، بعد 38 دقيقة من الرفع.</li>
+  </ul>
+
+  <h3>ما الذي تغيّر؟ تصحيحان في العرض، والجداول كما هي</h3>
+  <p><b>الأرقام داخل الجداول لم يتغيّر منها رقم واحد.</b> التغيير في موضعين:</p>
+
+  <p><b>الأول، صفحة 10 (الأرقام القياسية لأسعار الواردات):</b> مربع الملخص كان يقول إن الارتفاع 11.7% هو للربع الأول 2026 مقارنة بالربع الأول 2025، والصحيح الربع الثاني بالربع الثاني. الرقم نفسه لم يتغيّر، والمقارنة المذكورة بجانبه هي التي صُححت.</p>
+  <figure>
+    <div class="pair">
+      <div><p class="lab old">v1 · 19 نوفمبر</p><img src="assets/report/page10-v1.jpg" alt="صفحة 10 في النسخة الأولى: in Q1 2026 compared to Q1 2025" loading="lazy" width="900" height="237"></div>
+      <div><p class="lab new">v2 · 30 نوفمبر</p><img src="assets/report/page10-v2.jpg" alt="صفحة 10 في النسخة الثانية: in Q2 2026 compared to Q2 2025" loading="lazy" width="900" height="237"></div>
+    </div>
+    <figcaption>المصدر: النسختان المؤرشفتان من النشرة الشهرية نوفمبر 2026 (PDF إنجليزي)، صفحة 10. الإطار الأحمر من وضعنا.</figcaption>
+  </figure>
+
+  <p><b>الثاني، صفحة 33 (النشاط العقاري):</b> الرسم البياني أسفل الصفحة في v1 كان «عدد النزلاء»، وهو رسم من قطاع السياحة وُضع في صفحة العقار بالخطأ. في v2 حلّ محله الرسم الصحيح «عدد الملكيات الصادرة». جدول الصفحة نفسه لم يتغيّر.</p>
+  <figure>
+    <div class="pair">
+      <div><p class="lab old">v1 · رسم «عدد النزلاء» في صفحة العقار</p><img src="assets/report/page33-v1.jpg" alt="صفحة 33 في النسخة الأولى: رسم عدد النزلاء" loading="lazy" width="900" height="409"></div>
+      <div><p class="lab new">v2 · رسم «عدد الملكيات الصادرة»</p><img src="assets/report/page33-v2.jpg" alt="صفحة 33 في النسخة الثانية: رسم عدد الملكيات الصادرة" loading="lazy" width="900" height="409"></div>
+    </div>
+    <figcaption>المصدر: النسختان المؤرشفتان، صفحة 33. من نقل أرقام الرسم من v1 كان سينسب 198,394 نزيلاً إلى الملكيات العقارية.</figcaption>
+  </figure>
+
+  <h3>كيف ظهر ذلك في اللوحة</h3>
+  <figure>
+    <img src="assets/report/rev-desktop.jpg" alt="تبويب التعديلات في اللوحة يعرض تفاصيل التغيير في صفحة 10" loading="lazy" width="1200" height="812">
+    <figcaption>تبويب «التعديلات»: ملخص التغيير، رابطا النسختين للمقارنة بنفسك، وجدول البنود بالقيمة قبل وبعد ورقم الصفحة.</figcaption>
+  </figure>
+  <div class="callout"><p><b>قراءة التنبيه:</b> الأداة عرضت تصحيح صفحة 10 كصفين حُذفا وصفين أُضيفا، لأن تسمية البند نفسها تغيّرت فلم تعد تطابق نظيرها. القيم 11.7% و2.0% متطابقة قبل وبعد، فهذا تصحيح تسمية وليس مراجعة رقم.</p></div>
+  <div class="callout warn"><p><b>درس للأداة:</b> صنّفت الأداة صفحة 33 «تغيّر نص دون أرقام»، والواقع أن أرقام الرسم تغيّرت كلها. أرقام الرسوم تُقرأ كنص لا كجدول. التحسين المخطط: أن تُوسم صفحات النص التي تغيّرت فيها أرقام بوسم مستقل وتُعرض قيمها قبل وبعد.</p></div>
+
+  <h3>الخلاصة من الحالة</h3>
+  <ul>
+    <li>الاستبدال جاء بعد 11 يوماً، قرب وسيط التأخر الذي قسناه للنشرة الشهرية (10.9 أيام).</li>
+    <li>جاء مع إضافة ملفات Excel والـPDF العربي، أي أن «الحزمة الكاملة» للإصدار اكتملت في يوم الاستبدال. هذا يتكرر ويدعم قاعدة الأيام الخمسة عشر.</li>
+    <li>لم يتغيّر رقم في جدول، لكن تغيّر ما قد يُقتبس في تقرير: تسمية مقارنة ورسم كامل.</li>
+  </ul>
+
+  <!-- 5 -->
+  <h2 id="board">5. جولة في اللوحة</h2>
+  <div class="phones">
+    <figure><img src="assets/report/overview.jpg" alt="نظرة عامة" loading="lazy" width="620" height="1287"><figcaption><b>نظرة عامة:</b> عدد الإصدارات المرصودة، والتعديلات خلال 30 يوماً، وما هو قيد المراجعة الآن، وآخر التنبيهات. أعلاها وقت آخر فحص؛ يصبح تحذيراً إذا تجاوز 8 ساعات.</figcaption></figure>
+    <figure><img src="assets/report/publications.jpg" alt="الإصدارات" loading="lazy" width="620" height="1287"><figcaption><b>الإصدارات:</b> بحث وتصفية بالفئة والدورية والسنة والحالة، مع عدد نسخ كل إصدار وروابط ملفاته.</figcaption></figure>
+    <figure><img src="assets/report/alerts.jpg" alt="التنبيهات" loading="lazy" width="620" height="1287"><figcaption><b>التنبيهات:</b> طريقة الاشتراك، ومعنى كل نوع، وسجل التنبيهات كاملاً مع رابط كل تنبيه في GitHub.</figcaption></figure>
+  </div>
+
+  <!-- 6 -->
+  <h2 id="practice">6. الممارسة الصحيحة للفريق</h2>
+  <div class="do">
+    <div class="step"><b>انتظر انتهاء فترة المراجعة</b><p>رقم من إصدار عمره أقل من 15 يوماً يُكتب في التقارير النهائية بوصفه أولياً، أو يُؤجَّل.</p></div>
+    <div class="step"><b>اكتب النسخة في المرجع</b><p>الإصدار + النسخة (v) + الجدول + الصفحة + تاريخ الرفع. مثال: النشرة الشهرية نوفمبر 2026، v2، جدول 29، ص33، رُفع 30/11/2026.</p></div>
+    <div class="step"><b>عند التنبيه افتح «ماذا تغيّر»</b><p>أرقام في جدول تستخدمه؟ حدّث. تسمية أو رسم؟ راجع ما اقتبسته من نص أو رسم. لا شيء يخصك؟ لا إجراء.</p></div>
+    <div class="step"><b>فضّل Excel متى توفر</b><p>المقارنة فيه خلية بخلية، والنقل منه بلا أخطاء قراءة. يصل غالباً بعد PDF بأيام.</p></div>
+    <div class="step"><b>لا تعتمد على نسختك المحلية</b><p>الملف الذي نزّلته يوم النشر قد لا يكون الحالي. ارجع إلى اللوحة أو الأرشيف لمعرفة آخر نسخة.</p></div>
+    <div class="step"><b>اقتبس الرسوم بحذر</b><p>تتحقق المقارنة من الجداول أكثر من الرسوم. إن نقلت رقماً من رسم، طابقه مع الجدول المقابل.</p></div>
+  </div>
+
+  <!-- 7 -->
+  <h2 id="findings">7. ما تقوله الأرقام حتى الآن</h2>
+  <div class="kv">
+    <div><b>1,881</b><span>إصداراً في قائمة المركز</span></div>
+    <div><b>37%</b><span>من الإصدارات القابلة للحكم استُبدل ملفها بعد النشر (44 من 118؛ حد أدنى تاريخي)</span></div>
+    <div><b>13 / 14</b><span>عدداً من النشرة الشهرية استُبدل ملفها</span></div>
+    <div><b>10.9 أيام</b><span>وسيط التأخر بين النشر والاستبدال للنشرة الشهرية</span></div>
+  </div>
+  <p class="small muted">الأرقام حتى 4 ديسمبر 2026. الأرقام الحية في <a href="index.html#revisions">تبويب التعديلات</a>. قبل بدء الرصد في 13 نوفمبر 2026 يُبقي المركز الملف الأخير فقط، فنستنتج الاستبدال من الفرق بين وقت رفع الملف ووقت إنشاء سجل الإصدار. هذا يثبت استبدالاً واحداً على الأقل ولا يعدّها.</p>
+
+  <!-- 8 -->
+  <h2 id="sources">8. المصادر والإطار القانوني</h2>
+  <div class="tw"><table>
+    <thead><tr><th>المصدر</th><th>ما نأخذه</th></tr></thead>
+    <tbody>
+      <tr><td>قائمة إصدارات المركز (واجهة البيانات التي يستخدمها موقع المركز)</td><td>العنوان، التصنيف، تاريخ الإنشاء والتحديث، روابط الملفات الأربعة</td></tr>
+      <tr><td>ملفات الإصدارات</td><td>المحتوى الكامل للمقارنة، ووقت الرفع من اسم الملف</td></tr>
+      <tr><td><a href="https://nsdp.ncsi.gov.om/" rel="noopener">صفحة البيانات الوطنية الموجزة</a></td><td>20 ملف SDMX لقياس حداثة السلاسل الأساسية</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table>
+    <thead><tr><th>المرجع</th><th>ما يعنيه لعملنا</th></tr></thead>
+    <tbody>
+      <tr><td>شروط استخدام موقع المركز</td><td>البيانات مفتوحة ولا تحتاج ترخيصاً للاستخدام أو إعادة الاستخدام؛ واجهة البيانات متاحة للتضمين في تطبيقات أخرى.</td></tr>
+      <tr><td>سياسة البيانات الحكومية المفتوحة</td><td>مبدأ «الدوام» يطلب تتبع النسخ وتمييز التعديلات والأرشفة وفق قانون الوثائق والمحفوظات. هذا ما يوفره المستودع.</td></tr>
+      <tr><td>الرخصة الحكومية المفتوحة – عُمان</td><td>يُسمح بالاستخدام وإعادة النشر مع ذكر المصدر، دون الإساءة لمزوّد البيانات. لذلك نكتب التنبيهات بصيغة وصفية محايدة.</td></tr>
+      <tr><td>قانون الوثائق والمحفوظات (م.س 60/2007)</td><td>لا يقيّد استخدام المنشور. يمنع الموظف من نشر وثائق جهته غير المنشورة دون إذن، فلا يُرفع هنا إلا ما نشره المركز.</td></tr>
+      <tr><td>قانون الإحصاء والمعلومات (م.س 55/2019)</td><td>السرية تخص البيانات الفردية؛ الجداول المجمّعة المنشورة لا قيد على رصدها.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">مراجعة أولية وليست رأياً قانونياً ملزماً. هذا المستودع أداة مستقلة للرصد والتحليل وليس مصدراً رسمياً؛ النسخة المعتمدة هي المنشورة على موقع المركز.</p>
+
+  <!-- 9 -->
+  <h2 id="quality">9. الجودة والحدود</h2>
+  <h3>كيف تحققنا</h3>
+  <ul>
+    <li><b>تعديل محاكى:</b> غيّرنا رقمين في نسخة من النشرة الشهرية أكتوبر 2026، فالتقطت المقارنة الرقمين بالضبط (جدول 2-B صفحة 5، جدول 18 صفحة 21) ولا شيء غيرهما.</li>
+    <li><b>مقارنة الملف بنفسه</b> تعطي صفر تغيير.</li>
+    <li><b>السرعة:</b> نحو 9 ثوانٍ لملف من 36 صفحة.</li>
+    <li><b>قابلية الإعادة:</b> كل تنبيه يشير إلى نسختين مؤرشفتين، فيستطيع أي مراجع فتحهما والتحقق بنفسه.</li>
+  </ul>
+  <h3>ما يجب معرفته</h3>
+  <ul>
+    <li>الجداول المعقدة في PDF (خلايا مدموجة، عناوين على سطرين) قد تعطي فروقاً شكلية تُضبط جدولاً جدولاً.</li>
+    <li>تغيّر تسمية بند يظهر كحذف وإضافة، كما في صفحة 10.</li>
+    <li>أرقام الرسوم البيانية تُقرأ كنص، فتغيّرها يظهر كـ«تغيّر نص»، كما في صفحة 33. التحسين قيد التنفيذ.</li>
+    <li>النسخ التي استُبدلت قبل 13 نوفمبر 2026 لا يمكن استرجاعها.</li>
+    <li>إذا غيّر المركز طريقة نشر قائمته قد يتوقف الحصاد مؤقتاً، ويظهر ذلك أعلى اللوحة.</li>
+  </ul>
+  <h3>الخطوات القادمة</h3>
+  <ul>
+    <li>مقارنة كل عدد من سلسلة بالعدد السابق في الفترات المشتركة، لكشف مراجعة أرقام الأشهر السابقة.</li>
+    <li>ربط كل مؤشر من مؤشرات الرؤية بمصدره (الإصدار + النسخة + الجدول + الصفحة)، فيذكر التنبيه المؤشرات المتأثرة.</li>
+    <li>إضافة مصادر دولية بعد مراجعة شروط استخدام كل منها.</li>
+  </ul>
+
+  <hr class="sep">
+  <p class="small muted">المصدر: <a href="https://www.ncsi.gov.om/" rel="noopener">المركز الوطني للإحصاء والمعلومات</a>. البيانات مفتوحة وفق <a href="https://ncsi.gov.om/AboutUs/Pages/TermsAndConditions.aspx" rel="noopener">شروط استخدام موقع المركز</a>. · <a href="index.html">العودة إلى اللوحة</a></p>
+</main>
+</body>
+</html>
