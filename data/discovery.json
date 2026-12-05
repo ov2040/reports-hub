@@ -1,7 +1,7 @@
 {
  "endpoints": [],
  "last_discovery": {
-  "at": "2026-12-04T23:35:12Z",
+  "at": "2026-12-05T08:31:18Z",
   "responses": [
    {
     "url": "https://api.ncsi.gov.om/V1/publications/list",
