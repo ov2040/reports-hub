@@ -32,11 +32,12 @@ def _kind(before: str, after: str) -> str:
     return "text"
 MAX_PAGES = 800
 SCAN_DPI = 40          # quick scan of every page
-SHOT_DPI = 130         # pictures of changed spots
+SHOT_DPI = 110         # pictures of changed spots (kept light: about 10-30 KB each)
 NOISE_PX = 25          # changed pixels below this on a page are ignored (anti-aliasing)
 MERGE_PT = 28          # changed spots closer than this (points) are shown in one picture
 MARGIN_PT = 22
-MAX_SHOTS = 24         # pictures per comparison
+MAX_SHOTS = 6          # pictures per comparison; the table of changes lists everything
+MAX_W = 1000           # picture width cap in pixels
 
 
 def _gray(page, dpi):
@@ -198,7 +199,9 @@ def _shot(pa, pb, box, marks_a, marks_b, graphics, labels, path):
             out.paste(im, (x, bar))
             x += im.width + gap
     path.parent.mkdir(parents=True, exist_ok=True)
-    out = out.convert("P", palette=Image.ADAPTIVE, colors=128)
+    if out.width > MAX_W:
+        out = out.resize((MAX_W, round(out.height * MAX_W / out.width)), Image.LANCZOS)
+    out = out.convert("P", palette=Image.ADAPTIVE, colors=48)
     out.save(path, optimize=True)
 
 

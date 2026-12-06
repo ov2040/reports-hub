@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "reports-hub-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ EVIDENCE.md
           if git diff --cached --quiet; then echo "no data changes"; else
             git commit -m "بيانات: تحديث $(TZ=Asia/Muscat date '+%Y-%m-%d %H:%M')"
             git pull --rebase --autostash

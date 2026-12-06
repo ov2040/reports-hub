@@ -81,6 +81,11 @@ def main() -> int:
     save_json(STATE, {"updated_at": iso(now_utc()), "publications": pubs})
     save_json(NSDP, {"updated_at": iso(now_utc()), "categories": list(state["nsdp"].values())})
     save_json(EVENTS, {"updated_at": iso(now_utc()), "events": events_log})
+    try:
+        import evidence
+        evidence.write()
+    except Exception as ex:  # the evidence log must never stop monitoring
+        log(f"WARNING: EVIDENCE.md not written: {ex}")
     import os
     status.update({
         "repository": os.environ.get("GITHUB_REPOSITORY", status.get("repository", "ov2040/reports-hub")),
