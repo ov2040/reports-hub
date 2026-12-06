@@ -157,3 +157,10 @@ bdi[dir=ltr]{unicode-bidi:isolate;direction:ltr}
 .diff-t h4{margin:10px 0 4px;font-size:13px}
 .diff td.old{color:#b23a32;text-decoration:line-through;text-decoration-thickness:1px}
 .diff td.new{color:#1f7a3f;font-weight:600}
+.vis-list{margin:4px 0;padding-inline-start:18px}.vis-list li{margin:6px 0}
+.vb{font-size:12.5px;overflow-wrap:break-word}
+.vb .old{color:#b23a32;text-decoration:line-through;text-decoration-thickness:1px}.vb .new{color:#1f7a3f;font-weight:600}
+tr.diffrow td{padding-top:0;border-top:0}
+.vis-img{display:block;max-width:100%;height:auto;margin:8px 0;border:1px solid #ddd;border-radius:6px}
+.vis-sub{margin:14px 0 2px;font-size:13px}
+.diff-body{max-height:none}

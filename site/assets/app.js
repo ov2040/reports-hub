@@ -139,7 +139,25 @@
         <table class="tbl"><thead><tr><th>البند</th><th>الموضع</th><th>قبل</th><th>بعد</th><th class="hide-s">الصفحة</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }).join("");
     const txt = (d.text_pages || []).length ? `<p class="small">تغيّر نص (دون أرقام) في الصفحات: ${d.text_pages.map(esc).join("، ")}</p>` : "";
-    return links + tabs + txt + (d.truncated ? `<p class="small muted">عُرضت أول 400 تغيير فقط.</p>` : "");
+    const vis = renderVisual(d);
+    const tablesPart = tabs && (!vis || d.changed_cells) ? (vis ? `<h4 class="vis-sub">قراءة الجداول</h4>` : "") + tabs : "";
+    return links + vis + tablesPart + (vis ? "" : txt) + (d.truncated ? `<p class="small muted">عُرضت أول 400 تغيير فقط.</p>` : "");
+  }
+  const VKIND = { number: "أرقام", period: "تسمية فترة", text: "نص", graphic: "رسم أو صورة" };
+  function renderVisual(d) {
+    const v = d.visual;
+    if (!v) return "";
+    if (!v.pages.length) return `<p class="small">المقارنة صفحةً صفحة: لا فرق ظاهر في أي صفحة.</p>`;
+    const pages = v.pages.map((p) => {
+      const rows = p.changes.map((c) => c.kind === "graphic"
+        ? `<li><b>${VKIND.graphic}</b>: <span class="muted">انظر الصورة</span></li>`
+        : `<li><b>${esc(VKIND[c.kind] || c.kind)}</b><div class="vb">قبل: <bdi class="old">${esc(c.before ?? "—")}</bdi></div><div class="vb">بعد: <bdi class="new">${esc(c.after ?? "—")}</bdi></div></li>`).join("");
+      const imgs = (p.images || []).map((f) => `<a href="data/diffs/img/${esc(f)}" target="_blank" rel="noopener"><img class="vis-img" loading="lazy" src="data/diffs/img/${esc(f)}" alt="صفحة ${esc(p.page)}: قبل وبعد"></a>`).join("");
+      const pg = d.new_url ? `<a href="${esc(safeUrl(d.new_url))}#page=${p.page}" rel="noopener">صفحة ${esc(p.page)}</a>` : `صفحة ${esc(p.page)}`;
+      return `<div class="diff-t"><h4>${pg} <span class="muted">· ${esc(p.summary_ar.replace(/^صفحة \d+: /, ""))}</span></h4>
+        <ul class="vis-list">${rows}</ul>${imgs}</div>`;
+    }).join("");
+    return `<p class="small"><b>${esc(v.summary_ar)}</b> الأحمر = قبل، الأخضر = بعد.</p>` + pages;
   }
   document.addEventListener("toggle", (ev) => {
     const el = ev.target;
@@ -288,8 +306,8 @@
     $("#since-hint").textContent = state.status.monitoring_since ? `منذ ${dateTxt(state.status.monitoring_since)}` : "";
     const revs = state.events.filter((e) => REV_TYPES.has(e.type) || e.type === "reupload");
     $("#rev-live").innerHTML = revs.length ? `<table class="tbl"><thead><tr><th>الوقت</th><th>النوع</th><th>الإصدار</th><th class="hide-s">الملف</th><th>النسختان</th></tr></thead><tbody>${revs.map((e) => `
-      <tr><td class="num small">${esc(dtTxt(e.at))}</td><td>${evChip(e.type)}</td><td>${esc(e.title_ar || e.title_en)}${diffBox(e)}</td><td class="hide-s small">${esc(SLOT_LONG[e.slot] || e.slot || "")}</td>
-      <td class="small">${e.previous ? `من <a href="${esc(safeUrl(e.previous.archive_url || e.previous.url))}">v${e.previous.v}</a> إلى ` : ""}<a href="${esc(safeUrl(e.url))}">v${esc(e.version)}</a></td></tr>`).join("")}</tbody></table>`
+      <tr><td class="num small">${esc(dtTxt(e.at))}</td><td>${evChip(e.type)}</td><td>${esc(e.title_ar || e.title_en)}</td><td class="hide-s small">${esc(SLOT_LONG[e.slot] || e.slot || "")}</td>
+      <td class="small">${e.previous ? `من <a href="${esc(safeUrl(e.previous.archive_url || e.previous.url))}">v${e.previous.v}</a> إلى ` : ""}<a href="${esc(safeUrl(e.url))}">v${esc(e.version)}</a></td></tr>${e.diff ? `<tr class="diffrow"><td colspan="5">${diffBox(e)}</td></tr>` : ""}`).join("")}</tbody></table>`
       : `<p class="empty">لم يُرصد أي تعديل منذ بدء الرصد. عند حدوثه يظهر هنا مع رابطي النسختين.</p>`;
 
     // historical delays

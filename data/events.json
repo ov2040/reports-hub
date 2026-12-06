@@ -12,7 +12,7 @@
    "url": "https://api.ncsi.gov.om/uploads/pdfs/energy_statistics_indicators__november_2026_1794739664.pdf",
    "uploaded": "2026-11-15T10:47:44Z",
    "previous": null,
-   "issue_url": "https://github.com/horizons2016/reports-hub/issues/3"
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/3"
   },
   {
    "at": "2026-11-17T10:48:32Z",
@@ -25,7 +25,7 @@
    "url": "https://api.ncsi.gov.om/uploads/pdfs/import_price_indices_for_the_sultanate_in_the_fourth_quarter_2025_1794901967.pdf",
    "uploaded": "2026-11-17T07:52:47Z",
    "previous": null,
-   "issue_url": "https://github.com/horizons2016/reports-hub/issues/4"
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/4"
   },
   {
    "at": "2026-11-19T10:36:29Z",
@@ -38,7 +38,7 @@
    "url": "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1795081756.pdf",
    "uploaded": "2026-11-19T09:49:16Z",
    "previous": null,
-   "issue_url": "https://github.com/horizons2016/reports-hub/issues/5"
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/5"
   },
   {
    "at": "2026-11-30T09:05:24Z",
@@ -54,19 +54,32 @@
     "v": 1,
     "url": "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1795081756.pdf",
     "uploaded": "2026-11-19T09:49:16Z",
-    "archive_url": "https://github.com/horizons2016/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf"
+    "archive_url": "https://github.com/ov2040/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf"
    },
    "diff": {
-    "summary_ar": "صفوف أُضيفت: 2؛ صفوف حُذفت: 2؛ تغيّر نص في الصفحات 33.",
+    "summary_ar": "صفحة 10: تغيّر تسمية فترة (2)؛ صفحة 33: تغيّر أرقام (1).",
     "file": "diffs/ncsi-pub-1973_pdf_en_v1-v2.json",
+    "report": "diffs/ncsi-pub-1973_pdf_en_v1-v2.md",
     "changed": 0,
+    "pages": [
+     10,
+     33
+    ],
     "lines": [
-     "**ماذا تغيّر:** صفوف أُضيفت: 2؛ صفوف حُذفت: 2؛ تغيّر نص في الصفحات 33.",
-     "- **صفحة 10:** تغييرات: 4",
-     "  - صف حُذف: compared to Q1 compared to Q1: 2026 2025 2026 2026",
-     "  - صف جديد: compared to Q2 compared to Q1: 2026 2025 2026 2026",
-     "  - صف جديد: للواردات في الربع الثاني: 11.7% 2.0%",
-     "  - صف حُذف: للواردات في الربع الثاني 6202م: 11.7% 2.0%"
+     "**ماذا تغيّر بالضبط:** المقارنة صفحةً صفحة: تغيّرت 2 صفحة (10، 33).",
+     "- **صفحة 10**",
+     "  - تسمية فترة: `Q1` ← `Q2`",
+     "  - تسمية فترة: `Q1` ← `Q2`",
+     "- **صفحة 33**",
+     "  - أرقام: `No.Of Guests 154,380 135,080 162,427 198,394 157,929 162,467` ← `No. of properities issued 16,694 19,476 18,132 12,092 16,375 18,406`",
+     "",
+     "صفحة 10 (الأحمر قبل، الأخضر بعد):",
+     "![صفحة 10](https://raw.githubusercontent.com/ov2040/reports-hub/main/data/diffs/img/ncsi-pub-1973_pdf_en_v1-v2_p10_1.png)",
+     "",
+     "صفحة 33 (الأحمر قبل، الأخضر بعد):",
+     "![صفحة 33](https://raw.githubusercontent.com/ov2040/reports-hub/main/data/diffs/img/ncsi-pub-1973_pdf_en_v1-v2_p33_1.png)",
+     "",
+     "التقرير الكامل بالصور: https://github.com/ov2040/reports-hub/blob/main/data/diffs/ncsi-pub-1973_pdf_en_v1-v2.md"
     ]
    },
    "issue_url": "https://github.com/ov2040/reports-hub/issues/6"

@@ -50,14 +50,93 @@
  "text_pages": [
   33
  ],
- "summary_ar": "صفوف أُضيفت: 2؛ صفوف حُذفت: 2؛ تغيّر نص في الصفحات 33.",
+ "summary_ar": "صفحة 10: تغيّر تسمية فترة (2)؛ صفحة 33: تغيّر أرقام (1).",
  "id": "ncsi-pub-1973",
- "slot": "pdf_en",
  "from_v": 1,
  "to_v": 2,
  "title_ar": "النشرة الإحصائية الشهرية : نوفمبر 2026",
  "title_en": "Monthly Statistical Bulletin :November 2026",
- "old_url": "https://github.com/horizons2016/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf",
+ "old_url": "https://github.com/ov2040/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf",
  "new_url": "https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1796027222.pdf",
- "at": "2026-11-30T09:05:24Z"
+ "at": "2026-11-30T09:05:24Z",
+ "from_uploaded": "2026-11-19T09:49:16Z",
+ "to_uploaded": "2026-11-30T08:27:02Z",
+ "slot": "pdf_en",
+ "visual": {
+  "pages_old": 36,
+  "pages_new": 36,
+  "changed_pages": [
+   10,
+   33
+  ],
+  "pages": [
+   {
+    "page": 10,
+    "kinds": [
+     "period"
+    ],
+    "changes": [
+     {
+      "kind": "period",
+      "op": "replace",
+      "before": "Q1",
+      "after": "Q2",
+      "line_before": "price index overall in Q1",
+      "line_after": "price index overall in Q2",
+      "box": [
+       272.25738525390625,
+       114.81475067138672,
+       281.5898742675781,
+       125.3686294555664
+      ]
+     },
+     {
+      "kind": "period",
+      "op": "replace",
+      "before": "Q1",
+      "after": "Q2",
+      "line_before": "2026 compared to Q1 2025",
+      "line_after": "2026 compared to Q2 2025",
+      "box": [
+       263.35186767578125,
+       124.74012756347656,
+       272.33270263671875,
+       135.35838317871094
+      ]
+     }
+    ],
+    "images": [
+     "ncsi-pub-1973_pdf_en_v1-v2_p10_1.png"
+    ],
+    "summary_ar": "صفحة 10: تغيّر تسمية فترة (2)"
+   },
+   {
+    "page": 33,
+    "kinds": [
+     "number"
+    ],
+    "changes": [
+     {
+      "kind": "number",
+      "op": "replace",
+      "before": "No.Of Guests 154,380 135,080 162,427 198,394 157,929 162,467",
+      "after": "No. of properities issued 16,694 19,476 18,132 12,092 16,375 18,406",
+      "line_before": "No.Of Guests 154,380 135,080 162,427 198,394 157,929 162,467",
+      "line_after": "No. of properities issued 16,694 19,476 18,132 12,092 16,375 18,406",
+      "box": [
+       78.88800048828125,
+       521.6851806640625,
+       517.0121459960938,
+       621.634521484375
+      ]
+     }
+    ],
+    "images": [
+     "ncsi-pub-1973_pdf_en_v1-v2_p33_1.png"
+    ],
+    "summary_ar": "صفحة 33: تغيّر أرقام (1)"
+   }
+  ],
+  "summary_ar": "المقارنة صفحةً صفحة: تغيّرت 2 صفحة (10، 33)."
+ }
 }
