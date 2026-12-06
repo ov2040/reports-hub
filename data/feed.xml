@@ -121,12 +121,20 @@ _أُنشئ تلقائياً بواسطة مستودع البيانات والت
 - https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1795081756.pdf
 - نسخة مؤرشفة: https://github.com/ov2040/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_1795081756.pdf
 
-**ماذا تغيّر:** صفوف أُضيفت: 2؛ صفوف حُذفت: 2؛ تغيّر نص في الصفحات 33.
-- **صفحة 10:** تغييرات: 4
-  - صف حُذف: compared to Q1 compared to Q1: 2026 2025 2026 2026
-  - صف جديد: compared to Q2 compared to Q1: 2026 2025 2026 2026
-  - صف جديد: للواردات في الربع الثاني: 11.7% 2.0%
-  - صف حُذف: للواردات في الربع الثاني 6202م: 11.7% 2.0%
+**ماذا تغيّر بالضبط:** المقارنة صفحةً صفحة: تغيّرت 2 صفحة (10، 33).
+- **صفحة 10**
+  - تسمية فترة: `Q1` ← `Q2`
+  - تسمية فترة: `Q1` ← `Q2`
+- **صفحة 33**
+  - أرقام: `No.Of Guests 154,380 135,080 162,427 198,394 157,929 162,467` ← `No. of properities issued 16,694 19,476 18,132 12,092 16,375 18,406`
+
+صفحة 10 (الأحمر قبل، الأخضر بعد):
+![صفحة 10](https://raw.githubusercontent.com/ov2040/reports-hub/main/data/diffs/img/ncsi-pub-1973_pdf_en_v1-v2_p10_1.png)
+
+صفحة 33 (الأحمر قبل، الأخضر بعد):
+![صفحة 33](https://raw.githubusercontent.com/ov2040/reports-hub/main/data/diffs/img/ncsi-pub-1973_pdf_en_v1-v2_p33_1.png)
+
+التقرير الكامل بالصور: https://github.com/ov2040/reports-hub/blob/main/data/diffs/ncsi-pub-1973_pdf_en_v1-v2.md
 
 التفاصيل الكاملة: https://ov2040.github.io/reports-hub/#revisions
 
