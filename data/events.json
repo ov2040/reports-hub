@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T23:00:01Z",
+ "updated_at": "2026-12-07T09:03:38Z",
  "events": [
   {
    "at": "2026-11-15T17:16:06Z",
@@ -239,6 +239,32 @@
     "to": "2026-Q3"
    },
    "issue_url": "https://github.com/ov2040/reports-hub/issues/18"
+  },
+  {
+   "at": "2026-12-07T09:01:47Z",
+   "type": "new",
+   "id": "ncsi-pub-1980",
+   "slot": "all",
+   "version": 1,
+   "title_ar": "تقرير المؤشرات السياحية : نوفمبر 2026",
+   "title_en": "Tourism Indicators Repor t :November 2026",
+   "url": "https://api.ncsi.gov.om/uploads/pdfs/tourism_indicators_repor_t__november_2026_1796618107.pdf",
+   "uploaded": "2026-12-07T04:35:07Z",
+   "previous": null,
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/19"
+  },
+  {
+   "at": "2026-12-07T09:01:47Z",
+   "type": "new",
+   "id": "ncsi-pub-1976",
+   "slot": "all",
+   "version": 1,
+   "title_ar": "مؤشر التضخم لأسعار المنتجين : الربع الثالث 2026",
+   "title_en": "Producer Price Inflation Index : Third Quarter 2026",
+   "url": "https://api.ncsi.gov.om/uploads/pdfs/producer_price_inflation_index___third_quarter_2026_1796615729.pdf",
+   "uploaded": "2026-12-07T03:55:29Z",
+   "previous": null,
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/20"
   }
  ]
 }

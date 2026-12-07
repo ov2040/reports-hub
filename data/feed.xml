@@ -1,4 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-04T01:33:26Z</updated><entry><title>[بيانات SDMX: فترة جديدة] عمليات الحكومة المركزية (المالية العامة)</title><link href="https://github.com/ov2040/reports-hub/issues/18"/><id>nsdp-CentralGovernmentOperations:2026-12-04T01:33:26Z:None:nsdp_new_period</id><updated>2026-12-04T01:33:26Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-07T09:01:47Z</updated><entry><title>[إصدار جديد] مؤشر التضخم لأسعار المنتجين : الربع الثالث 2026</title><link href="https://github.com/ov2040/reports-hub/issues/20"/><id>ncsi-pub-1976:2026-12-07T09:01:47Z:all:new</id><updated>2026-12-07T09:01:47Z</updated><content type="text">**إصدار جديد**
+
+- العنوان: مؤشر التضخم لأسعار المنتجين : الربع الثالث 2026
+- Title: Producer Price Inflation Index : Third Quarter 2026
+- الملف: كل الملفات
+- وقت الرفع لدى المركز (UTC): 2026-12-07T03:55:29Z
+- الرابط: https://api.ncsi.gov.om/uploads/pdfs/producer_price_inflation_index___third_quarter_2026_1796615729.pdf
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[إصدار جديد] تقرير المؤشرات السياحية : نوفمبر 2026</title><link href="https://github.com/ov2040/reports-hub/issues/19"/><id>ncsi-pub-1980:2026-12-07T09:01:47Z:all:new</id><updated>2026-12-07T09:01:47Z</updated><content type="text">**إصدار جديد**
+
+- العنوان: تقرير المؤشرات السياحية : نوفمبر 2026
+- Title: Tourism Indicators Repor t :November 2026
+- الملف: كل الملفات
+- وقت الرفع لدى المركز (UTC): 2026-12-07T04:35:07Z
+- الرابط: https://api.ncsi.gov.om/uploads/pdfs/tourism_indicators_repor_t__november_2026_1796618107.pdf
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] عمليات الحكومة المركزية (المالية العامة)</title><link href="https://github.com/ov2040/reports-hub/issues/18"/><id>nsdp-CentralGovernmentOperations:2026-12-04T01:33:26Z:None:nsdp_new_period</id><updated>2026-12-04T01:33:26Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
 
 - العنوان: عمليات الحكومة المركزية (المالية العامة)
 - Title: Central Government Operations
