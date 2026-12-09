@@ -1,4 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-07T09:01:47Z</updated><entry><title>[إصدار جديد] مؤشر التضخم لأسعار المنتجين : الربع الثالث 2026</title><link href="https://github.com/ov2040/reports-hub/issues/20"/><id>ncsi-pub-1976:2026-12-07T09:01:47Z:all:new</id><updated>2026-12-07T09:01:47Z</updated><content type="text">**إصدار جديد**
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-09T17:05:46Z</updated><entry><title>[بيانات SDMX: فترة جديدة] التبادل التجاري حسب الدول</title><link href="https://github.com/ov2040/reports-hub/issues/22"/><id>nsdp-DirectionofTrade:2026-12-09T17:05:46Z:None:nsdp_new_period</id><updated>2026-12-09T17:05:46Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: التبادل التجاري حسب الدول
+- Title: Direction of Trade
+- الرابط: https://nsdp.ncsi.gov.om/.%5CDirectionofTrade.XML
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] التجارة السلعية</title><link href="https://github.com/ov2040/reports-hub/issues/21"/><id>nsdp-MerchandiseTrade:2026-12-09T17:05:46Z:None:nsdp_new_period</id><updated>2026-12-09T17:05:46Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+
+- العنوان: التجارة السلعية
+- Title: Merchandise Trade
+- الرابط: https://nsdp.ncsi.gov.om/.%5CMerchandiseTrade.XML
+- آخر فترة: 2026-07 ← 2026-09
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[إصدار جديد] مؤشر التضخم لأسعار المنتجين : الربع الثالث 2026</title><link href="https://github.com/ov2040/reports-hub/issues/20"/><id>ncsi-pub-1976:2026-12-07T09:01:47Z:all:new</id><updated>2026-12-07T09:01:47Z</updated><content type="text">**إصدار جديد**
 
 - العنوان: مؤشر التضخم لأسعار المنتجين : الربع الثالث 2026
 - Title: Producer Price Inflation Index : Third Quarter 2026

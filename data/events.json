@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T02:12:44Z",
+ "updated_at": "2026-12-09T17:06:13Z",
  "events": [
   {
    "at": "2026-11-15T17:16:06Z",
@@ -265,6 +265,32 @@
    "uploaded": "2026-12-07T03:55:29Z",
    "previous": null,
    "issue_url": "https://github.com/ov2040/reports-hub/issues/20"
+  },
+  {
+   "at": "2026-12-09T17:05:46Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-MerchandiseTrade",
+   "title_ar": "التجارة السلعية",
+   "title_en": "Merchandise Trade",
+   "url": "https://nsdp.ncsi.gov.om/.%5CMerchandiseTrade.XML",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/21"
+  },
+  {
+   "at": "2026-12-09T17:05:46Z",
+   "type": "nsdp_new_period",
+   "id": "nsdp-DirectionofTrade",
+   "title_ar": "التبادل التجاري حسب الدول",
+   "title_en": "Direction of Trade",
+   "url": "https://nsdp.ncsi.gov.om/.%5CDirectionofTrade.XML",
+   "detail": {
+    "from": "2026-07",
+    "to": "2026-09"
+   },
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/22"
   }
  ]
 }
