@@ -1,0 +1,17 @@
+name: probe sources (temporary)
+on:
+  push:
+    branches: [probe-sources]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python probe/probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe_result.json
