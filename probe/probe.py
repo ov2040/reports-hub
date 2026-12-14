@@ -1,45 +1,39 @@
-"""One-off probe: which NCSI data sources answer from GitHub, and what do they return."""
-import json, requests, time
+"""Probe 2: what does data.gov.om (Knoema) actually give: dataset ids, metadata, data."""
+import json, re, requests
 H = {"User-Agent": "Mozilla/5.0 reports-hub-probe", "Accept": "application/json, */*"}
-T = [
- ("data.gov.om home", "https://data.gov.om/"),
- ("knoema dataset list", "https://data.gov.om/api/1.0/meta/dataset"),
- ("knoema sources", "https://data.gov.om/api/1.0/meta/source"),
- ("knoema search", "https://data.gov.om/api/1.0/search?query=population"),
- ("nsdp home", "https://nsdp.ncsi.gov.om/"),
- ("nsdp CPI xml", "https://nsdp.ncsi.gov.om/.%5CConsumerPriceIndex.xml"),
- ("ncsi publications api", "https://api.ncsi.gov.om/V1/publications/list"),
- ("ncsi site", "https://www.ncsi.gov.om/"),
- ("geo portal", "https://map.ncsi.gov.om/"),
- ("geo hub datasets v3", "https://map.ncsi.gov.om/api/v3/datasets?page[size]=5"),
- ("geo dcat feed", "https://map.ncsi.gov.om/api/feed/dcat-us/1.1.json"),
- ("geo search v2", "https://map.ncsi.gov.om/api/search/v1/collections/dataset/items?limit=5"),
-]
-out = {}
-for name, url in T:
-    t = time.time()
+B = "https://data.gov.om"
+def get(path, **kw):
     try:
-        if "publications/list" in url:
-            r = requests.post(url, json={"pagesize": 2, "currentpage": 1, "searchstring": "", "is_frontend": True,
-                              "sortorder": {"field": "created_at", "direction": "desc"},
-                              "filter": {"type": "", "classification_id": "", "status": 1, "publication_status": "published"}},
-                              headers=H, timeout=(15, 60))
-        else:
-            r = requests.get(url, headers=H, timeout=(15, 60))
-        body = r.text
-        res = {"status": r.status_code, "type": r.headers.get("content-type", ""), "bytes": len(r.content),
-               "final_url": r.url, "head": body[:1500]}
-        try:
-            j = r.json()
-            if isinstance(j, list):
-                res["json_list_len"] = len(j); res["json_sample"] = j[:3]
-            elif isinstance(j, dict):
-                res["json_keys"] = list(j)[:20]
-        except Exception:
-            pass
+        r = requests.get(B + path, headers=H, timeout=(15, 60), **kw)
+        return r
     except Exception as e:
-        res = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
-    res["secs"] = round(time.time() - t, 1)
-    out[name] = res
-    print(f"== {name} | {url}\n   {json.dumps({k: v for k, v in res.items() if k not in ('head', 'json_sample')}, ensure_ascii=False)}", flush=True)
-json.dump(out, open("probe_result.json", "w"), ensure_ascii=False, indent=1)
+        print("   ERR", path, type(e).__name__); return None
+def show(label, r, n=1200):
+    if r is None: return
+    print(f"== {label} [{r.status_code}] {r.headers.get('content-type','')} {len(r.content)}b {r.url}")
+    print("   " + r.text[:n].replace("\n", " "))
+
+ids = set()
+for q in ["population", "gdp", "unemployment", "inflation", "السكان"]:
+    r = get("/api/1.0/search", params={"query": q})
+    if r is None or r.status_code != 200: continue
+    t = r.text
+    found = set(re.findall(r'"(?:datasetId|dataset|DatasetId|id)"\s*:\s*"([A-Za-z0-9_-]{5,12})"', t))
+    print(f"== search {q}: ids {sorted(found)[:20]}")
+    j = r.json()
+    for k in ("searchPart", "dashboardContent", "terms", "keywordSearchInfo"):
+        print(f"   {k}: {json.dumps(j.get(k), ensure_ascii=False)[:700]}")
+    ids |= found
+
+# home page: dataset ids in embeds / links
+h = get("/")
+if h is not None:
+    print("== home links:", sorted(set(re.findall(r'href="(/[^"]{3,80})"', h.text)))[:60])
+    ids |= set(re.findall(r'/resource/embed/([a-z0-9]{5,10})/', h.text))
+
+print("== candidate ids:", sorted(ids)[:30])
+for i in sorted(ids)[:6]:
+    show(f"meta {i}", get(f"/api/1.0/meta/dataset/{i}"))
+    show(f"data {i}", get(f"/api/1.0/data/{i}"), 600)
+for p in ["/api/1.0/meta/dataset?client_id=", "/sitemap.xml", "/api/1.0/frontend/tags", "/atlas", "/data", "/api/1.0/data/details"]:
+    show(p, get(p), 800)
