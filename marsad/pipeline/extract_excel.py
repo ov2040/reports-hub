@@ -90,6 +90,9 @@ def parse_header(h):
     return out
 
 
+MONTHISH = re.compile(r"^\(?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?\s*(/\s*\w+)?\)?$|^\(?\d{2}\s*/\s*\d{2}\)?$|^(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)(/\S+)?$", re.I)
+
+
 def extract_sheet(ws, source):
     g, f = grid_with_merges(ws)
     nr, nc = len(g), len(g[0]) if g else 0
@@ -160,7 +163,7 @@ def extract_sheet(ws, source):
     section_en = section_ar = ""
     for r in range(first_data - 1, max(first_data - 4, 0), -1):
         en, ar = row_label(r)
-        if (en or ar) and not any(is_num(v) for v in g[r]) and not re.fullmatch(
+        if (en or ar) and not MONTHISH.match((en or ar or "").strip()) and not any(is_num(v) for v in g[r]) and not re.fullmatch(
                 r"(rate|no|%|mn\.? ?r\.?o\.?)\.?", (en or "").strip(), re.I) and not re.search(
                 r"total|الجملة|male|ذكور|إناث|item|البيان|^\(?\d", (en or "") + (ar or ""), re.I):
             section_en, section_ar = en or "", ar or ""
@@ -173,7 +176,7 @@ def extract_sheet(ws, source):
             if en or ar:
                 # notes/sources at bottom are long; section headers are short
                 txt = (en or "") + (ar or "")
-                if len(txt) < 90 and not re.search(r"source|المصدر|note|ملاحظة|\*", txt, re.I):
+                if len(txt) < 90 and not MONTHISH.match((en or ar or "").strip()) and not re.search(r"source|المصدر|note|ملاحظة|\*", txt, re.I):
                     section_en, section_ar = en or "", ar or ""
                     # unit rows inside body
                     if re.fullmatch(r"(rate|no|%|mn\.? ?r\.?o\.?)\.?", (en or "").strip(), re.I):

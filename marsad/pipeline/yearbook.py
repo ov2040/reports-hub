@@ -28,13 +28,34 @@ def to_num(t):
     return -v if neg else v
 
 
+PRES = re.compile(r"[\uFB50-\uFDFF\uFE70-\uFEFF]")
+NUMTOK = re.compile(r"^[\d.,()%/\-+]+$")
+
+
+def _part_text(w, arabic_line):
+    """Logical text of one original word. Visual-order words are reversed by character objects,
+    so a lam-alef ligature (one object holding two letters) keeps its letter order."""
+    if w.get("logical"):
+        return w["text"].translate(str.maketrans("()", ")("))
+    if AR.search(w["text"]):
+        t = unicodedata.normalize("NFKC", w.get("rtext", w["text"][::-1]))
+        return re.sub(r"\d+", lambda m: m.group(0)[::-1], t)  # digits are stored left-to-right inside RTL runs
+    if arabic_line and NUMTOK.match(w["text"]):
+        t = w["text"][::-1].translate(str.maketrans("()", ")("))
+        return re.sub(r"\d+", lambda m: m.group(0)[::-1], t)
+    return w["text"]
+
+
 def fix_ar(words):
-    """Visual-order Arabic -> logical: reverse each word, order words right-to-left."""
-    ws = sorted(words, key=lambda w: -w["x0"])
-    t = " ".join(w["text"][::-1] for w in ws).replace("ـ", "").strip()
-    t = re.sub(r"(?<!\S)ألف", "\x00", t)
-    t = re.sub(r"([أإآا])ل", lambda m: "ل" + m.group(1) if m.group(1) != "ا" else m.group(0), t)
-    return t.replace("\x00", "ألف")
+    """Visual-order Arabic -> logical text, words ordered right-to-left."""
+    parts = [p for w in words for p in (w.get("parts") or [w])]
+    arabic_line = any(AR.search(p["text"]) for p in parts)
+    ws = sorted(parts, key=lambda w: -w["x0"])
+    t = re.sub(r"\s+", " ", " ".join(_part_text(w, arabic_line) for w in ws).replace("ـ", "")).strip()
+    t = t.replace("\u06CC", "ي").replace("\u06A9", "ك")
+    if re.search(r"\)[^()]*\(", t) and not re.search(r"\([^()]*\)", t):
+        t = t.translate(str.maketrans("()", ")("))
+    return t
 
 
 def cluster(vals, gap):
@@ -58,6 +79,7 @@ def merge_close(words, gap=4.0):
         cur = dict(ln[0])
         for w in ln[1:]:
             if w["x0"] - cur["x1"] <= gap and not (NUMRE.match(cur["text"]) and NUMRE.match(w["text"]) and w["x0"] - cur["x1"] > 2.5):
+                cur.setdefault("parts", [dict(cur)]).append(w)
                 cur["text"] = cur["text"] + " " + w["text"]
                 cur["x1"] = w["x1"]
                 cur["bottom"] = max(cur["bottom"], w["bottom"])
@@ -205,8 +227,22 @@ def extract_region(words, W, H, page_no, region, hedges=None):
             spread = max(70, (max(c for c, _ in centers) - min(c for c, _ in centers)) / max(1, len(centers) - 1))
             if abs(c - cx) < spread and t and t not in col_hdr[j]:
                 col_hdr[j].append(t)
+    # group line just above the header band (e.g. Omanis / Expatriates / Total spanning 3 columns each)
+    used_group = set()
+    above_band = [w for w in words if w["bottom"] <= band_top + 1 and band_top - 70 < w["top"]
+                  and xmin - 10 <= (w["x0"] + w["x1"]) / 2 <= xmax + 10]
+    if above_band:
+        gl = lines_of(above_band)[-1]
+        phs = [p for p in phrases(gl, gap=10) if len(ptext(p)) < 40 and not SKIP_EN.search(ptext(p))]
+        if 2 <= len(phs) <= 6 and len(cols) >= 2 * len(phs) and len(cols) % len(phs) == 0:
+            cen = [((p[0]["x0"] + p[-1]["x1"]) / 2, ptext(p)) for p in phs]
+            for j, cx in enumerate(cols):
+                _, tx = min(cen, key=lambda ct: abs(ct[0] - cx))
+                if tx not in col_hdr[j]:
+                    col_hdr[j].insert(0, tx)
+            used_group = {id(w) for w in gl}
     # title: English and Arabic lines above the header band, region-local
-    above = [w for w in words if w["bottom"] < (hlines[0][0]["top"] if hlines else top0) - 1]
+    above = [w for w in words if w["bottom"] < (hlines[0][0]["top"] if hlines else top0) - 1 and id(w) not in used_group]
     tl = lines_of(above)
     title_en = title_ar = number = ""
     for ln in tl[-5:]:
@@ -220,8 +256,13 @@ def extract_region(words, W, H, page_no, region, hedges=None):
         if len(t_ar) > 8:
             title_ar = t_ar
     hdr = [" | ".join(h) for h in col_hdr]
+    # single reference year printed above the table (e.g. a standalone "2025" beside the title)
+    tyear = None
+    cand = [w for w in words if re.fullmatch(r"\(?(19|20)\d\d\)?\*?", w["text"].strip()) and w["top"] < top0 and top0 - w["top"] < 230]
+    if cand:
+        tyear = int(re.search(r"(19|20)\d\d", max(cand, key=lambda w: w["top"])["text"]).group(0))
     return {"page": page_no, "region": region, "number": number, "title_en": title_en.strip(), "title_ar": title_ar,
-            "headers": hdr, "rows": [{k: r.get(k, "") for k in ("en", "ar", "year", "v", "raw")} for r in rows]}
+            "headers": hdr, "year": tyear, "rows": [{k: r.get(k, "") for k in ("en", "ar", "year", "v", "raw")} for r in rows]}
 
 
 def validate(t):
@@ -413,7 +454,12 @@ def do_page(args):
     try:
         with pdfplumber.open(path) as pdf:
             p = pdf.pages[i]
-            raw = p.extract_words(keep_blank_chars=False, use_text_flow=False, x_tolerance=1.5)
+            raw = p.extract_words(keep_blank_chars=False, use_text_flow=False, x_tolerance=1.5, return_chars=True)
+            for w in raw:
+                ch_ = w.get("chars") or []
+                w["logical"] = len(ch_) > 1 and ch_[0]["x0"] > ch_[-1]["x0"] + 0.5  # stored right-to-left already
+                w["rtext"] = "".join(c["text"] for c in reversed(w.get("chars") or []))
+                w.pop("chars", None)
             W, H = p.width, p.height
             raw = [w for w in raw if w.get("upright", True) and H * 0.07 < w["top"] < H * 0.95
                    and W * 0.045 < w["x0"] and w["x1"] < W * 0.955]

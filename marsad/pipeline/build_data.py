@@ -29,6 +29,7 @@ for p in yb:
                 h=t['headers'][j] if j<len(t['headers']) else ''
                 ph=parse_header(h)
                 if r.get('year') and not ph.get('year'): ph['year']=int(r['year'])
+                if not ph.get('year') and t.get('year') and ph.get('kind','value')=='value': ph['year']=t['year']
                 u=re.search(r"No\.|Mn\.? ?R\.?O|R\.O ?\(000\)|\(000\)|%|Tons?|MWH|GWH",h,re.I)
                 add_t(tid,clean_t(t['title_ar'])[:140],clean_t(t['title_en'])[:140],'yearbook')
                 rows.append([tid,'','',(r['ar']+yl).strip(),(r['en']+yl).strip(),h,rnd(v),u.group(0) if u else '',f"page {t['page']}",ph.get('kind','value'),ph.get('year'),ph.get('month'),ph.get('quarter'),ph.get('sex'),ph.get('nationality'),1 if ph.get('cumulative') else 0,t['status']])
