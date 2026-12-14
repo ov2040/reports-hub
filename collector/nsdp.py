@@ -110,17 +110,32 @@ def check(state: dict, baseline: bool) -> list[dict]:
     cats = state.setdefault("nsdp", {})
     events = []
     now = iso(now_utc())
+    down = 0  # consecutive connection failures: when the host is down, stop waiting on every file
     for item in cfg.get("nsdp_files", []):
         key = item["key"]
         prev = cats.get(key, {})
+        if down >= 2:
+            cats[key] = {**prev, "key": key, "ar": item["ar"], "en": item["en"], "file": item["file"],
+                         "checked_at": now, "status": "unreachable",
+                         "freshness": prev.get("freshness", "unavailable")}
+            continue
         entry = {"key": key, "ar": item["ar"], "en": item["en"], "file": item["file"], "checked_at": now,
                  "excel_url": base + ".%5C" + re.sub(r"\.xml$", ".xlsx", item["file"], flags=re.I)}
         body, used = None, None
         for url in (base + ".%5C" + item["file"], base + item["file"]):
-            r = http_get(url, timeout=90)
+            r = http_get(url, timeout=(10, 90), tries=2)
             if r is not None and r.status_code == 200 and r.content.lstrip()[:1] == b"<":
                 body, used = r.content, url
                 break
+        reached = body is not None or r is not None
+        down = 0 if reached else down + 1
+        if not reached:
+            # host unreachable: keep the last known data, only mark the check
+            cats[key] = {**prev, "key": key, "ar": item["ar"], "en": item["en"], "file": item["file"],
+                         "checked_at": now, "status": "unreachable",
+                         "freshness": prev.get("freshness", "unavailable")}
+            log("nsdp unreachable", key, "(kept last known data)")
+            continue
         if body is None:
             entry["status"] = "unavailable"
         else:

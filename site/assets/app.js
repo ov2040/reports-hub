@@ -364,6 +364,7 @@
       <div class="sd">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(x.ar)}</h3>${x.freshness === "fresh" ? chip("حديثة", "ok") : x.freshness === "stale" ? chip("متأخرة", "stale") : chip("غير متاحة", "na")}</div>
         <div class="en">${esc(x.en)}</div>
+        ${x.status === "unreachable" ? `<div class="row"><span>تعذّر الوصول لموقع البيانات في آخر فحص؛ المعروض آخر بيانات معروفة.</span></div>` : ""}
         <div class="big">${esc(x.latest_period || "—")}</div>
         <div class="row"><span>آخر فترة · ${esc(FQ[x.main_frequency] || x.main_frequency || "—")}</span><span>${x.lag_months != null ? `تأخر ${x.lag_months} شهراً` : ""}</span></div>
         <div class="row"><span>${x.series ? `${nf.format(x.series)} سلسلة · ${nf.format(x.observations)} مشاهدة` : ""}</span><span>${x.last_changed ? `تغيّر ${esc(dateTxt(x.last_changed))}` : ""}</span></div>
