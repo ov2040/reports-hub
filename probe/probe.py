@@ -1,13 +1,11 @@
-"""Probe 4: anonymous access, exactly as documented at data.gov.om/xyrsavg/authentication (no keys)."""
+"""Probe 5 (approved by the user): anonymous data request for OMPOP2016, no keys."""
 import requests
 H = {"User-Agent": "Mozilla/5.0 reports-hub-probe", "Accept": "application/json"}
-for p in ["/api/1.0/meta/dataset/OMAGLS2016/dimension/Country",
-          "/api/1.0/meta/dataset/OMAGLS2016",
-          "/api/1.0/meta/dataset/OMPOP2016",
-          "/api/1.0/meta/dataset/OMPOP2016/dimension/Region"]:
-    try:
-        r = requests.get("https://data.gov.om" + p, headers=H, timeout=(15, 60))
-        print(f"== {p} [{r.status_code}] {r.headers.get('content-type','')} {len(r.content)}b  www-auth={r.headers.get('www-authenticate')}")
-        print("   " + r.text[:600].replace("\n", " "))
-    except Exception as e:
-        print("==", p, "ERR", type(e).__name__)
+B = "https://data.gov.om"
+def out(label, r):
+    print(f"== {label} [{r.status_code}] {r.headers.get('content-type','')} {len(r.content)}b")
+    print("   " + r.text[:1500].replace("\n", " "))
+r = requests.get(f"{B}/api/1.0/data/OMPOP2016", params={"region": "1000000", "Frequencies": "A"}, headers=H, timeout=(15, 60)); out("GET data", r)
+body = {"Dataset": "OMPOP2016", "Header": [{"DimensionId": "Time", "Members": [], "UiMode": "allData"}],
+        "Stub": [{"DimensionId": "region", "Members": [1000000]}], "Filter": [], "Frequencies": ["A"]}
+r = requests.post(f"{B}/api/1.0/data/pivot", json=body, headers=H, timeout=(15, 60)); out("POST pivot", r)
