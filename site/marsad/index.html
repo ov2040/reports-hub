@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسأل المرصد</title>
+<meta name="claude:search" content="بوت أسئلة إحصائية يجيب من بيانات منشورات رسمية مستخرجة (نشرة شهرية وكتاب إحصائي سنوي)، ويعرض كل رقم مع مصدره ورابط الملف والصفحة ودرجة التحقق. لكل جواب أزرار نسخ ومشاركة ونسخ كجدول للإكسل وأسئلة متابعة. واجهة عربية بهوية زرقاء مع نقاط زخرفية ولمسات أرجوانية وذهبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#4E6BA6;--blue2:#3D5690;--mag:#A8479A;--gold:#C3A13F;--teal:#006B83;--maroon:#A14B5C;--ok:#2F7D5B;
+--bg:light-dark(#F3F5FA,#10162A);--card:light-dark(#fff,#18213A);--ink:light-dark(#1C2643,#E9EDF7);--mute:light-dark(#5D6885,#A3AECB);--line:light-dark(#DFE4F0,#2A3555);--soft:light-dark(#EEF1F8,#1F2946);--hi:light-dark(#3D5690,#9DB4EA)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:800}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{position:relative;background:var(--blue);color:#fff;overflow:hidden;padding:34px 0 30px}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.75) 1.4px,transparent 1.9px) 0 0/15px 15px;
+ -webkit-mask:radial-gradient(ellipse 60% 85% at 0% 100%,#000 0%,rgba(0,0,0,.55) 35%,transparent 72%);mask:radial-gradient(ellipse 60% 85% at 0% 100%,#000 0%,rgba(0,0,0,.55) 35%,transparent 72%);pointer-events:none}
+.band .w{position:relative}
+.kicker{display:inline-block;background:var(--mag);color:#fff;font-weight:700;font-size:15px;padding:6px 14px;margin-bottom:14px}
+.band h1{font-size:clamp(36px,7vw,56px)}
+.band p.lead{max-width:62ch;margin:10px 0 0;color:#E4E9F6;font-size:18px}
+.ask{margin-top:24px;display:flex;gap:10px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(20,30,70,.25)}
+.ask input{flex:1;border:0;background:transparent;color:#1C2643;font-size:18px;padding:10px 12px;min-height:50px;outline:none}
+.ask button{background:var(--mag);color:#fff;border:0;border-radius:10px;padding:0 26px;min-height:50px;font-weight:700;cursor:pointer;font-size:17px}
+.ask button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:start;font-size:15px}
+.chips button:hover{background:rgba(255,255,255,.22)}
+#status{font-size:14px;color:#D5DDF0;margin-top:10px;min-height:1.5em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-size:15px;color:#E4E9F6}
+.meta b{font-size:22px;color:#fff;font-weight:800;margin-inline-end:6px}
+#mode{margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;font-size:15px;color:#fff}
+#mode a{color:#fff;font-weight:800;text-decoration:underline}
+.goldline{height:5px;background:linear-gradient(90deg,var(--gold) 0 33%,var(--mag) 33% 66%,var(--teal) 66%)}
+</style>
+<header class="band">
+  <div class="w">
+    <span class="kicker">مرصد رؤية عُمان 2040 · نموذج تجريبي</span>
+    <h1>اسأل المرصد</h1>
+    <p class="lead">اكتب سؤالك عن أي رقم في منشورات المركز الوطني للإحصاء والمعلومات. يأتيك الجواب مع مصدر كل رقم: الإصدار والجدول والصفحة، ورابط الملف الرسمي، ودرجة التحقق منه.</p>
+    <form class="ask" id="f">
+      <input id="q" autocomplete="off" aria-label="سؤالك" placeholder="مثال: كم عدد المشتغلين في قطاع التشييد في 2025؟">
+      <button id="send" disabled>اسأل</button>
+    </form>
+    <div id="status">جارٍ تحميل البيانات…</div>
+    <div id="mode" hidden></div>
+    <div class="chips" id="chips"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+<div class="goldline"></div>
+
+<style>
+#log{display:flex;flex-direction:column;gap:22px;padding:28px 0 10px}
+#log:empty{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(20,30,70,.06)}
+.card .q{background:var(--soft);padding:14px 20px;font-weight:700;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.card .q::before{content:"س";flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px}
+.card .body{padding:18px 20px}
+.ans{font-size:18px;margin:0 0 6px}
+.think{color:var(--mute);font-size:15px}
+.facts{display:grid;gap:10px;margin:16px 0 4px}
+.fact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 14px;border-radius:12px;background:var(--soft);border-inline-start:4px solid var(--blue)}
+.fact .lab{font-weight:700}
+.fact .det{color:var(--mute);font-size:14px}
+.fact .val{grid-row:1/3;grid-column:2;align-self:center;text-align:end;font-size:clamp(22px,4vw,30px);font-weight:800;color:var(--hi);white-space:nowrap;direction:ltr}
+.fact .val small{font-size:14px;font-weight:500;color:var(--mute);margin-inline-start:4px}
+.src{grid-column:1/-1;font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
+.src a{color:var(--teal);font-weight:700}
+.badge{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff;background:var(--mute)}
+.b-excel,.b-validated{background:var(--ok)}.b-partial{background:var(--gold);color:#2b2200}.b-unchecked{background:#7C87A3}.b-failed{background:var(--maroon)}
+.calc,.caveat{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:15.5px}
+.calc{background:light-dark(#F7F1DE,#2C2817);border-inline-start:4px solid var(--gold)}
+.caveat{background:light-dark(#F6E9EE,#2E1D25);border-inline-start:4px solid var(--maroon)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--soft)}
+.actions button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700;font-size:15px}
+.actions button:hover{border-color:var(--blue)}
+.actions button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.fu{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fu span{width:100%;font-size:14px;color:var(--mute)}
+.fu button{background:transparent;border:1px solid var(--mag);color:light-dark(var(--mag),#E3A6DA);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:15px;text-align:start}
+.more summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1C2643;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:none}
+</style>
+<main class="w">
+  <div id="log" aria-live="polite"></div>
+</main>
+
+<style>
+.basis{padding:36px 0 50px}
+.basis h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.basis>.w>p{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fig b{display:block;font-size:clamp(30px,5vw,42px);line-height:1.1;font-weight:800;color:var(--hi);direction:ltr;text-align:end}
+.fig.m b{color:var(--mag)}
+.fig span{color:var(--mute);font-size:15px}
+h3{font-size:21px;margin:30px 0 12px;color:var(--hi)}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;padding:5px 0}
+.bar i{display:block;height:16px;border-radius:4px;min-width:3px}
+.bar b{font-weight:700}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3em;gap:4px 10px}.bar i{grid-column:1/-1;grid-row:2}}
+details.box{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+details.box summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;color:var(--hi)}
+#tables{columns:2 320px;gap:28px;font-size:14px;color:var(--mute);padding:0;list-style:none}
+#tables li{break-inside:avoid;padding:3px 0}
+#tables li b{color:var(--ink);font-weight:500}
+.issue{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px}
+</style>
+<section class="basis">
+  <div class="w">
+    <h2>على ماذا يقف الجواب</h2>
+    <p>كل رقم في البوت مستخرج آلياً من الملفات الرسمية ومحفوظ بمكانه. ويُفحص كل جدول بعلاقات الجدول نفسه: ذكور + إناث = الجملة، وعمانيون + وافدون = الإجمالي، ومجموع البنود = الجملة.</p>
+    <div class="figs" id="figs"></div>
+    <h3>الكتاب الإحصائي السنوي 2026: نتيجة فحص الجداول</h3>
+    <div id="ybbars"></div>
+    <details class="box"><summary>ملاحظات على المصدر تستحق المتابعة</summary><div id="issues"></div></details>
+    <details class="box"><summary>أرقام عدّلها المركز بين آخر عددين من النشرة الشهرية</summary><div class="scroll"><table id="revs"><thead><tr><th>الجدول</th><th>البند</th><th>الفترة</th><th>عدد أكتوبر</th><th>عدد نوفمبر</th></tr></thead><tbody></tbody></table></div></details>
+    <details class="box"><summary>كل الجداول المحمّلة</summary><ul id="tables"></ul></details>
+    <p class="note">المصادر: النشرة الإحصائية الشهرية (Excel) والكتاب الإحصائي السنوي (PDF) من أرشيف «مستودع البيانات والتقارير». الأجوبة الذكية يصوغها Claude من هذه البيانات فقط؛ راجع المصدر قبل الاعتماد الرسمي. <a href="https://ov2040.github.io/reports-hub/">لوحة مستودع البيانات والتقارير</a></p>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const SEX={T:'',F:'إناث',M:'ذكور'};
+const NAT={Omani:'عمانيون',Expatriate:'وافدون'};
+const KIND={value:'',change_pct:'نسبة تغير %',weight:'وزن',share_pct:'نسبة مساهمة %'};
+const VER={excel:['من ملف Excel الرسمي','b-excel'],validated:['متحقق حسابياً','b-validated'],partial:['متحقق جزئياً','b-partial'],unchecked:['غير مفحوص حسابياً','b-unchecked'],failed:['يحتاج مراجعة','b-failed']};
+const APP_URL='https://claude.ai/artifact/F43bAuDvEQhCtb6m6JYqtE';
+let META=null,ROWS=[],TB={},sample=null,busy=false,HIST=[],CARDS=0,CALLS=0;
+const AI=typeof window.claude!=='undefined'&&window.claude&&typeof window.claude.use==='function';
+const C={};
+const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800);}
+function fmt(v){if(typeof v!=='number')return v??'';const a=Math.abs(v);return v.toLocaleString('en',{maximumFractionDigits:a>=1000?0:a>=100?1:2});}
+function unitAr(u,kind){
+  if(kind&&kind!=='value')return '%';
+  u=String(u||'');
+  if(/rate|معدل|%/i.test(u))return '%';
+  if(/mn\.? ?r\.?o|مليون/i.test(u))return 'مليون ر.ع';
+  if(/r\.?o\.? ?\(000\)|\(000\) ?r\.?o/i.test(u))return 'ألف ر.ع';
+  if(/^(no\.?|عدد)$/i.test(u.trim()))return '';
+  return u;
+}
+function get(id){const r=ROWS[id];if(!r)return null;const o={id};META.cols.forEach((c,i)=>o[c]=r[i]);const t=TB[o.table]||{};o.table_ar=t.ar||'';o.table_en=t.en||'';o.note=t.note||'';o.isYB=o.table.startsWith('YB');return o;}
+function period(o){const p=[];if(o.cumulative&&o.month)p.push('تراكمي حتى '+MON[o.month]);else if(o.month)p.push(MON[o.month]);if(o.quarter)p.push('الربع '+o.quarter);if(o.year)p.push(o.year);return p.join(' ');}
+function label(o){return o.item_ar||o.item_en;}
+function dims(o){return [period(o),NAT[o.nationality]||'',SEX[o.sex]||'',KIND[o.kind]||''].filter(Boolean).join(' · ');}
+function where(o){return o.isYB?('صفحة '+String(o.cell).replace('page ','')):('خلية '+o.cell);}
+function pub(o){return o.isYB?META.links.yearbook.name:META.links.bulletin.name;}
+function tname(o){const id=o.table.replace(/^YB /,'');const n=/^p\d+$/.test(id)?'':('جدول '+id+' ');return (n+(o.table_ar||o.table_en)).trim();}
+function link(o){if(o.isYB)return META.links.yearbook.pdf+'#page='+String(o.cell).replace('page ','');return META.links.bulletin.xls;}
+function srcText(o){return pub(o)+'، '+tname(o)+'، '+where(o)+' — '+VER[o.verify][0];}
+
+async function load(){
+  const res=await fetch('data.json');const rd=res.body.getReader();let got=0,ch=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#status').textContent='جارٍ تحميل البيانات… '+(got/1048576).toFixed(1)+' م.ب';}
+  const all=new Uint8Array(got);let off=0;for(const c of ch){all.set(c,off);off+=c.length;}
+  const D=JSON.parse(new TextDecoder().decode(all));META=D.meta;ROWS=D.rows;
+  META.cols.forEach((c,i)=>C[c]=i);
+  META.tables.forEach(t=>TB[t.id]=t);
+  const TM={};META.tables.forEach(t=>TM[t.id]=norm(t.ar+' '+t.en+' '+t.id));
+  ROWS.forEach(r=>{r._l=norm(r[3]+' '+r[4]);r._t=norm([r[1],r[2],r[3],r[4],r[5]].join(' '))+' '+(TM[r[0]]||'')});
+  render();
+}
+
+function render(){
+  const s=META.stats,y=META.yb;
+  $('#meta').innerHTML=[[s.records.toLocaleString('en'),'رقماً بمصدره'],[s.tables,'جدولاً'],[y.passed.toLocaleString('en'),'فحصاً حسابياً ناجحاً'],[META.revisions.length,'تعديلاً رصدناه']].map(m=>`<span><b>${esc(m[0])}</b>${esc(m[1])}</span>`).join('');
+  $('#figs').innerHTML=[[y.tables,'جدولاً مستخرجاً من الكتاب السنوي'],[y.validated,'جدولاً اجتاز كل الفحوص'],[y.passed.toLocaleString('en'),'فحصاً حسابياً ناجحاً من '+y.checks.toLocaleString('en')],[META.revisions.length,'رقماً عدّله المركز بين عددين','m']].map(f=>`<div class="fig ${f[2]||''}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  const bars=[['اجتاز كل الفحوص',y.validated,'var(--ok)'],['اجتاز أغلب الفحوص',y.partial,'var(--gold)'],['لا توجد علاقة حسابية لفحصه',y.unchecked,'#7C87A3'],['يحتاج مراجعة',y.failed,'var(--maroon)']];
+  $('#ybbars').innerHTML=bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><i style="width:${Math.max(.4,100*b[1]/y.tables).toFixed(1)}%;background:${b[2]}"></i><b>${b[1]}</b></div>`).join('')+`<p class="note">${y.pages} صفحة: ${y.tables} جدولاً مستخرجاً، و${y.image} صفحة صور بلا نص لم تُقرأ بعد، و${y.notable} صفحة مقدمات ورسوم بيانية.</p>`;
+  $('#issues').innerHTML=META.tables.filter(t=>t.note).map(t=>`<div class="issue"><b>${esc(t.id.replace('YB ','الكتاب السنوي – '))}</b> (صفحة ${esc((t.pages||[]).join('، '))}): ${esc(t.note)}</div>`).join('');
+  $('#revs tbody').innerHTML=META.revisions.map(r=>`<tr><td>${esc(r.table)}</td><td>${esc(r.item_ar||r.item_en)}</td><td>${esc((r.month?MON[r.month]:'الربع '+r.quarter)+' '+r.year)}</td><td>${esc(fmt(r.oct_issue))}</td><td>${esc(fmt(r.nov_issue))}</td></tr>`).join('');
+  $('#tables').innerHTML=META.tables.map(t=>`<li><b>${esc(t.id)}</b> ${esc(t.ar||t.en)}</li>`).join('');
+  const qs=['كم عدد المشتغلين في قطاع التشييد في 2025؟ وكم منهم عمانيون؟','قارن المواليد الأحياء في 2023 و2024 و2025','ما معدل الباحثين عن عمل في أكتوبر 2026 حسب المحافظات؟','ما الأرقام التي عدّلها المركز في نشرة نوفمبر؟','كم بلغ إجمالي الائتمان المصرفي في 2025؟'];
+  $('#chips').innerHTML=qs.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+  $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;ask();});
+  $('#send').disabled=false;$('#status').textContent='البيانات جاهزة ('+META.links.bulletin.name+' و'+META.links.yearbook.name+'، تحديث '+META.built+'). اكتب سؤالك أو اختر مثالاً.';
+  if(!AI){const m=$('#mode');m.hidden=false;m.innerHTML='هذه نسخة البحث في البيانات: تعرض الأرقام المطابقة لكلمات سؤالك بمصادرها. للجواب الذكي والمقارنات افتح <a href="'+APP_URL+'" target="_blank" rel="noopener">«اسأل المرصد» على Claude</a>.';$('#send').textContent='ابحث';}
+  const th=document.querySelectorAll('#revs th');if(th.length>4){th[3].textContent='عدد '+((META.links.bulletin.prev_name||'').split('– ')[1]||'سابق');th[4].textContent='عدد '+((META.links.bulletin.name||'').split('– ')[1]||'أحدث');}
+  if(!window.claude){$('#status').innerHTML='نسخة البحث المباشر: تعرض الأرقام المطابقة لكلماتك مع مصادرها. للجواب المصاغ والمقارنات افتح <a style="color:#fff;font-weight:700" href="'+APP_URL+'" target="_blank" rel="noopener">«اسأل المرصد» على Claude</a>.';}
+}
+
+function brief(o){return {id:'r'+o.id,table:o.table,table_title:o.table_ar||o.table_en,item:label(o),item_en:o.item_en,period:period(o),nationality:o.nationality||'',sex:o.sex||'',kind:o.kind,header:o.header,value:o.value,unit:unitAr(o.unit,o.kind)||o.unit,where:where(o),source:pub(o),verification:VER[o.verify][0]};}
+function searchData(inp){
+  const terms=(inp.terms||[]).map(norm).filter(Boolean);const out=[];
+  const W=terms.map(t=>{let df=0;for(const r of ROWS)if(r._t.includes(t))df++;return df?Math.log(1+ROWS.length/df):0;});
+  for(let i=0;i<ROWS.length;i++){const r=ROWS[i];
+    if(inp.table&&r[0]!==inp.table)continue;
+    if(inp.source==='yearbook'&&!r[0].startsWith('YB'))continue;
+    if(inp.source==='bulletin'&&r[0].startsWith('YB'))continue;
+    if(inp.year&&r[C.year]!==inp.year)continue;
+    if(inp.month&&r[C.month]!==inp.month)continue;
+    let sc=0,hit=0;for(let k=0;k<terms.length;k++){const t=terms[k];if(r._t.includes(t)){hit++;sc+=W[k]*(r._l.includes(t)?2:1);}}
+    if(terms.length&&!sc)continue;out.push([sc+hit*0.01,i]);}
+  out.sort((a,b)=>b[0]-a[0]);
+  return {matches:out.length,rows:out.slice(0,Math.min(inp.limit||50,120)).map(([s,i])=>brief(get(i)))};
+}
+function getTable(inp){const out=[];for(let i=0;i<ROWS.length&&out.length<160;i++)if(ROWS[i][0]===inp.table)out.push(brief(get(i)));return {table:inp.table,note:(TB[inp.table]||{}).note||'',rows:out};}
+function listTables(inp){const q=norm((inp&&inp.contains)||'');return META.tables.filter(t=>!q||norm(t.ar+' '+t.en+' '+t.id).includes(q)).slice(0,150).map(t=>({id:t.id,title:t.ar||t.en,title_en:t.en,values:t.n,source:t.source==='yearbook'?'الكتاب السنوي 2026':'النشرة الشهرية نوفمبر 2026'}));}
+function getRevisions(inp){let r=META.revisions;if(inp&&inp.table)r=r.filter(x=>x.table===inp.table);return {count:r.length,items:r.slice(0,60).map(x=>({table:x.table,item:x.item_ar||x.item_en,period:(x.month?MON[x.month]:'الربع '+x.quarter)+' '+x.year,october_issue:x.oct_issue,november_issue:x.nov_issue,cell:x.cell_nov}))};}
+const TOOLS=[
+ {name:'list_tables',description:'List available tables (id, title, number of values, source). Optional "contains" filters titles by a word (Arabic or English). Yearbook table ids start with "YB".',inputSchema:{type:'object',properties:{contains:{type:'string'}}},execute:i=>listTables(i)},
+ {name:'search_data',description:'Search extracted statistical values. terms: Arabic and English keywords and short stems matched against table title, item label and column header (e.g. ["تشييد","construction"]). Optional: table id, source ("bulletin" = monthly bulletin Nov 2026 with latest months; "yearbook" = Statistical Year Book 2026, annual data mostly up to 2025), year, month. Each row has an id like "r123".',inputSchema:{type:'object',properties:{terms:{type:'array',items:{type:'string'}},table:{type:'string'},source:{type:'string',enum:['bulletin','yearbook']},year:{type:'integer'},month:{type:'integer'},limit:{type:'integer'}},required:['terms']},execute:i=>searchData(i)},
+ {name:'get_table',description:'Return all rows (up to 160) of one table by id, to compare items within it (e.g. all governorates).',inputSchema:{type:'object',properties:{table:{type:'string'}},required:['table']},execute:i=>getTable(i)},
+ {name:'get_revisions',description:'Values NCSI changed between the October and November 2026 issues of the Monthly Statistical Bulletin.',inputSchema:{type:'object',properties:{table:{type:'string'}}},execute:i=>getRevisions(i)}
+].map(t=>({...t,execute:async i=>{CALLS++;$('#status').textContent='يبحث في البيانات… ('+CALLS+')';return t.execute(i||{});}}));
+
+const RULES=`أنت «اسأل المرصد»، مساعد إحصائي لفريق رؤية عُمان 2040.
+قواعد صارمة:
+- لا تستخدم أي رقم إلا من نتائج الأدوات في هذه المحادثة. ممنوع المعرفة العامة.
+- ابحث بكلمات عربية وإنجليزية (search_data)، واستخدم list_tables وget_table عند الحاجة، وكرر البحث بصيغ مختلفة قبل أن تقول غير متوفر.
+- انتبه للوحدة والفترة (شهر، تراكمي، ربع، سنة) والجنسية والجنس، ولا تخلط بينها.
+- اختر من الكتاب السنوي للبيانات السنوية ومن النشرة لأحدث الأشهر.
+- إذا كان الرقم «غير مفحوص» أو «يحتاج مراجعة» فاذكر ذلك في caveat.
+الإخراج النهائي: كائن JSON واحد فقط، بلا أي نص قبله أو بعده، بهذا الشكل:
+{"answer":"جواب مباشر مختصر من جملة إلى ثلاث جمل بالعربية الفصحى، بأرقام إنجليزية","facts":[{"id":"r123","label":"وصف قصير جداً للرقم"}],"calc":"إن كانت هناك مقارنة: الفرق ونسبة التغير وطريقة الحساب في سطر، وإلا فاتركه فارغاً","caveat":"تنبيه مهم إن وجد وإلا فارغ","followups":["سؤال متابعة قصير","سؤال متابعة قصير"]}
+- facts: كل رقم ذكرته في answer أو calc يجب أن يكون له id من نتائج الأدوات، بحد أقصى 12، بترتيب منطقي.
+- إذا لم تجد البيانات: answer يوضح ذلك ويذكر أقرب المتوفر، وfacts للمتوفر فقط.`;
+
+function parseJSON(t){try{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)return null;return JSON.parse(t.slice(a,b+1));}catch(e){return null;}}
+
+function newCard(q){
+  const n=++CARDS;const el=document.createElement('article');el.className='card';el.id='a'+n;
+  el.innerHTML=`<div class="q"></div><div class="body"><p class="think">يبحث في البيانات…</p></div>`;
+  el.querySelector('.q').textContent=q;$('#log').prepend(el);el.scrollIntoView({behavior:'smooth',block:'start'});return el;
+}
+function factLine(o,lab){const u=unitAr(o.unit,o.kind);return `• ${lab}: ${fmt(o.value)}${u?' '+u:''}${dims(o)?' ('+dims(o)+')':''}`;}
+function asText(q,res,F){let t=`السؤال: ${q}\n\n${res.answer||''}\n`;if(F.length)t+='\nالأرقام:\n'+F.map(({o,lab})=>factLine(o,lab)+`\n   المصدر: ${srcText(o)}\n   ${link(o)}`).join('\n')+'\n';if(res.calc)t+=`\nالحساب: ${res.calc}\n`;if(res.caveat)t+=`\nتنبيه: ${res.caveat}\n`;t+=`\n— «اسأل المرصد»، نموذج تجريبي، بيانات المركز الوطني للإحصاء والمعلومات`;return t;}
+function asShare(q,res,F){let t=`*${q}*\n${res.answer||''}\n`;if(F.length)t+='\n'+F.map(({o,lab})=>factLine(o,lab)+`\n  المصدر: ${pub(o)}، ${tname(o)}، ${where(o)}`).join('\n')+'\n';if(res.caveat)t+=`\nتنبيه: ${res.caveat}\n`;t+=`\nجرّب «اسأل المرصد»: ${APP_URL}`;return t;}
+function asTSV(F){const h=['البند','القيمة','الوحدة','الفترة','الجنسية','الجنس','الإصدار','الجدول','الموقع','التحقق','الرابط'];const cl=s=>String(s??'').replace(/[\t\n]/g,' ');return [h.join('\t')].concat(F.map(({o,lab})=>[lab,o.value,unitAr(o.unit,o.kind),period(o),NAT[o.nationality]||'',SEX[o.sex]||(o.sex==='T'?'الجملة':''),pub(o),tname(o),where(o),VER[o.verify][0],link(o)].map(cl).join('\t'))).join('\n');}
+function asCites(F){const seen=new Set();return F.map(({o})=>{const k=pub(o)+tname(o)+where(o);if(seen.has(k))return null;seen.add(k);return `${pub(o)}، ${tname(o)}، ${where(o)}\n${link(o)}`;}).filter(Boolean).join('\n\n');}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?msg:'تعذّر النسخ تلقائياً');}}
+
+function fill(el,q,res){
+  const facts=(res.facts||[]).map(f=>{const id=parseInt(String(f.id).replace(/\D/g,''),10);const o=get(id);return o?{o,lab:f.label||label(o)}:null;}).filter(Boolean);
+  const body=el.querySelector('.body');body.innerHTML='';
+  const p=document.createElement('p');p.className='ans';p.textContent=res.answer||'';body.append(p);
+  if(facts.length){
+    const box=document.createElement('div');box.className='facts';
+    box.innerHTML=facts.map(({o,lab})=>{const u=unitAr(o.unit,o.kind);const v=VER[o.verify];
+      return `<div class="fact"><div class="lab">${esc(lab)}</div><div class="val">${esc(fmt(o.value))}${u?`<small>${esc(u)}</small>`:''}</div><div class="det">${esc(dims(o)||label(o))}</div>
+      <div class="src"><span>${esc(pub(o))}، ${esc(tname(o))}، ${esc(where(o))}</span><span class="badge ${v[1]}">${esc(v[0])}</span><a href="${esc(link(o))}" target="_blank" rel="noopener">فتح المصدر الرسمي</a></div></div>`;}).join('');
+    body.append(box);
+  }
+  if(res.calc){const d=document.createElement('div');d.className='calc';d.textContent=res.calc;body.append(d);}
+  if(res.caveat){const d=document.createElement('div');d.className='caveat';d.textContent=res.caveat;body.append(d);}
+  [...new Set(facts.map(f=>f.o.note).filter(Boolean))].forEach(n=>{const d=document.createElement('div');d.className='caveat';d.textContent='ملاحظة على المصدر: '+n;body.append(d);});
+  if(facts.length){
+    const det=document.createElement('details');det.className='more';
+    det.innerHTML=`<summary>عرض الأرقام كجدول</summary><div class="scroll"><table><tr><th>البند</th><th>القيمة</th><th>الوحدة</th><th>الفترة والتفصيل</th><th>المصدر</th><th>التحقق</th></tr>${facts.map(({o,lab})=>`<tr><td>${esc(lab)}</td><td>${esc(fmt(o.value))}</td><td>${esc(unitAr(o.unit,o.kind))}</td><td>${esc(dims(o))}</td><td>${esc(tname(o))}، ${esc(where(o))}</td><td>${esc(VER[o.verify][0])}</td></tr>`).join('')}</table></div>`;
+    body.append(det);
+  }
+  if(res.followups&&res.followups.length){
+    const fu=document.createElement('div');fu.className='fu';fu.innerHTML='<span>أسئلة متابعة</span>'+res.followups.slice(0,4).map(x=>`<button type="button">${esc(x)}</button>`).join('');
+    fu.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;ask();});body.append(fu);
+  }
+  const act=document.createElement('div');act.className='actions';
+  act.innerHTML=`<button class="pri" data-a="copy">نسخ الجواب مع المصادر</button><button data-a="xls">نسخ كجدول للإكسل</button><button data-a="share">نسخ للمشاركة</button><button data-a="cite">نسخ المصادر فقط</button>`;
+  act.onclick=e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;
+    const txt=k==='copy'?asText(q,res,facts):k==='xls'?asTSV(facts):k==='share'?asShare(q,res,facts):asCites(facts);
+    copy(txt,{copy:'نُسخ الجواب مع مصادره',xls:'نُسخ الجدول — الصقه في Excel',share:'نُسخ نص المشاركة',cite:'نُسخت المصادر'}[k]);};
+  el.append(act);
+}
+
+async function ask(){
+  const q=$('#q').value.trim();if(!q||busy||!META)return;
+  busy=true;$('#send').disabled=true;$('#q').value='';CALLS=0;
+  const el=newCard(q);
+  if(!sample&&AI){try{sample=await window.claude.use('sample');}catch(e){sample=null;}}
+  if(!sample){offline(el,q);done();return;}
+  const msgs=[];
+  HIST.slice(-2).forEach(h=>{msgs.push({role:'user',content:h.q});msgs.push({role:'assistant',content:h.a});});
+  msgs.push({role:'user',content:RULES+'\n\nالسؤال: '+q});
+  if(msgs.length>1)msgs[0].content='(سياق: أسئلة سابقة في نفس الجلسة)\n'+msgs[0].content;
+  try{
+    const r=await sample(msgs,{tools:TOOLS,modelTier:'default',cache:false,onText:()=>{const t=el.querySelector('.think');if(t)t.textContent='يصوغ الجواب…';}});
+    let res=parseJSON(r.text);
+    if(!res)res={answer:r.text.replace(/```[\s\S]*?```/g,'').trim(),facts:[]};
+    fill(el,q,res);HIST.push({q,a:JSON.stringify({answer:res.answer,facts:res.facts})});
+  }catch(e){
+    if(e&&e.code==='not_granted')offline(el,q);
+    else el.querySelector('.body').innerHTML=`<p class="caveat">تعذّر الحصول على جواب الآن (${esc(e&&e.code||'خطأ')}). حاول بعد قليل.</p>`;
+  }
+  done();
+}
+function done(){busy=false;$('#send').disabled=false;$('#status').textContent='جاهز لسؤالك التالي.';}
+const STOP=new Set(['في','من','ما','ماذا','كم','هو','هي','عن','حسب','على','عدد','بلغ','كان','كانت','مع','الى','إلى','بين','قارن','اعط','اعطني','هل','او','أو','و','ثم','منهم','منها','سنه','سنة','عام','لعام','خلال','اجمالي','إجمالي']);
+function offline(el,q){
+  const yrs=(q.match(/(?:19|20)\d\d/g)||[]).map(Number);
+  const terms=norm(q.replace(/(?:19|20)\d\d/g,' ')).replace(/[؟?،,.:]/g,' ').split(' ').map(w=>w.replace(/^(وال|بال|لل|ال|و)/,'')).filter(w=>w.length>2&&!STOP.has(w));
+  let rows=searchData({terms,limit:60}).rows;
+  if(yrs.length){const f=rows.filter(x=>yrs.some(y=>String(x.period).includes(y)));if(f.length)rows=f;}
+  rows=rows.slice(0,12);
+  fill(el,q,{answer:rows.length?('أقرب '+rows.length+' أرقام مطابقة لكلمات سؤالك ('+terms.join('، ')+(yrs.length?'، '+yrs.join('، '):'')+'). للجواب الذكي والمقارنة استخدم «اسأل المرصد» على Claude.'):'لم أجد أرقاماً مطابقة. جرّب كلمات أخرى أو بالإنجليزية.',facts:rows.map(x=>({id:x.id,label:x.item}))});
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();ask();});
+load().catch(()=>{$('#status').textContent='تعذّر تحميل البيانات.';});
+}
+</script>
+</body>
+</html>
