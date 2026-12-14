@@ -10,4 +10,5 @@ python3 marsad/pipeline/extract_excel.py $W/files/bulletin_prev.xlsx "bulletin p
 python3 marsad/pipeline/checks.py $W/nov.json $W/oct.json $W/checks.json
 python3 marsad/pipeline/yearbook.py $W/files/yearbook.pdf $W/yb_all.json
 python3 marsad/pipeline/build_data.py
-echo "تم: site/marsad/data.json"
+python3 marsad/pipeline/build_catalog.py
+echo "تم: site/marsad/data.json و site/marsad/catalog.json"

@@ -88,7 +88,7 @@ def session() -> requests.Session:
     return _session
 
 
-def http_get(url: str, *, timeout: int = 60, tries: int = 3, **kw) -> requests.Response | None:
+def http_get(url: str, *, timeout: "int | tuple" = 60, tries: int = 3, **kw) -> requests.Response | None:
     for i in range(tries):
         try:
             r = session().get(url, timeout=timeout, **kw)
