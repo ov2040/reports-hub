@@ -11,4 +11,6 @@ python3 marsad/pipeline/checks.py $W/nov.json $W/oct.json $W/checks.json
 python3 marsad/pipeline/yearbook.py $W/files/yearbook.pdf $W/yb_all.json
 python3 marsad/pipeline/build_data.py
 python3 marsad/pipeline/build_catalog.py
+# يُحفظ بعد نجاح البناء فقط: الملفات التي بُني منها الإصدار الحالي (يستخدمه التشغيل الآلي ليعرف متى يعيد البناء)
+cp $W/state.json marsad/state.json
 echo "تم: site/marsad/data.json و site/marsad/catalog.json"

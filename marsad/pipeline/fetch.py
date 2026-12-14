@@ -21,6 +21,23 @@ if len(bul) < 2 or not yb:
     sys.exit("not enough archived files")
 plan = {"bulletin_new.xlsx": archived(bul[0], "xls_ar"), "bulletin_prev.xlsx": archived(bul[1], "xls_ar"),
         "yearbook.pdf": archived(yb[0], "pdf_ar")}
+
+# --check: compare the archive files this build would use with the last build (marsad/state.json).
+# Prints changed=true|false (for GitHub Actions) and downloads nothing.
+STATE = "marsad/state.json"
+if "--check" in sys.argv:
+    try:
+        last = json.load(open(STATE)).get("files")
+    except (OSError, ValueError):
+        last = None
+    print(f"changed={'true' if last != plan else 'false'}")
+    for name, url in plan.items():
+        print(f"  {name}: {'same' if last and last.get(name) == url else 'NEW'} {url}", file=sys.stderr)
+    sys.exit(0)
+
+json.dump({"files": plan, "titles": {"bulletin_new": bul[0]["title_en"], "bulletin_prev": bul[1]["title_en"],
+                                     "yearbook": yb[0]["title_en"]}},
+          open(f"{WORK}/state.json", "w"), ensure_ascii=False, indent=1)
 for name, url in plan.items():
     path = f"{WORK}/files/{name}"
     print("download", url)

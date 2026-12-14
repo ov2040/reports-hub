@@ -1,0 +1,12 @@
+{
+ "files": {
+  "bulletin_new.xlsx": "https://github.com/ov2040/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__november_2026_ar_1796026594.xlsx",
+  "bulletin_prev.xlsx": "https://github.com/ov2040/reports-hub/releases/download/archive-2026-11/monthly_statistical_bulletin__october_2026_ar_1792565580.xlsx",
+  "yearbook.pdf": "https://github.com/ov2040/reports-hub/releases/download/archive-2026-11/statistical_year_book_2026___issue_54_ar_1792484794.pdf"
+ },
+ "titles": {
+  "bulletin_new": "Monthly Statistical Bulletin :November 2026",
+  "bulletin_prev": "Monthly Statistical Bulletin :October 2026",
+  "yearbook": "Statistical Year Book 2026 : Issue 54"
+ }
+}
