@@ -3,7 +3,7 @@ name: نشر الموقع (deploy)
 on:
   push:
     branches: [main]
-    paths: ["site/**", "config/**", ".github/workflows/deploy.yml"]
+    paths: ["site/**", "config/**", ".github/workflows/deploy.yml", "marsad/**"]
   workflow_dispatch:
   workflow_call:
 
@@ -26,7 +26,12 @@ jobs:
       - name: Build site
         run: |
           mkdir -p _site/data
+          python3 marsad/pipeline/build_catalog.py
           cp -r site/* _site/
+          python3 marsad/pipeline/build_index.py _site/marsad
+          mv _site/marsad _site/ov360
+          mkdir _site/marsad
+          echo '<!doctype html><meta charset="utf-8"><title>OV360</title><script>location.replace("../ov360/"+location.hash)</script><a href="../ov360/">OV360</a>' > _site/marsad/index.html
           cp data/*.json data/feed.xml _site/data/ 2>/dev/null || true
           [ -d data/diffs ] && cp -r data/diffs _site/data/ || true
           cp config/settings.json config/indicators.json config/bulletin_tables.json _site/data/
