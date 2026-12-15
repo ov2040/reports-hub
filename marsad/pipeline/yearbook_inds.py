@@ -245,7 +245,7 @@ def convert(G):
                 pk, pl = (P[0] // 100 * 100 + m, f"{MON[m]} {P[0] // 100}") if P and m else P if P else (0, "—")
                 if mrow and P and not m and "/" not in P[1] and not re.search(r"أشهر|اشهر|الشهر|شهري", name): pass
                 b = " · ".join(lab + (["النسبة %"] if pct else [])) or "الجملة"
-                cells.append([pk, pl, b, x, f"page {p}", " / ".join(t["har"][j] or t["hen"][j])[:70]])
+                cells.append([pk, pl, b, x, f"page {p}", "" if pk else " / ".join(t["har"][j] or t["hen"][j])[:70]])
             if not cells: continue
             inds.append({"src": "yb", "table": f"YB {k}", "tnum": "" if k[0] == "p" else k, "tar": title, "ten": v["en"], "sec": sec[:80], "name": name, "en": en if en != name else "", "unit": u, "verify": status, "cells": cells})
     # البند نفسه في صفوف متتالية لسنوات مختلفة = مؤشر واحد
