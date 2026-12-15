@@ -3,7 +3,7 @@
 Indicator = one item row of one table (table + section + item). Each indicator keeps its cells as
 (period, breakdown, value, location). Output: site/marsad/catalog.json
 """
-import json, re, collections
+import json, os, re, collections
 
 D = json.load(open("site/marsad/data.json"))
 M = D["meta"]
@@ -97,8 +97,11 @@ def sec_disp(idxs, sec):
     return "" if not cand or NOISE.search(cand) else cand[:60]
 
 
+YB = json.load(open("marsad/yearbook.json", encoding="utf-8")) if os.path.exists("marsad/yearbook.json") else None
 groups = collections.OrderedDict()
 for i, r in enumerate(D["rows"]):
+    if YB and str(r[0]).startswith("YB"):
+        continue  # الكتاب السنوي من قارئه الجديد (yearbook_grid + yearbook_inds)
     name_ar = fix_range((r[C["item_ar"]] or "").strip())
     name_en = fix_range((r[C["item_en"]] or "").strip())
     name = name_ar or name_en
@@ -141,6 +144,16 @@ for (tid, sec, name, name_en), idxs in groups.items():
         "cells": cells,
     })
 
+NOTES = {str(t.get("pages", [""])[0]): t["note"] for t in M["tables"] if t.get("note") and "خريطة خاصة" not in t["note"]} if YB else {}
+if YB:
+    for t in M["tables"]:
+        if "خريطة خاصة" in (t.get("note") or ""): t["note"] = ""  # قُرئ بالقارئ الجديد
+for x in YB["inds"] if YB else []:
+    cells = x["cells"]
+    yrs = sorted({int(c[0]) // 100 for c in cells if c[0]})
+    inds.append({**x, "id": len(inds), "note": NOTES.get(cells[0][4].split()[1], ""), "years": [yrs[0], yrs[-1]] if yrs else [], "dated": bool(yrs),
+                 "clean": bool(yrs) and max(collections.Counter((c[1], c[2]) for c in cells).values()) == 1})
+
 # related: same normalized name in another table
 def nk(s):
     s = re.sub(r"[ً-ْـ]", "", s.lower())
@@ -162,10 +175,10 @@ for r in D["rows"]:
     if len(n) < 2 or n.replace(" ", "").replace(".", "").isdigit():
         no_name_pages[r[C["cell"]]] += 1
 
-out = {"built": M.get("built"), "links": M["links"], "yb": M["yb"], "revisions": M["revisions"],
+out = {"built": M.get("built"), "links": M["links"], "yb": {**M["yb"], **(YB["stats"] if YB else {})}, "revisions": M["revisions"],
        "tables": [{k: t.get(k) for k in ("id", "ar", "en", "source", "note", "pages", "status")} for t in M["tables"]],
-       "review": sorted(no_name_pages, key=lambda p: int(re.sub(r"\D", "", p) or 0)) if no_name_pages else [],
-       "stats": {"cells": len(D["rows"]), "indicators": len(inds), "dated": sum(i["dated"] for i in inds), "clean": sum(i["clean"] for i in inds),
+       "review": sorted(no_name_pages, key=lambda p: int(re.sub(r"\D", "", p) or 0)) if no_name_pages and not YB else sorted({f"page {x[0]}" for x in YB["lost"]}, key=lambda p: int(p.split()[1])) if YB else [],
+       "stats": {"cells": sum(len(i["cells"]) for i in inds), "indicators": len(inds), "dated": sum(i["dated"] for i in inds), "clean": sum(i["clean"] for i in inds),
                  "yb": sum(i["src"] == "yb" for i in inds), "bul": sum(i["src"] == "bul" for i in inds)},
        "inds": inds}
 json.dump(out, open("site/marsad/catalog.json", "w"), ensure_ascii=False, separators=(",", ":"))

@@ -71,6 +71,7 @@ a.row{color:inherit;text-decoration:none}.row:hover{background:var(--soft)}
 .row .n small{display:block}
 .ans{background:var(--soft);border-radius:16px;padding:18px;margin-bottom:22px}
 .ans h2{font-size:20px}.ans .ctx{font-size:15px;color:var(--mute);margin-top:2px}
+.ml{margin-top:10px;border-top:1px solid var(--line)}.ml div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.ml b{font-size:21px;font-weight:800;color:var(--num);font-variant-numeric:tabular-nums}
 .big{font-size:clamp(42px,12vw,60px);font-weight:800;line-height:1.1;color:var(--num);margin-top:10px;font-variant-numeric:tabular-nums}
 .big small{font-size:18px;font-weight:500;color:var(--ink);margin-inline-start:8px}
 .per{margin-top:4px}.per span{color:var(--mute)}
@@ -135,7 +136,7 @@ const digits=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d
 const norm=s=>digits(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^؀-ۿa-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const stem=w=>w.length>4?w.replace(/^(وال|بال|لل|فال|كال|ال|و)/,'').replace(/(يين|يون|ين|ون|ات|ه|ي)$/,''):w.replace(/^ال/,'');
 const fmt=v=>{if(typeof v!=='number')return String(v??'');const a=Math.abs(v);return v.toLocaleString('en',{maximumFractionDigits:a>=1000?0:a>=100?1:a>=1?2:3});};
-const per=(t,k)=>{const y=Math.floor(k/100),m=Math.floor(k%100);return t==='y'?String(y):t==='q'?`الربع ${['','الأول','الثاني','الثالث','الرابع'][m/3]} ${y}`:t==='c'?`${m<99?'حتى نهاية '+MON[m]+' ':''}${y}`:`${MON[m]} ${y}`;};
+const per=(t,k)=>{const y=Math.floor(k/100),m=Math.floor(k%100);return t==='y'?String(y):t==='s'?`${y-1}/${y}`:t==='q'?`الربع ${['','الأول','الثاني','الثالث','الرابع'][m/3]} ${y}`:t==='c'?`${m<99?'حتى نهاية '+MON[m]+' ':''}${y}`:`${MON[m]} ${y}`;};
 const S=r=>D.sources[r.s];
 const generic=/^[-\s]*(ال)?(جمل[ةه]|[إا]جمال[يى]|مجموع)( العام)?\s*$/;
 const clean=s=>s.replace(/^[-\s]+/,'').replace(/^\d+[.)-]\s*/,'').replace(/[\s:-]+$/,'').replace(/[⁽⁾¹²³*]/g,'');
@@ -162,8 +163,9 @@ async function detail(id){const n=Math.floor(id/D.shard);shards[n]??=get(`d/${n}
 
 async function start(){
   D=await get('index.json');
-  R=D.rows.map(x=>({id:x[0],k:x[1],s:x[2],name:x[3],en:x[4],T:D.tables[x[5]],sec:x[6],u:D.units[x[7]]==='?'?'':D.units[x[7]],nu:D.units[x[7]]==='?',y:x[8],t:x[9],v:x[10],w:x[11],b:x[12],old:x[13],aka:x[14],dup:x[15]}));
-  for(const r of R){byId.set(r.id,r);byKey.set(r.k,r);r._n=norm(r.name+' '+r.en);r._t=norm(r.T[1]+' '+r.T[2]+' '+r.sec+' '+r.aka);}
+  R=D.rows.map(x=>({id:x[0],k:x[1],s:x[2],name:x[3],en:x[4],T:D.tables[x[5]],sec:x[6],u:D.units[x[7]]==='?'?'':D.units[x[7]],nu:D.units[x[7]]==='?',y:x[8],t:x[9],v:x[10],w:x[11],b:x[12],old:x[13],aka:x[14],dup:x[15],m:x[16]}));
+  for(const r of R)if(r.m){const v=r.m[3],l=[];for(let i=0;i<v.length;i+=2)l.push([D.labs[v[i]],v[i+1],norm(D.labs[v[i]])]);r.m={t:r.m[0],k:r.m[1],w:r.m[2],l};}
+  for(const r of R){byId.set(r.id,r);byKey.set(r.k,r);r._n=norm(r.name+' '+r.en);r._t=norm(r.T[1]+' '+r.T[2]+' '+r.sec+' '+r.aka+(r.m?' '+r.m.l.map(x=>x[0]).join(' '):''));}
   const toks=s=>norm(s).split(' ').filter(w=>w&&!STOP.has(w)).map(stem);
   for(const q of D.quick)q._a=q.ask.map(toks);
   start.toks=toks;route();
@@ -219,6 +221,18 @@ function search(p){
   out.sort((a,b)=>b[0]-a[0]);search.sure=!!(full.length&&out[0]&&out[0][2]);return out.map(x=>x[1]);
 }
 
+// بند له عدة أرقام في الفترة نفسها: الرقم الذي سُئل عنه إن حُدد، وإلا أهم الأرقام معاً
+function narrow(r,words){
+  const ts=words.map(stem).filter(w=>w.length>1&&!norm(r.name).split(' ').some(n=>stem(n)===w));
+  const sc=r.m.l.map(x=>{const p=x[2].split(' ').map(stem);return ts.filter(t=>p.some(q=>q.startsWith(t))).length;}),mx=Math.max(...sc);
+  let l=r.m.l.filter((x,i)=>sc[i]===mx);
+  if(mx&&l.length>1){const n=Math.min(...l.map(x=>x[2].split(' ').length)),s=l.filter(x=>x[2].split(' ').length===n);if(s.length===1)l=s;}
+  return {l,hit:mx>0};
+}
+function ansM(r,words){const n=narrow(r,words);return n.l.length===1?{...ansOf(r),t:r.m.t,s:[r.m.k,n.l[0][1]],w:r.m.w,b:n.l[0][0]}:null;}
+function cardM(r,words){const n=narrow(r,words),l=[...n.l,...(n.hit?[]:[])],sh=l.slice(0,8);
+  return `<section class="ans"><h2>${esc(title(r))}</h2><p class="ctx">${esc(ctx(r))}</p><p class="per"><b>${esc(per(r.m.t,r.m.k))}</b>${r.u?' · '+esc(r.u):''}</p><div class="ml">${sh.map(x=>`<div><span>${esc(x[0])}</span><b class="ltr">${esc(fmt(x[1]))}</b></div>`).join('')}</div><p class="from">المصدر: <a href="${esc(link(r,r.m.w))}" target="_blank" rel="noopener">${esc(cite(r,r.m.w))}</a></p><div class="act"><button type="button" class="main" data-k="${r.k}">${l.length>8?`كل الأرقام (${l.length})`:'التفاصيل'}</button></div></section>`;}
+
 function card(a,yr,lead){
   const i=Math.max(0,at(a,yr));
   const c=change(a,i);
@@ -229,7 +243,7 @@ function card(a,yr,lead){
   <div class="act">${lead?`<button type="button" class="main" data-k="${a.r.k}">التفاصيل</button>`:''}<button type="button" data-c="num"${lead?'':' class="main"'}>نسخ مع المصدر</button>${lead?'':'<button type="button" data-c="lnk">مشاركة</button>'}</div></section>`;}
 function line(a,yr,extra){
   const i=at(a,yr),has=i>=0&&a.s.length;
-  return `<button type="button" class="row" data-k="${a.r.k}"><span><b>${esc(a.title)}</b><small>${esc([extra||a.ctx,S(a.r).short].filter(Boolean).join(' · '))}</small></span><span class="n">${has?`<b class="ltr">${esc(fmt(a.s[i+1]))}${a.u==='%'?'%':''}</b><small>${esc([a.u==='%'?'':a.u,per(a.t,a.s[i]),a.b&&!a.quick?a.b:''].filter(Boolean).join(' · '))}</small>`:'<small>عرض الجدول</small>'}</span></button>`;}
+  return `<button type="button" class="row" data-k="${a.r.k}"><span><b>${esc(a.title)}</b><small>${esc([extra||a.ctx,S(a.r).short].filter(Boolean).join(' · '))}</small></span><span class="n">${has?`<b class="ltr">${esc(fmt(a.s[i+1]))}${a.u==='%'?'%':''}</b><small>${esc([a.u==='%'?'':a.u,per(a.t,a.s[i]),a.b&&!a.quick?a.b:''].filter(Boolean).join(' · '))}</small>`:(a.r.m&&!a.s.length?`<b class="ltr">${esc(fmt(a.r.m.l[0][1]))}</b><small>${esc(a.r.m.l[0][0].slice(0,26)+' · '+per(a.r.m.t,a.r.m.k))}</small>`:'<small>عرض الجدول</small>')}</span></button>`;}
 function filter(){return D.sources.length<2?'':`<div class="pick" role="group" aria-label="المصدر">${[{id:'all',short:'كل المصادر'},...D.sources].map(s=>`<button type="button" data-s="${esc(s.id)}" aria-pressed="${s.id===src}">${esc(s.short)}</button>`).join('')}</div>`;}
 
 function spark(a){ // خط الاتجاه من القيم نفسها، الأقدم يساراً والأحدث يميناً عند النقطة الذهبية
@@ -257,12 +271,14 @@ function results(){
   const q=quick(p);let list=search(p),top=q&&q.a;
   const who=p.words.filter(w=>/^(ال)?(عماني|وافد|ذكور|اناث|نساء|رجال)/.test(w)).map(stem); // سؤال عن فئة: لا يُجاب بالمجموع
   if(!top&&search.sure&&at({s:list[0].v},p.yr)>=0&&who.every(w=>norm(list[0].name+' '+list[0].b).includes(w)))top=ansOf(list[0]);
-  const skip=new Set([top&&top.r.id,...(q?q.also.map(a=>a.r.id):[])]);
-  cur=[...(q?q.also:[]),...list.filter(r=>!skip.has(r.id)).map(ansOf)];
-  if(!top&&!cur.length){
+  let multi=null; // البند الأول له عدة أرقام
+  if(!top&&search.sure&&list[0].m&&(!p.yr||Math.floor(list[0].m.k/100)===p.yr)){top=ansM(list[0],p.words);if(!top)multi=list[0];}
+  const skip=new Set([top&&top.r.id,multi&&multi.id,...(q?q.also.map(a=>a.r.id):[])]);
+  cur=[...(q?q.also:[]),...list.filter(r=>!skip.has(r.id)).map(r=>(r.m&&ansM(r,p.words))||ansOf(r))];
+  if(!top&&!multi&&!cur.length){
     M.innerHTML=filter()+`<div class="none"><h2>لا يوجد رقم مطابق${src!=='all'?' في هذا المصدر':''}</h2><p>${p.yr?`قد لا تتوفر سنة ${p.yr}. جرّب البحث بلا سنة.`:'جرّب كلمة أقصر أو مرادفاً، بالعربية أو الإنجليزية.'}</p></div>`;M._top=null;library(p).catch(()=>{});return;}
   M._top=top;M._yr=p.yr;
-  M.innerHTML=filter()+(top?card(top,p.yr,1):'')+(cur.length?`<p class="lbl">${top?'نتائج أخرى':'النتائج'} (${cur.length.toLocaleString('en')})</p><div class="rows">${cur.slice(0,shown).map(a=>line(a,p.yr)).join('')}</div>`:'')+(cur.length>shown?'<button type="button" class="more" data-more>عرض المزيد</button>':'');
+  M.innerHTML=filter()+(top?card(top,p.yr,1):multi?cardM(multi,p.words):'')+(cur.length?`<p class="lbl">${top||multi?'نتائج أخرى':'النتائج'} (${cur.length.toLocaleString('en')})</p><div class="rows">${cur.slice(0,shown).map(a=>line(a,p.yr)).join('')}</div>`:'')+(cur.length>shown?'<button type="button" class="more" data-more>عرض المزيد</button>':'');
   library(p).catch(()=>{});
 }
 async function byNumber(n){
@@ -318,12 +334,12 @@ async function page(p){
     <h2>مكتبة الإصدارات</h2><p>البحث يشمل أيضاً عناوين ${n(A.library)} إصدار رصدها مستودع البيانات والتقارير. تظهر تحت النتائج مع رابط الملف الرسمي.</p><h2>ملاحظات</h2>
     ${bul?`<details><summary>أرقام عدّلها المركز بين آخر عددين (${A.revisions.length})</summary><div class="scroll"><table><tr><th>البند</th><th>الفترة</th><th class="n">السابق</th><th class="n">الأحدث</th></tr>${A.revisions.map(r=>`<tr><td>${esc(clean(r.item_ar||r.item_en||''))}</td><td>${esc((r.month?MON[r.month]:'الربع '+r.quarter)+' '+r.year)}</td><td class="n"><span class="ltr">${esc(fmt(r.oct_issue))}</span></td><td class="n"><span class="ltr">${esc(fmt(r.nov_issue))}</span></td></tr>`).join('')}</table></div></details>`:''}
     <details><summary>ملاحظات على ملفات المصدر (${A.notes.length})</summary><div>${A.notes.map(t=>`<p style="margin-top:8px"><b>${esc(t.id.replace('YB ','الكتاب السنوي، جدول '))}:</b> ${esc(t.note)}</p>`).join('')}</div></details>
-    <details><summary>صفحات لم تُقرأ بعد</summary><div><p>${y.image} صفحة في الكتاب السنوي صور بلا نص.${A.review.length?` و${A.review.length} صفحة فيها أرقام بلا تسميات مقروءة: ${esc(A.review.map(x=>x.replace('page ','')).join('، '))}.`:''}</p></div></details></div>`;
+    <details><summary>اكتمال الكتاب السنوي</summary><div><p>قُرئت كل جداول الكتاب: ${y.tables} جدولاً، ${n(y.values)} رقماً. ${y.image} صفحة بلا نص: فواصل بيضاء وخريطة. رقمان مطبوعان خارج صفوف جدوليهما لم يُضافا (صفحتا 265 و406).</p></div></details></div>`;
   }else M.innerHTML=`<div class="page"><h1>المنهجية</h1><p>كل رقم منقول من ملف رسمي ومحفوظ مع مكانه فيه. لا يُولَّد أي رقم، ولا يُستخدم الذكاء الاصطناعي في الإجابة. ملخصات الكتب وحدها أُعدت بمساعدته، ومع كل معلومة فيها صفحتها.</p>
-    <h2>كيف تظهر الإجابة</h2><ul><li>يظهر رقم مباشر فقط عندما يكون محدداً بوضوح في المصدر. غير ذلك يُعرض الجدول كما هو.</li><li>نسبة التغير محسوبة بين الفترتين المذكورتين بجانبها.</li><li>عند كتابة سنة، تُقدَّم الأرقام السنوية على الشهرية.</li><li>كل رقم يبقى منسوباً إلى مصدره.</li></ul>
-    <h2>المكرر</h2><p>لا يُحذف أي رقم. المكرر يُخفى من النتائج فقط:</p><ul><li>${n(A.cleaning.series_joined)} مؤشراً مقسوماً على صفحتين في الكتاب يُعرض سلسلة واحدة.</li><li>${n(A.cleaning.repeat_inds)} بنداً مطبوعاً في أكثر من جدول يظهر مرة واحدة. افتحه لتجد نسخه تحت «البند نفسه في جداول أخرى».</li></ul>
+    <h2>كيف تظهر الإجابة</h2><ul><li>يظهر رقم مباشر فقط عندما يكون محدداً بوضوح في المصدر. إذا كان للبند أكثر من رقم في السنة نفسها تظهر الأرقام معاً بتسمياتها.</li><li>نسبة التغير محسوبة بين الفترتين المذكورتين بجانبها.</li><li>عند كتابة سنة، تُقدَّم الأرقام السنوية على الشهرية.</li><li>كل رقم يبقى منسوباً إلى مصدره.</li></ul>
+    <h2>المكرر</h2><p>لا يُحذف أي رقم. المكرر يُخفى من النتائج فقط:</p><ul><li>المؤشر المقسوم في الكتاب على صفحتين (2016–2020 ثم 2021–2025) يُعرض سلسلة واحدة.</li><li>${n(A.cleaning.repeat_inds)} بنداً مطبوعاً في أكثر من جدول يظهر مرة واحدة. افتحه لتجد نسخه تحت «البند نفسه في جداول أخرى».</li></ul>
     <h2>درجات التحقق</h2><ul><li><b>مقروء من ملف Excel الرسمي:</b> من خلية الملف مباشرة.</li><li><b>متحقق حسابياً:</b> اجتاز الجدول كل الفحوص، مثل ذكور + إناث = الجملة.</li><li><b>متحقق جزئياً:</b> اجتاز أغلبها.</li><li><b>غير مفحوص حسابياً:</b> لا توجد في الجدول علاقة حسابية تُفحص.</li><li><b>يحتاج مراجعة:</b> لم يجتز الفحص. ارجع إلى الملف الرسمي.</li></ul>
-    <h2>نتيجة فحص الكتاب السنوي</h2><p>نجح ${n(y.passed)} من ${n(y.checks)} فحصاً حسابياً، في ${y.tables} جدولاً:</p><div style="margin-top:8px">${[['متحقق حسابياً',y.validated],['متحقق جزئياً',y.partial],['غير مفحوص',y.unchecked],['يحتاج مراجعة',y.failed]].map(b=>`<div class="tr"><span>${b[0]}</span><i style="width:${(100*b[1]/y.unchecked).toFixed(1)}%"></i><b>${b[1]}</b></div>`).join('')}</div>
+    <h2>نتيجة فحص الكتاب السنوي</h2><p>نجح ${n(y.passed)} من ${n(y.checks)} فحصاً حسابياً، في ${y.tables} جدولاً:</p><div style="margin-top:8px">${[['متحقق حسابياً',y.validated],['متحقق جزئياً',y.partial],['غير مفحوص',y.unchecked],['يحتاج مراجعة',y.failed]].map(b=>`<div class="tr"><span>${b[0]}</span><i style="width:${(100*b[1]/Math.max(y.unchecked,y.validated)).toFixed(1)}%"></i><b>${b[1]}</b></div>`).join('')}</div>
     <p class="from">راجع الملف الرسمي قبل الاعتماد على أي رقم في وثيقة رسمية.</p></div>`;
   scrollTo(0,0);
 }

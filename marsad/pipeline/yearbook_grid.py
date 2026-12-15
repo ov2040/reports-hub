@@ -19,7 +19,7 @@ def col(o):
     return tuple(round(x, 2) for x in c) if c else ()
 
 
-def grey(c): return len(c) == 3 and max(c) - min(c) < 0.1 and 0.75 < c[0] < 0.93 and c[2] < 0.97
+def grey(c): return len(c) == 1 and 0.75 < c[0] < 0.93 or len(c) == 3 and max(c) - min(c) < 0.1 and 0.75 < c[0] < 0.93 and c[2] < 0.97
 def light(c): return len(c) == 3 and 0.8 < c[0] < 0.88 and 0.92 < c[1] < 0.96 and c[2] > 0.97
 def blue(c): return len(c) == 3 and c[2] - c[0] > 0.08 and c[2] > 0.9
 def white(c): return len(c) in (1, 3) and min(c) > 0.97
@@ -36,8 +36,16 @@ def words_of(p):
         w["logical"] = len(ch) > 1 and ch[0]["x0"] > ch[-1]["x0"] + 0.5
         w["rtext"] = "".join(c["text"] for c in reversed(ch))
         w["size"] = size
+        # الموضع الرأسي من خط الأساس لا من حدود الخط: بعض الخطوط تزيح الحدود سطراً كاملاً
+        base = float(p.height) - sorted(c["matrix"][5] for c in ch)[len(ch) // 2]
+        w["shift"] = (w["top"] + w["bottom"]) / 2 - (base - size * 0.3)
+        w["top"], w["bottom"] = base - size * 0.75, base + size * 0.15
         w["bold"] = any("bold" in c["fontname"].lower() for c in ch)
         w["text"] = unicodedata.normalize("NFKC", w["text"])
+        if "(cid:" in w["text"]:  # أرقام خط Cambria بلا ترميز: 882 = صفر، 481 فاصلة، 484 نقطة
+            g = [int(x) for x in re.findall(r"\(cid:(\d+)\)", w["text"])]
+            if all(882 <= x <= 891 or x in (481, 484) for x in g) and not re.sub(r"\(cid:\d+\)", "", w["text"]):
+                w["text"] = w["rtext"] = "".join("," if x == 481 else "." if x == 484 else str(x - 882) for x in g)
         w["cx"], w["cy"] = (w["x0"] + w["x1"]) / 2, (w["top"] + w["bottom"]) / 2
         out.append(w)
     return out
@@ -126,7 +134,8 @@ def read_page(p, page):
         if hi is None or hi < mid: hi = max([x for x in cand if x < x1 - 15], default=x1)
         li = [r for r in body if light(col(r)) and r["bottom"] - r["top"] > 8]
         if li:
-            lo, hi = min(r["x0"] for r in li), max(r["x1"] for r in li)
+            a, c = min(r["x0"] for r in li), max(r["x1"] for r in li)
+            lo, hi = (min(lo, a) if le else a), (max(hi, c) if ri else c)
         V = [w for w in nums if lo - 1 <= w["cx"] <= hi + 1]
         if len(V) < 3:
             continue
@@ -147,7 +156,7 @@ def read_page(p, page):
         C = [sum(w["cx"] for w in g) / len(g) for g in groups]
         colof = {id(w): j for j, g in enumerate(groups) for w in g}
         # الصفوف: أسطر الأرقام، وحدود كل صف من الخطوط الأفقية
-        vl = lines_of(V, tol=4)
+        vl = lines_of(V, tol=5.5)
         ys = [sum(w["cy"] for w in l) / len(l) for l in vl]
         edges = merge([r["top"] for r in hs if b["bottom"] - 2 < r["top"] < bot + 3 and r["x0"] < lo] + [b["bottom"], bot], 2.5)
         lab = [w for w in inb if not (lo - 1 <= w["cx"] <= hi + 1)]
@@ -199,6 +208,32 @@ def read_page(p, page):
             if len(blocks) == len(rows):
                 for r, (y, l) in zip(rows, blocks): r["w"] = l
                 heads = []
+        # عمود سنوات داخل الجدول: البند الواحد يمتد على عدة صفوف، لكل سنة صف
+        YR = re.compile(r"^(?:\(\d\))?((?:19|20)\d\d)(?:\(?\d\)?)?$")
+        yc = next((j for j in range(len(C)) if sum(1 for r in rows if r["v"][j] and 1980 <= r["v"][j] <= 2035 and float(r["v"][j]).is_integer()) >= max(3, 0.55 * len(rows))
+                   and all(r["raw"][j] is None or YR.match(r["raw"][j]) for r in rows)), None)
+        if yc is not None:
+            near = [w for w in inb if abs(w["cx"] - C[yc]) < 22 and YR.match(w["text"])]
+            for r in rows:
+                y = next((YR.match(w["text"])[1] for w in near if abs(w["cy"] - r["y"]) < 5), None)
+                r["year"] = int(y) if y else None
+            for r in rows: del r["v"][yc], r["raw"][yc]
+            del C[yc], groups[yc]
+            grp = []
+            for r in rows:
+                if grp and r["year"] and grp[-1][-1]["year"] and r["year"] > grp[-1][-1]["year"]: grp[-1].append(r)
+                else: grp.append([r])
+            mids = [(g[0]["y"], g[-1]["y"], g) for g in grp]
+            for g in grp: g[0]["w"] = []
+            pool = {id(g[0]): [] for g in grp}
+            for l in lines_of([w for w in lab if w["cy"] > ys[0] - 14], tol=4):
+                y = sum(w["cy"] for w in l) / len(l)
+                a, c, g = min(mids, key=lambda m: 0 if m[0] - 4 <= y <= m[1] + 4 else min(abs(y - m[0]), abs(y - m[1])))
+                pool[id(g[0])] += l
+            for g in grp:
+                for r in g: r["w"] = pool[id(g[0])]
+            heads = []
+        rows = [r for r in rows if any(v is not None for v in r["v"])]
         for r in rows: r["ar"], r["en"] = names(r["w"])
         for h in heads: h["ar"], h["en"] = names(h["w"])
         # الترويسة: لكل سطر فيها، الخلية التي تحوي مركز العمود
@@ -232,9 +267,9 @@ def read_page(p, page):
         top = [w for w in W if b["top"] - 95 < w["cy"] < b["top"] and w["cx"] > 40 and (n == 0 or w["cy"] > bands[n - 1]["bottom"] + 20)]
         tl = [(text(l), l) for l in lines_of(top, tol=4)] if top else []
         num = next((m for (a, e), l in tl for m in [re.search(r"(?<!\d)(\d{1,2})\s*-\s*(\d{1,2})(?!\d)", e)] if m and len(e) < 22), None)
-        out.append({"page": page, "n": n, "nums": [int(num[1]), int(num[2])] if num else None, "above": [t for t, _ in tl][-5:],
+        out.append({"page": page, "n": n, "nums": [int(num[1]), int(num[2])] if num else None, "above": [t for t, _ in tl][-5:], "shift": round(max(abs(w["shift"]) for w in V), 1),
                     "har": heads_ar, "hen": heads_en, "unit": [ua, ue],
-                    "rows": [{k: r[k] for k in ("ar", "en", "v", "raw", "y", "bold")} for r in rows], "heads": [{k: h[k] for k in ("ar", "en", "y")} for h in heads]})
+                    "rows": [{k: r.get(k) for k in ("ar", "en", "v", "raw", "y", "bold", "year")} for r in rows], "heads": [{k: h[k] for k in ("ar", "en", "y")} for h in heads]})
     return out
 
 
