@@ -141,6 +141,28 @@ def context(i):
     return i["cells"][0][4].replace("page ", "صفحة ") if i["cells"] else ""
 
 
+# عناوين جداول الكتاب السنوي وقطاعاتها من فهرسه المطبوع
+TOC = json.load(open("marsad/notes/yb_toc.json", encoding="utf-8"))
+TOCP = sorted((v[2], tuple(map(int, k.split("-"))), v) for k, v in TOC.items())
+SECTORS = ["", "المناخ", "السكان", "الإسكان والعقار", "العمل", "الزراعة", "الأسماك", "النفط والغاز والمعادن", "الكهرباء والمياه", "المؤسسات والمنشآت", "التجارة الخارجية",
+           "النقل", "الاتصالات والبريد", "الحسابات القومية", "المالية العامة", "البنوك والتأمين", "الأسعار", "الصحة", "التعليم", "الحماية الاجتماعية والسلامة", "الثقافة والإعلام", "السياحة", "الاستثمار"]
+
+
+def printed(i):
+    """(عنوان عربي، إنجليزي، رقم القطاع) للجدول كما في فهرس الكتاب."""
+    if i["src"] != "yb":
+        return i["tar"] or context(i), i["ten"], SECTORS.index(i["sector"]) if i.get("sector") in SECTORS else len(SECTORS) - 1 if i["src"] == "fi" else 0
+    p = min(int(c[4].split()[1]) for c in i["cells"])
+    t = TOC.get(i["tnum"])
+    if t and t[2] <= p <= t[2] + 3:
+        return t[0], t[1], int(i["tnum"].split("-")[0])
+    before = [x for x in TOCP if x[0] <= p]
+    if not before:
+        return i["tar"] or context(i), i["ten"], 1
+    same = [x for x in before if x[0] == before[-1][0]]
+    return " · ".join(x[2][0] for x in same), same[0][2][1], same[0][1][0]
+
+
 tables, TI, units, rows, seen, numbers = [], {}, [""], [], collections.Counter(), []
 plabs, blabs = {}, {}
 idx = lambda d, k: d.setdefault(k, len(d))
@@ -161,7 +183,8 @@ for i in raw:
     tk = (i["src"], i["table"])
     if tk not in TI:
         TI[tk] = len(tables)
-        tables.append([i["tnum"], i["tar"] or context(i), i["ten"], i["verify"], i["note"]])
+        a, e, sec = printed(i)
+        tables.append([i["tnum"], a, e, i["verify"], i["note"], sec])
     h = headline(i)
     u = unit(i, h)
     if u not in units:
@@ -228,7 +251,7 @@ for f in glob.glob(os.path.join(OUT, "d", "*.json")):
     os.remove(f)
 for n, d in shards.items():
     dump(d, os.path.join(OUT, "d", f"{n}.json"))
-dump({"built": cat["built"], "shard": SHARD, "sources": sources, "units": units, "tables": tables, "quick": quick, "rows": rows}, os.path.join(OUT, "index.json"))
+dump({"built": cat["built"], "shard": SHARD, "sources": sources, "sectors": SECTORS, "units": units, "tables": tables, "quick": quick, "rows": rows}, os.path.join(OUT, "index.json"))
 dump({"p": list(plabs), "b": list(blabs), "n": numbers}, os.path.join(OUT, "numbers.json"))
 # الملخصات المكتوبة للكتب الظاهرة
 summaries = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob("marsad/books/*.summary.json"))]

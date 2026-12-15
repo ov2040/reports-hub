@@ -40,8 +40,8 @@ nav a[aria-current]{color:#fff;font-weight:700;border-bottom-color:var(--gold)}
 .ask input{flex:1;border:0;background:none;color:#1C2643;font-size:18px;height:54px;padding:0 10px;outline:none;-webkit-appearance:none}
 .ask input::placeholder{color:#6B7591;opacity:1}.ask input::-webkit-search-cancel-button{display:none}
 .ask button{border:0;background:none;color:#57627F;width:46px;height:46px;font-size:26px;line-height:1}
-.hello{display:none;padding:26px 0 20px}.hello h1{font-size:clamp(32px,8vw,46px)}.hello p{color:#E3E9F7;margin-top:6px}
-.home .hello{display:block}#find{display:flow-root}.home #find{padding-bottom:14px}
+.hello{display:none;padding:22px 0 24px;text-align:center}.hello h1{font-size:clamp(60px,19vw,96px);line-height:1;letter-spacing:-.02em}.hello p{color:#E3E9F7;font-size:19px;margin-top:8px}
+.home .hello{display:block}.home .bar{justify-content:center}.home .bar b{display:none}#find{display:flow-root}.home #find{padding-bottom:14px}
 .home .top{position:relative;background:var(--band) radial-gradient(circle,rgba(255,255,255,.34) 1.3px,transparent 1.8px) 0 0/15px 15px}
 .home .top::before{content:"";position:absolute;inset:0;background:linear-gradient(to top left,transparent,var(--band) 46%)}
 .home .top>*{position:relative}
@@ -50,7 +50,7 @@ nav a[aria-current]{color:#fff;font-weight:700;border-bottom-color:var(--gold)}
   <div class="w bar"><b><a href="#" id="name" dir="ltr">OV360</a></b>
     <nav aria-label="الأقسام"><a href="#" data-p="">البحث</a><a href="#sources" data-p="sources">المصادر</a><a href="#method" data-p="method">المنهجية</a></nav></div>
   <div class="w" id="find">
-    <div class="hello"><h1>اسأل عن أي رقم</h1><p>يظهر لك الرقم ومصدره مباشرة.</p></div>
+    <div class="hello"><h1 dir="ltr">OV360</h1><p>بيانات ومؤشرات سلطنة عُمان</p></div>
     <form class="ask" id="f" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="ابحث عن مؤشر أو رقم" placeholder="مثال: المواليد 2023">
@@ -82,6 +82,16 @@ a.row{color:inherit;text-decoration:none}.row:hover{background:var(--soft)}
 .pick{display:flex;gap:4px;margin:0 0 12px;overflow-x:auto}
 .pick button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 15px;font-size:15.5px}
 .pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.sh{font-size:21px;margin:6px 0 12px}.kpis+.sh{margin-top:34px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.kpi{display:flex;flex-direction:column;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px 11px;transition:border-color .15s,transform .15s}
+.kpi:hover{border-color:var(--blue);transform:translateY(-2px)}.kpi .t{font-size:15.5px;font-weight:500;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpi .v b{font-size:28px;font-weight:800;color:var(--num);line-height:1.2;font-variant-numeric:tabular-nums}.kpi .v small{display:block;font-size:14px;color:var(--mute);line-height:1.3;min-height:1.3em}
+.kpi .g{position:relative;display:block;height:34px;margin:6px 0 7px}.sp{width:100%;height:100%;display:block;overflow:visible}.sp polyline{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.dot{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--gold)}.kpi .c{font-size:14px;color:var(--mute);line-height:1.4}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:0 18px;border-top:1px solid var(--line)}
+.secs a{color:inherit;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);min-height:62px}.secs a:hover b{color:var(--link)}.secs b{display:block;line-height:1.3}.secs small{font-size:14px;color:var(--mute)}
+summary span{flex:1}
 .none{padding:8px 0 20px}.none p{color:var(--mute);margin-top:4px}
 .try{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
 .try button{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 15px}
@@ -143,7 +153,7 @@ const W=(a,i)=>a.old&&a.s[i]<=a.old[0]?a.old[1]:a.w; // السلسلة المم�
 function at(a,yr){for(let i=0;i<a.s.length;i+=2)if(!yr||Math.floor(a.s[i]/100)===yr)return i;return -1;}
 function change(a,i){ // التغير عن الفترة المعروضة السابقة في المصدر
   if(i+3>=a.s.length)return '';const v=a.s[i+1],p=a.s[i+3];
-  if(a.u==='%'){const d=v-p;return `<span class="ltr">${d>=0?'+':'−'}${Math.abs(d).toFixed(2)}</span> نقطة عن ${per(a.t,a.s[i+2])}`;}
+  if(a.u==='%'){const d=v-p;if(Math.abs(d)<.005)return 'دون تغير عن '+per(a.t,a.s[i+2]);return `<span class="ltr">${d>=0?'+':'−'}${Math.abs(d).toFixed(2)}</span> نقطة عن ${per(a.t,a.s[i+2])}`;}
   if(!p||p<0||v<0)return '';const c=(v/p-1)*100;if(Math.abs(c)<.05)return 'دون تغير يُذكر عن '+per(a.t,a.s[i+2]);return `<span class="ltr">${c>=0?'+':'−'}${Math.abs(c).toFixed(1)}%</span> عن ${per(a.t,a.s[i+2])}`;}
 function copyText(a,i){return `${a.title}${a.b&&!a.quick?' ('+a.b+')':''}${a.ctx?' – '+a.ctx:''}، ${per(a.t,a.s[i])}: ${fmt(a.s[i+1])}${a.u?' '+a.u:''}\nالمصدر: ${cite(a.r,W(a,i))}\n${link(a.r,W(a,i))}`;}
 
@@ -222,9 +232,23 @@ function line(a,yr,extra){
   return `<button type="button" class="row" data-k="${a.r.k}"><span><b>${esc(a.title)}</b><small>${esc([extra||a.ctx,S(a.r).short].filter(Boolean).join(' · '))}</small></span><span class="n">${has?`<b class="ltr">${esc(fmt(a.s[i+1]))}${a.u==='%'?'%':''}</b><small>${esc([a.u==='%'?'':a.u,per(a.t,a.s[i]),a.b&&!a.quick?a.b:''].filter(Boolean).join(' · '))}</small>`:'<small>عرض الجدول</small>'}</span></button>`;}
 function filter(){return D.sources.length<2?'':`<div class="pick" role="group" aria-label="المصدر">${[{id:'all',short:'كل المصادر'},...D.sources].map(s=>`<button type="button" data-s="${esc(s.id)}" aria-pressed="${s.id===src}">${esc(s.short)}</button>`).join('')}</div>`;}
 
+function spark(a){ // خط الاتجاه من القيم نفسها، الأقدم يساراً والأحدث يميناً عند النقطة الذهبية
+  const v=[];for(let i=1;i<a.s.length;i+=2)v.push(a.s[i]);if(v.length<3)return '<svg class="sp" viewBox="0 0 100 30" aria-hidden="true"></svg>';
+  const lo=Math.min(...v),d=Math.max(...v)-lo||1,n=v.length-1,xy=v.map((y,i)=>[97-i/n*94,26-(y-lo)/d*21]);
+  return `<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy.map(p=>p.map(z=>z.toFixed(1)).join()).join(' ')}"/></svg><i class="dot" style="left:${xy[0][0]}%;top:${(xy[0][1]/30*100).toFixed(1)}%"></i>`;}
+function tile(a){const c=change(a,0);
+  return `<button type="button" class="kpi" data-k="${a.r.k}"><span class="t">${esc(a.title)}</span><span class="v"><b class="ltr">${esc(fmt(a.s[1]))}${a.u==='%'?'%':''}</b><small>${esc(a.u==='%'?'':a.u)}</small></span><span class="g">${spark(a)}</span><span class="c">${esc(per(a.t,a.s[0]))}${c?` · ${c}`:''}</span></button>`;}
+function sectors(){const n=D.sectors.map(()=>0);for(const r of R)if(!(r.dup>=0))n[r.T[5]]++;return D.sectors.map((name,i)=>({i,name,n:n[i]})).filter(x=>x.name&&x.n);}
+function sector(i){
+  const by=new Map();for(const r of R)if(r.T[5]===i&&!(r.dup>=0)){const k=r.s+'|'+r.T[1];by.has(k)?by.get(k).push(r):by.set(k,[r]);}
+  const g=[...by.values()];
+  M.innerHTML=`<div class="page"><button type="button" class="back" data-home>→ القطاعات</button><h1>${esc(D.sectors[i])}</h1><p>${g.length} ${g.length>10?'جدولاً':'جداول'}، ${g.reduce((a,x)=>a+x.length,0).toLocaleString('en')} مؤشراً</p></div><div style="margin-top:18px">${g.map((x,n)=>`<details data-g="${n}"><summary><span>${esc(x[0].T[1])}</span></summary><div class="rows"></div></details>`).join('')}</div>`;
+  M.querySelectorAll('details').forEach((d,n)=>d.addEventListener('toggle',()=>{const b=d.querySelector('.rows');if(d.open&&!b.firstChild)b.innerHTML=g[n].map(r=>line({...ansOf(r),ctx:r.sec},0)).join('');}));
+  scrollTo(0,0);
+}
 function home(){
   const h=D.quick.filter(q=>q.home).map(q=>quickAns(q,q.now||q.year));
-  M.innerHTML=`<div class="try"><button type="button">الصادرات غير النفطية</button><button type="button">المواليد 2023</button><button type="button">العمر المتوقع</button></div><p class="lbl">آخر الأرقام</p><div class="rows">${h.map(a=>line(a,0,a.b)).join('')}</div>`;
+  M.innerHTML=`<h2 class="sh">المؤشرات الرئيسية</h2><div class="kpis">${h.map(tile).join('')}</div><h2 class="sh">القطاعات</h2><div class="secs">${sectors().map(s=>`<a href="#s-${s.i}"><b>${esc(s.name)}</b><small>${s.n.toLocaleString('en')} مؤشراً</small></a>`).join('')}</div>`;
 }
 function results(){
   const raw=Q.value,p=parse(raw);
@@ -307,13 +331,16 @@ async function page(p){
 /* ---------- التنقل ---------- */
 function route(){
   let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
-  const bk=h.startsWith('book-')&&D.sources.some(s=>'book-'+s.id===h&&s.sum),pg=h==='sources'||h==='method'||bk,old=h.match(/^i(\d+)$/),r=byKey.get(h)||(old&&row(+old[1]));
+  const bk=h.startsWith('book-')&&D.sources.some(s=>'book-'+s.id===h&&s.sum),pg=h==='sources'||h==='method'||bk,sc=h.match(/^s-(\d+)$/),old=h.match(/^i(\d+)$/),r=byKey.get(h)||(old&&row(+old[1]));
   document.querySelectorAll('nav a').forEach(x=>x.dataset.p===(bk?'sources':pg?h:'')?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
   $('#find').hidden=pg;M._row=null;
-  document.body.classList.toggle('home',!pg&&!r&&!Q.value.trim());
+  document.body.classList.toggle('home',!pg&&!r&&!sc&&!Q.value.trim());
   $('#clr').hidden=!Q.value;
-  if(pg)page(h).catch(fail);else if(r)show(r);else if(Q.value.trim())Promise.resolve(results()).catch(fail);else home();
+  if(pg)page(h).catch(fail);else if(r)show(r);else if(sc&&D.sectors[+sc[1]])sector(+sc[1]);else if(Q.value.trim())Promise.resolve(results()).catch(fail);else home();
 }
+// أمثلة متبدلة داخل خانة البحث، تتوقف عند الكتابة أو إذا طلب الجهاز تقليل الحركة
+{const ex=['المواليد 2023','الناتج المحلي 2025','الصادرات غير النفطية','العمر المتوقع عند الولادة','الاستثمار الأجنبي المباشر'];let i=0,n=ex[0].length,dir=-1,wait=22;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.activeElement===Q||Q.value||document.hidden)return;if(wait-->0)return;n+=dir;if(n<=0){dir=1;i=(i+1)%ex.length;n=1;}if(n>=ex[i].length){n=ex[i].length;dir=-1;wait=24;}Q.placeholder='مثال: '+ex[i].slice(0,n);},75);}
 const fail=()=>{M.innerHTML='<div class="none"><h2>تعذّر تحميل البيانات</h2><p>تحقق من الاتصال ثم حدّث الصفحة.</p></div>';};
 function go(){shown=12;if(location.hash){history.pushState(null,'',location.pathname+location.search);}route();}
 let tm;Q.addEventListener('input',()=>{clearTimeout(tm);$('#clr').hidden=!Q.value;tm=setTimeout(()=>D&&go(),140);});
@@ -326,6 +353,7 @@ let moved=0;
 M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.k){moved++;M._y=scrollY;location.hash=d.k;}
   else if(b.hasAttribute('data-back')){if(moved){moved--;history.back();}else go();}
+  else if('home' in d){Q.value='';go();}
   else if(d.go)location.hash=d.go;
   else if(d.s){src=d.s;shown=12;results();}
   else if('more' in d){const y=scrollY;shown+=20;results();scrollTo(0,y);}
