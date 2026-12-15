@@ -127,7 +127,8 @@ for (tid, sec, name, name_en), idxs in groups.items():
             plab = "—"
             bd = [rl2] + bd[1:] if rl else [rl2] + bd
         b = " · ".join(x for x in bd if x) or "الجملة"
-        units[unit_ar(r[C["unit"]], r[C["kind"]])] += 1
+        if (r[C["kind"]] or "value") == "value":  # أعمدة نسبة التغير والأوزان لا تحدد وحدة المؤشر
+            units[unit_ar(r[C["unit"]], None)] += 1
         verify = r[C["verify"]]
         cells.append([pk or 0, plab, b, r[C["value"]], r[C["cell"]], short_hdr(r[C["header"]])])
     unit = units.most_common(1)[0][0] if units else ""
