@@ -69,7 +69,9 @@ def label(b, tar):
 
 
 def kind(c):
-    """نوع الفترة: m شهر، q ربع، y سنة، c تراكمي منذ يناير."""
+    """نوع الفترة: m شهر، q ربع، y سنة، s سنة دراسية، c تراكمي منذ يناير."""
+    if re.fullmatch(r"\d{4}/\d{4}", c[1]):
+        return "s"
     if c[0] % 1 or "نهاي" in flat(c[2]):
         return "c"
     return "q" if "الربع" in c[1] else "y" if c[0] % 100 == 99 else "m"
@@ -112,6 +114,19 @@ def headline(i, pick="", head=None):
     return {"t": t, "s": [x for c in out for x in (c[0], c[3])], "w": out[0][4], "b": lab or pick, "old": next(([c[0], c[4]] for c in out if i.get("merged") and c[4] != out[0][4]), None)}
 
 
+def several(i):
+    """كل أرقام آخر فترة بتسمياتها، للبند الذي له أكثر من رقم في الفترة نفسها: (النوع، الفترة، الصفحة، [(التسمية، القيمة)])."""
+    cells = [c for c in i["cells"] if c[0] and isinstance(c[3], (int, float)) and kind(c) != "c"]
+    if not cells:
+        return None
+    last = max(c[0] for c in cells)
+    v = [(label(c[2], "") or "الجملة", c[3]) for c in cells if c[0] == last]
+    if len(v) > 40 or len({a for a, _ in v}) < len(v):
+        return None
+    c = next(c for c in cells if c[0] == last)
+    return kind(c), last, c[4], v
+
+
 def unit(i, h):
     n, u = i["name"], i["unit"]
     if "%" in n:
@@ -141,8 +156,26 @@ def context(i):
     return i["cells"][0][4].replace("page ", "صفحة ") if i["cells"] else ""
 
 
+# عناوين جداول الكتاب السنوي وقطاعاتها من فهرسه المطبوع
+TOC = json.load(open("marsad/notes/yb_toc.json", encoding="utf-8"))
+TOCP = sorted((v[2], tuple(map(int, k.split("-"))), v) for k, v in TOC.items())
+SECTORS = ["", "المناخ", "السكان", "الإسكان والعقار", "العمل", "الزراعة", "الأسماك", "النفط والغاز والمعادن", "الكهرباء والمياه", "المؤسسات والمنشآت", "التجارة الخارجية",
+           "النقل", "الاتصالات والبريد", "الحسابات القومية", "المالية العامة", "البنوك والتأمين", "الأسعار", "الصحة", "التعليم", "الحماية الاجتماعية والسلامة", "الثقافة والإعلام", "السياحة", "الاستثمار"]
+
+
+def printed(i):
+    """(عنوان عربي، إنجليزي، رقم القطاع) للجدول كما في فهرس الكتاب."""
+    if i["src"] != "yb":
+        return i["tar"] or context(i), i["ten"], SECTORS.index(i["sector"]) if i.get("sector") in SECTORS else len(SECTORS) - 1 if i["src"] == "fi" else 0
+    if i["tnum"]:
+        return i["tar"], i["ten"], int(i["tnum"].split("-")[0])
+    p = min(int(c[4].split()[1]) for c in i["cells"])
+    ch = max((x for x in TOCP if x[0] <= p), key=lambda x: (x[0], x[1]))[1][0]
+    return i["tar"], i["ten"], 18 if "التعليم" in i["tar"] else ch
+
+
 tables, TI, units, rows, seen, numbers = [], {}, [""], [], collections.Counter(), []
-plabs, blabs = {}, {}
+plabs, blabs, labs, many = {}, {}, {}, 0
 idx = lambda d, k: d.setdefault(k, len(d))
 shards = collections.defaultdict(dict)
 kept = []
@@ -161,7 +194,8 @@ for i in raw:
     tk = (i["src"], i["table"])
     if tk not in TI:
         TI[tk] = len(tables)
-        tables.append([i["tnum"], i["tar"] or context(i), i["ten"], i["verify"], i["note"]])
+        a, e, sec = printed(i)
+        tables.append([i["tnum"], a, e, i["verify"], i["note"], sec])
     h = headline(i)
     u = unit(i, h)
     if u not in units:
@@ -172,6 +206,10 @@ for i in raw:
         k += "-" + str(seen[k])
     i["_k"] = k
     rows.append([i["id"], k, SI[i["src"]], i["name"], i["en"], TI[tk], i["sec"], units.index(u), i["years"], h["t"] if h else "", h["s"] if h else [], h["w"] if h else "", h["b"] if h else "", h["old"] if h and h["old"] else 0, " ".join(i.get("aka", [])), i["dup"] if i.get("dup") is not None else -1])
+    m = None if h else several(i)
+    if m:
+        rows[-1].append([m[0], m[1], m[2], [x for a, v in m[3] for x in (idx(labs, a), v)]])
+        many += 1
     cells = [[c[0], c[1], label(c[2], i["tar"]), c[3], c[4], c[5] if len(c) > 5 else "", kind(c) if c[0] else ""] for c in i["cells"]]
     shards[i["id"] // SHARD][i["id"]] = {"c": cells, "rel": i["rel"], "url": i.get("url", "")}
     for c in i["cells"]:
@@ -228,7 +266,7 @@ for f in glob.glob(os.path.join(OUT, "d", "*.json")):
     os.remove(f)
 for n, d in shards.items():
     dump(d, os.path.join(OUT, "d", f"{n}.json"))
-dump({"built": cat["built"], "shard": SHARD, "sources": sources, "units": units, "tables": tables, "quick": quick, "rows": rows}, os.path.join(OUT, "index.json"))
+dump({"built": cat["built"], "shard": SHARD, "sources": sources, "sectors": SECTORS, "units": units, "tables": tables, "quick": quick, "labs": list(labs), "rows": rows}, os.path.join(OUT, "index.json"))
 dump({"p": list(plabs), "b": list(blabs), "n": numbers}, os.path.join(OUT, "numbers.json"))
 # الملخصات المكتوبة للكتب الظاهرة
 summaries = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob("marsad/books/*.summary.json"))]
@@ -248,7 +286,7 @@ if os.path.exists("data/publications.json"):
     lib.sort(key=lambda x: (x[3], x[4]), reverse=True)
 dump(lib, os.path.join(OUT, "library.json"))
 dump({k: cat[k] for k in ("built", "links", "yb", "revisions", "review")} | {"cleaning": cleaning, "summaries": summaries, "library": len(lib), "cells": sum(len(i["cells"]) for i in kept), "notes": [t for t in cat["tables"] if t["note"]]}, os.path.join(OUT, "about.json"))
-print(f"{len(rows)} مؤشراً من {len(sources)} مصادر؛ {sum(bool(r[10]) for r in rows)} برقم مباشر؛ {len(quick)} إجابة شائعة")
+print(f"{len(rows)} مؤشراً من {len(sources)} مصادر؛ {sum(bool(r[10]) for r in rows)} برقم مباشر، و{many} بعدة أرقام مباشرة؛ {len(quick)} إجابة شائعة")
 print("ترتيب العرض:", dict(cleaning))
 if missed:
     print("تنبيه: إجابات شائعة لم تُطابق المصدر:", "، ".join(missed))

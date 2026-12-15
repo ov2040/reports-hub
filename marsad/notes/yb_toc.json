@@ -1,0 +1,1107 @@
+{
+"1-1": [
+"مؤشرات المناخ",
+"Climate Indicators",
+46
+],
+"1-2": [
+"المتوسط الشهري لدرجات الحرارة والرطوبة وسرعة الرياح وكمية الأمطار في سلطنة عمان",
+"Average Temperatures, Humidity, Wind Speed and Rainfall in Sultanat of Oman 2025",
+47
+],
+"1-3": [
+"متوسط درجات الحرارة حسب محطات الرصد الأرضية لكل محافظة",
+"Average Temperatures by Ground Stations for each Governorate 2025",
+48
+],
+"1-4": [
+"متوسط درجات الرطوبة محطات الرصد الأرضية لكل محافظة",
+"Average Humidity by Ground Stations for each Governorate 2025",
+49
+],
+"1-5": [
+"متوسط سرعة الرياح حسب محطات الرصد الأرضية لكل محافظة",
+"Average Wind Speed by Ground Stations for each Governorate 2025",
+50
+],
+"1-6": [
+"الكميات التراكمية للامطار حسب محطات الرصد الارضية لكل محافظة",
+"Cumulative Quantities of Rain According to Ground Stations for each Governorate 2025",
+51
+],
+"2-1": [
+"مؤشرات السكان",
+"Population Indicators",
+58
+],
+"2-2": [
+"المواليد الأحياء، الوفيات ووفيات الرضع المسجلين حسب الجنس والجنسية",
+"Live Births, Deaths & Infant Deaths Registered, by Sex & Nationality",
+60
+],
+"2-3": [
+"المواليد الأحياء حسب الجنسية والجنس وفئة عمر الأم",
+"Live Births by Nationality, Sex & Age Group of Mother 2025",
+61
+],
+"2-4": [
+"معدلات الخصوبة العمرية (لكل ألف امرأة) والكلية حسب الجنسية",
+"Age Specific Fertility Rates (Per 1000 Females) and Total Fertility Rates by Nationality 2025",
+61
+],
+"2-5": [
+"الوفيات المسجلة حسب الجنسية، النوع وفئات السن",
+"Registered Deaths by Nationality, Sex & Age Group 2025",
+62
+],
+"2-6": [
+"السكان والمساحة والكثافة السكانية شخص/كم2 حسب المحافظات",
+"Population , Area (person/Km 2) & Population Density by Governorates",
+63
+],
+"2-7": [
+"جملة السكان المسجلين في سلطنة عمان حسب الجنسية والمحافظات والولايات",
+"Total Population Registered in the Sultanate of Oman by Nationality , Governorates & Wilayats",
+65
+],
+"2-8": [
+"السكان المسجلين حسب الجنسية وفئات السن والجنس نهاية ديسمبر",
+"Population Registered by Nationality, Age Group and sex End of December 2025",
+67
+],
+"2-9": [
+"السكان المسجلين حسب فئات السن والمحافظات نهاية ديسمبر",
+"Population Registered by Age Group, Governorates End of December 2025",
+68
+],
+"3-1": [
+"عدد قطع الاراضي المخططة حسب المحافظات و نوع الاستخدام",
+"No. of Planned Land Plots by Governorates & Type of Use",
+76
+],
+"3-2": [
+"عدد قطع الاراضي الممنوحة حسب المحافظات ونوع الاستخدام",
+"No. of Land Plots Granted by Governorates & Type of Use",
+77
+],
+"3-3": [
+"عدد القطع الجديدة المسجلة لأول مرة حسب المحافظات ونوع الاستخدام",
+"No. of New Plots Registered for the First Time by Governorates & Type of Use",
+78
+],
+"3-4": [
+"عدد القطع الجديدة المسجلة لأول مرة حسب المحافظات و الشهر",
+"No. of New Plots Registered for the First Time by Governorates & Month",
+79
+],
+"3-5": [
+"القيمة المتداولة للعقار حسب المحافظات والشهر",
+"Traded Value of Property by Governorates and Month",
+80
+],
+"3-6": [
+"عدد الحالات المستفيدة من برنامج المساعدات السكنيه لذوي الدخل المحدود حسب المحافظات",
+"No. of Beneficiaries Cases of Program Housing Support Adaptive Low -Income by Governorates",
+81
+],
+"3-7": [
+"عدد اباحات البناء مصنفة حسب المحافظات وتشمل الجديدة والمجددة",
+"No. of Building Permits Classified by Governorates Include New and ReNewed",
+83
+],
+"3-8": [
+"إجمالي عدد اباحات البناء في المحافظات مصنفة حسب نوع الاستخدام و تشمل الجديدة والمجددة",
+"No. of Building Permits in the Governorates Use Disaggregated Include New and ReNewed",
+84
+],
+"3-9": [
+"عدد شهادات اتمام البناء مصنفة حسب المحافظات",
+"No. of Building Completion Classified by Governorates",
+85
+],
+"4-1": [
+"مؤشرات العمالة",
+"Employment Indicators",
+92
+],
+"4-2": [
+"المشتغلون حسب الجنسية وفئات السن والجنس",
+"Workers by Nationalitiy, Age Group and Sex 2025",
+94
+],
+"4-3": [
+"المشتغلون في القطاع الحكومي حسب الجنسية وفئات السن والجنس",
+"Governoment Sector Workers by Nationalitiy, Age Group and Sex 2025",
+95
+],
+"4-4": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب الجنسية وفئات السن والجنس",
+"Private, Family, Communal and Other Sectors Workers by Nationalitiy, Age Group and Sex 2025",
+95
+],
+"4-5": [
+"المشتغلون حسب المستوى التعليمي والجنسية والجنس",
+"Workers by Educational Levels, Nationality and Sex 2025",
+96
+],
+"4-6": [
+"المشتغلون في القطاع الحكومي حسب المستوى التعليمي والجنسية والجنس",
+"Governoment Sector Workers by Educational Levels, Nationality and Sex 2025",
+97
+],
+"4-7": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب المستوى التعليمي والجنسية والجنس",
+"Private, Family, Communal and Other Sectors Workers by Educational Levels, Nationality and Sex 2025",
+98
+],
+"4-8": [
+"المشتغلون حسب الجنسية والجنس والمحافظات",
+"Workers by Nationality, Sex & Governorates 2025",
+99
+],
+"4-9": [
+"المشتغلون في القطاع الحكومي حسب الجنسية والجنس والمحافظات",
+"Government Sector Workers by Nationality,Governorate & Sex 2025",
+100
+],
+"4-10": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب الجنسية والجنس والمحافظات",
+"Private, Family, Communal and Other Sectors Workers by Nationality,Governorate & Sex 2025",
+101
+],
+"4-11": [
+"العمانيون المؤمن عليهم حسب القطاع الحكومي والخاص وحسب الجنس والأجر الاساسي (ر.ع)",
+"Omanis Insured by Government and Private Sectors by Sex & Basic Wages (R.O) 2025",
+102
+],
+"4-12": [
+"العمانيون المشتغلون في القطاع الحكومي والخاص حسب الجنس ونوع الإعاقة",
+"Omani Workers in Government and Private Sectors by Sex & Disability Type 2025",
+102
+],
+"4-13": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب النشاط الاقتصادي والجنسية والجنس",
+"Private, Family, Communal and Other Sectors Workers by Economic Activity, Nationality & Sex 2025",
+103
+],
+"4-14": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب المجموعات المهنية والجنسية والجنس",
+"Private, Family, Communal and Other Sectors Workers by Occupational, Nationality & Sex 2025",
+105
+],
+"4-15": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب مستوى المهارة والجنسية والجنس",
+"Private, Family, Communal and Other Sectors Workers by Skill Level, Nationality & Sex 2025",
+106
+],
+"4-16": [
+"العاملون في مؤسسات القطاع الخاص الرئيسية ونسبة العمانيون في كل القطاعات",
+"Employees in Main Private Sector Establishments Nationality & Percentage of Omanis for All Sectors",
+107
+],
+"4-17": [
+"المشتغلون في القطاع الحكومي حسب الجنسيات والجنس",
+"Workers in the Governoment Sector by Nationalities & Sex 2025",
+108
+],
+"4-18": [
+"المشتغلون في القطاع الخاص والعائلي والأهلي وأخرى حسب الجنسيات والجنس",
+"Private, Family, Communal and Other Sectors Workers by Nationalities and Sex 2025",
+108
+],
+"4-19": [
+"المعينون الجدد حسب المستوى التعليمي والجنسية والجنس",
+"New Recruited by Educational Level, Nationality & Sex 2025",
+109
+],
+"4-20": [
+"المعينون الجدد في القطاع الحكومي حسب المستوى التعليمي والجنسية والجنس",
+"New Recruited in the Government Sector by Educational Level, Nationality & Sex 2025",
+110
+],
+"4-22": [
+"عدد المتقاعدون المسجلون حسب القطاع الحكومي والخاص وحسب أسباب انتهاء الخدمة والجنس",
+"Number of Pensioners Registered by Government and private Sectors by Retirement Reasons and Sex 2025",
+112
+],
+"4-23": [
+"معدلات الباحثين عن عمل حسب فئات السن والجنس",
+"Unemployments Rate by Age Group and Sex 2025",
+112
+],
+"4-24": [
+"معدلات الباحثين عن عمل حسب المستوى التعليمي والجنس",
+"Unemployments Rate by Educational Levels and Sex 2025",
+112
+],
+"4-25": [
+"معدلات الباحثين عن عمل حسب المحافظات والجنس",
+"Unemployments Rate by Governorates and Sex 2025",
+113
+],
+"5-1": [
+"مؤشرات الزراعة",
+"Agriculture Indicators",
+120
+],
+"5-2": [
+"تقديرات المساحات المزروعة والإنتاج حسب المحصول على مستوى سلطنة عمان",
+"Acreage Estmiates of Crop Production by the Sultanate of Oman",
+122
+],
+"5-3": [
+"تقديرات المساحة المزروعة والإنتاج حسب المحاصيل الزراعية",
+"Estmiates of Cultivated Area and Production by Crops",
+123
+],
+"5-4": [
+"كمية الانتاج المحلي من التمور وخلايا النحل حسب المحافظات",
+"Domestic Production Quantitise of Dates and Hives by Governorate",
+123
+],
+"5-5": [
+"المزارع الإنتاجية ومحطات البحوث ومراكز التنمية الزراعية والمشاتل",
+"Production Farms, Research Stations, Agriculture Development Centers & Nurseries",
+124
+],
+"5-6": [
+"عدد المزارع الإرشادية المنفذة لدى المزارعين",
+"No. of Extension Fields Set-up in Private Farms",
+125
+],
+"5-8": [
+"تقديرات الانتاج المحلي من بعض المنتجات الحيوانية",
+"Estimated Local Production of Some Animal Products",
+127
+],
+"5-9": [
+"عدد الحيوانات التي تم علاجها",
+"No. of Treated Animals",
+127
+],
+"5-10": [
+"عدد الحيوانات التي تم تحصينها حسب أنواع الأمراض",
+"No. of Animals Vaccinated by Type of Disease",
+127
+],
+"6-1": [
+"مؤشرات الأسماك",
+"Fisheries Indicators",
+132
+],
+"6-2": [
+"الصيد الحرفي والساحلي والتجاري والإستزراع السمكي: إجمالي الإنتاج (بالطن)",
+"Artisanal, Coastal, Commercial Fishery & Aquaculture: Total Landing (Ton)",
+134
+],
+"6-3": [
+"الصيد الحرفي والساحلي والتجاري والإستزراع السمكي: إجمالي قيمة الإنتاج (مليون ريال) حسب المحافظة",
+"Artisanal, Coastal, Commercial Fishery & Aquaculture: Total Value (RO Million) by Governorate",
+134
+],
+"6-4": [
+"الصيد الحرفي والساحلي والتجاري والإستزراع السمكي: كمية الإنتاج (بالطن) حسب المحافظة والنوع",
+"Artisanal, Coastal, Commercial Fishery & Aquaculture: Total Landing (Ton) by Governorate and Type 2025",
+135
+],
+"6-5": [
+"الأسماك المنزلة بواسطة الصيادين الحرفيين حسب النوع والمحافظة",
+"Fish Landed by Artisanal Fishermen by Species & Governorate",
+137
+],
+"6-6": [
+"الأسماك المنزلة بواسطة الصيد التجاري حسب النوع",
+"Fish Landed by Commercial Fishing by Species",
+138
+],
+"6-7": [
+"الأسماك المنزلة بواسطة الصيد الساحلي حسب النوع",
+"Fish Landed by Coastal Fishing by Species",
+139
+],
+"6-8": [
+"عدد التراخيص الجديدة والمجددة حسب المحافظة",
+"The Number of New and Renewed Licenses by Governorate 2025",
+140
+],
+"6-9": [
+"الصيد الحرفي عدد الصيادين والقوارب حسب المحافظة",
+"Artisanal Fishing: Number of Fisherman and Boats by Governorate",
+141
+],
+"6-10": [
+"تراخيص مزاولة مهنة الصيد المستخرجة حسب المحافظة",
+"Fishing Licenses Issued to Fishermen by Governorate",
+142
+],
+"6-11": [
+"رخص قوارب الصيد المستخرجة حسب المحافظة",
+"Fishing Boats Licenses Issued by Governorate",
+142
+],
+"6-12": [
+"صادرات الأسماك حسب النوع والجهة المصدر إليها",
+"Export of Fish by Kind & Destination",
+143
+],
+"6-13": [
+"صادرات الأسماك لدول مجلس التعاون حسب النوع",
+"Export of Fish to Gulf Cooperation Council Countries (GCC) by Kind",
+145
+],
+"7-1": [
+"مؤشرات الطاقة والمعادن",
+"Energy and Minerals Indicators",
+154
+],
+"7-2": [
+"إنتاج وصادرات النفط الخام",
+"Crude Oil Production and Exports",
+156
+],
+"7-3": [
+"صادرات الغاز الطبيعي المسال والمكثفات الغازية",
+"Liquefied Natural Gas and Condensate Gas Exports",
+156
+],
+"7-4": [
+"الإنتاج والصادرات والأسعار الشهرية للنفط الخام والمكثفات",
+"Monthly Production, Exports and Prices of Crude Oil & Condensate",
+157
+],
+"7-5": [
+"إنتاج ومبيعات مصفاة ميناء الفحل حسب نوع المنتج",
+"Production & Sales by MAF Refinery by Type of Products",
+158
+],
+"7-6": [
+"إنتاج ومبيعات مصفاة صحار حسب نوع المنتج",
+"Production and Sales of Sohar Refinery by Product Type",
+159
+],
+"7-7": [
+"مبيعات شركات التوزيع من المنتجات النفطية",
+"Sales of Petroleum Products by Distribution Companies",
+160
+],
+"7-8": [
+"مبيعات محطات الوقود من المنتجات النفطية حسب المحافظة",
+"Retail Sales of Petroleum Products in Petrol Stations by Governorate",
+161
+],
+"7-9": [
+"أسعار بيع المنتجات النفطية للمستهلك شهريا",
+"Monthly Consumer Price of Petroleum Products 2025",
+162
+],
+"7-10": [
+"عدد محطات تعبئة الوقود موزعة حسب المحافظة",
+"No. of Filling Stations Distributed by Governorate",
+163
+],
+"7-11": [
+"إنتاج واستخدام الغاز الطبيعي",
+"Production & Usage of Natural Gas",
+164
+],
+"7-12": [
+"إنتاج المعادن",
+"Production of Minerals",
+165
+],
+"8-1": [
+"مؤشرات الكهرباء والمياه",
+"Electricity and Water Indicators",
+170
+],
+"8-2": [
+"الطاقة الإنتاجية المركبة حسب المحافظات",
+"Installed capacity by Government",
+172
+],
+"8-3": [
+"إنتاج وتوزيع الطاقة الكهربائية وعدد التوصيلات حسب المحافظة",
+"Production, Distribution & Connections of Electric Power by Governorate",
+174
+],
+"8-4": [
+"إنتاج وصافي الطاقة الكهربائية المولدة حسب المحافظة",
+"Production & Net of Electric Power Generated by Governorate",
+175
+],
+"8-5": [
+"الإنتاج والتزويد الشهري للطاقة الكهربائية",
+"Monthly Production & Supply of Electric Power",
+176
+],
+"8-6": [
+"إنتاج وتوزيع المياه وعدد التوصيلات حسب المحافظة",
+"Production and Distribution of Water and No.of Connections by Governorate",
+177
+],
+"8-7": [
+"الإنتاج الشهري للمياه حسب المحافظة",
+"Monthly Production of Water by Governorate",
+178
+],
+"9-1": [
+"عدد المؤسسات والعاملين حسب النشاط الاقتصادي",
+"Number of Enterprises and Total Workers by Economic Activity",
+186
+],
+"9-2": [
+"عدد العاملين العمانيين والوافدين حسب النشاط الاقتصادي",
+"Number of Omani and Expratiate Workers by Economic Activity",
+187
+],
+"9-3": [
+"عدد المؤسسات والعاملين حسب الشكل القانوني",
+"Number of Enterprises and Total Workers by Legal Description",
+188
+],
+"9-4": [
+"عدد المؤسسات والعاملين حسب رأس المال",
+"Number of Enterprises and Workers by Capital",
+189
+],
+"9-5": [
+"عدد المؤسسات والعاملين حسب حجم المؤسسة",
+"Number of Enterprises and Workers by Enterprise Size",
+189
+],
+"9-6": [
+"عدد المؤسسات والعاملين حسب المحافظة",
+"Number of Enterprises and Workers by Governorate",
+190
+],
+"9-7": [
+"عدد المنشآت والعاملين حسب النشاط الاقتصادي",
+"Number of Establishments and Workers by Economic Activity",
+191
+],
+"9-8": [
+"عدد العاملين العمانيين والوافدين حسب النشاط الاقتصادي",
+"Number of Omani and Expratiate Workers by Economic Activity",
+192
+],
+"9-9": [
+"عدد المنشآت والعاملين حسب الشكل القانوني",
+"Number of Establishments and Workers by Legal Description",
+193
+],
+"9-10": [
+"عدد المنشآت والعاملين حسب رأس المال",
+"Number of Establishments and Workers by Capital",
+194
+],
+"9-11": [
+"عدد المنشآت والعاملين حسب حجم المنشأة",
+"Number of Establishments and Workers by Establishment Size",
+194
+],
+"9-12": [
+"عدد المنشآت والعاملين حسب المحافظة",
+"Number of Establishments and Workers by Governorate",
+195
+],
+"10-1": [
+"مؤشرات التجارة الخارجية",
+"Foreign Trade Indicators",
+200
+],
+"10-2": [
+"أهم الصادرات العمانية المنشأ غير النفطية إلى دول مجلس التعاون لدول الخليج العربية",
+"Major Non Oil Omani Exports to Gulf Cooperation Council Countries (GCC)",
+202
+],
+"10-3": [
+"الصادرات السلعية غير النفطية وإعادة التصدير والواردات حسب أقسام النظام المنسق",
+"Non-Oil Merchandise Exports, Re-Exports & Import by H.S. Sections",
+205
+],
+"10-4": [
+"الصادرات السلعية غير النفطية واعادة التصدير والواردات حسب التصنيف الدولي للتجارة المعدل",
+"Non-Oil Merchandise Exports, Re-Exports & Import by SITC (Rev.4)",
+208
+],
+"10-5": [
+"قيمة الواردات السلعية المسجلة حسب أهم الدول المصدرة",
+"Value of Recorded Merchandise Imports by Major Exporting Countries",
+209
+],
+"10-6": [
+"قيمة الصادرات السلعية غير النفطية واعادة التصدير حسب الدول المستوردة والمجموعات الجغرافية",
+"Value of Non-Oil Merchandise Exports & Re-Export by Region and Countries of Imports",
+210
+],
+"10-7": [
+"قيمة الواردات السلعية المسجلة حسب الدولة المصدرة والمجموعات الجغرافية",
+"Value of Recorded Merchandise Imports by Continents and Country of Exports",
+212
+],
+"10-8": [
+"الواردات السلعية المسجلة حسب المنافذ الجمركية",
+"Recorded Merchandise Imports by Custmos Outlets",
+214
+],
+"10-9": [
+"ميزان المدفوعات",
+"Balance of Payments",
+215
+],
+"11-1": [
+"مؤشرات النقل",
+"Transport Indicators",
+226
+],
+"11-2": [
+"حركة الطيران والركاب ونقل البضائع للمطارات الدولية",
+"Air Traffic, Passengers & Cargo International Airports 2025",
+228
+],
+"11-3": [
+"حركة الطيران والركاب ونقل البضائع للمطارت الداخلية",
+"Air Traffic, Passengers & Cargo Domestics Airports 2025",
+228
+],
+"11-4": [
+"الرحلات الدولية حسب الأشهر",
+"International Flights by Months 2025",
+229
+],
+"11-5": [
+"الرحلات الداخلية حسب الأشهر",
+"Domestic Flights by Months 2025",
+230
+],
+"11-6": [
+"كمية البضائع الواردة في مواني صحار و السلطان قابوس وصلالة حسب السلع",
+"Quantity of Goods in Sohar, Sultan Qaboos and Salalah Ports by Commodities",
+233
+],
+"11-7": [
+"كمية البضائع الواردة شهريا في المؤاني (صحار والسلطان قابوس وصلالة)",
+"Quantity of Goods Received per Month in Ports (Sohar, Sultan Qaboos and Salalah)",
+234
+],
+"11-8": [
+"كمية البضائع الواردة حسب المنافذ الجمركية",
+"Quantity of Goods Received According to Customs Ports",
+235
+],
+"11-9": [
+"السفن الراسية والنفط المشحون والمنتجات النفطية المفرغة في ميناء الفحل حسب الشهر",
+"Shiploads, Loaded Oil and Refined Petroleum Products in Mina al-Fahal by Month",
+236
+],
+"11-10": [
+"أطوال الطرق المنفذه حسب المحافظات",
+"Roads Executed Lengths by Governorates",
+237
+],
+"11-11": [
+"رخص قيادة المركبات حسب المحافظات",
+"Driving Licences by Governorates 2025",
+238
+],
+"11-12": [
+"إجمالي المركبات المسجلة حسب نوع التسجيل",
+"Total of Vehicles Registered by Registered Type",
+239
+],
+"12-1": [
+"مؤشرات الاتصالات",
+"Communication Indicators",
+244
+],
+"12-2": [
+"الخدمات البريدية",
+"Post Services",
+246
+],
+"12-3": [
+"الخدمات البريدية حسب المحافظات",
+"Post Services by Governorates 2025",
+247
+],
+"12-4": [
+"عدد إشتراكات خدمات الاتصالات حسب النوع",
+"No. of Telecom Subscriptions Services by Type",
+248
+],
+"12-5": [
+"خطوط الهاتف الثابت والنطاق العريض الثابت حسب المحافظات",
+"Fixed Telephones Lines and Fixed Broodband by Governorates 2025",
+249
+],
+"13-1": [
+"مؤشرات الحسابات القومية",
+"National Accounts Indicators",
+256
+],
+"13-2": [
+"الناتج المحلي الإجمالي حسب نوع النشاط الاقتصادي بالاسعار الجارية",
+"Gross Domestic Product (GDP) by Kind of Economic Activity at Current Prices",
+258
+],
+"13-3": [
+"الناتج المحلي الإجمالي حسب نوع النشاط الاقتصادي بالاسعار الجارية الأهمية النسبية",
+"Gross Domestic Product (GDP) by Kind of Economic Activity at Current Prices - Relative Share ( % )",
+259
+],
+"13-4": [
+"الناتج المحلي الإجمالي حسب نوع النشاط الاقتصادي بالاسعار الجارية معدلات النمو",
+"Gross Domestic Product (GDP) by Kind of Economic Activity at Current Prices - Annual Growth (%)",
+260
+],
+"13-5": [
+"الناتج المحلي الإجمالي حسب نوع النشاط الاقتصادي بالاسعار الثابتة أساس",
+"Gross Domestic Product (GDP) by Kind of Economic Activity at Constant Prices ( Base 2018)",
+261
+],
+"13-8": [
+"حساب الإنتاج حسب نوع النشاط الاقتصادي بالأسعار الجارية",
+"Production Account by Kind of Economic Activity at Current Prices",
+264
+],
+"13-9": [
+"حساب الإنتاج حسب نوع النشاط الاقتصادي بالأسعار الثابتة أساس",
+"Production Account by Kind of Economic Activity at Constant Prices ( Base 2018)",
+270
+],
+"13-10": [
+"حساب السلع والخدمات بالأسعار الجارية",
+"Goods & Services Account at Current Prices",
+275
+],
+"13-11": [
+"حساب السلع والخدمات بالأسعار الجارية الأهمية النسبية",
+"Goods & Services Account at Current Prices - Relative Share (%)",
+276
+],
+"13-12": [
+"حساب السلع والخدمات بالأسعار الجارية معدلات النمو",
+"Goods & Services Account at Current Prices - Annual Growth (%)",
+277
+],
+"13-13": [
+"حساب السلع والخدمات بالأسعار الثابتة أساس",
+"Goods & Services Account at Constant Prices ( Base 2018)",
+278
+],
+"13-14": [
+"حساب السلع والخدمات بالأسعار الثابتة أساس الأهمية النسبية",
+"Goods & Services Account at Constant Prices ( Base 2018) - Relative Share (%)",
+279
+],
+"13-15": [
+"حساب السلع والخدمات بالأسعار الثابتة أساس معدلات النمو",
+"Goods & Services Account at Constant Prices ( Base 2018) - Annual Growth (%)",
+280
+],
+"13-16": [
+"المدخرات المحلية والقومية",
+"Domestic & National Saving",
+281
+],
+"14-1": [
+"مؤشرات المالية العامة",
+"Public Finance Indicators",
+286
+],
+"14-2": [
+"الإيرادات والإنفاق الحكومي مصنفين حسب البنود الرئيسية",
+"Government Revenue & Expenditure Classified by Major Items",
+288
+],
+"14-3": [
+"الإيرادات الحكومية حسب القطاع",
+"Government Revenue by Sector",
+289
+],
+"14-4": [
+"الإيرادات غير النفطية",
+"Non-Oil Revenues",
+290
+],
+"14-5": [
+"المصروفات الجارية المدنية موزعة حسب الوزارات و الهيئات الحكومية",
+"Current Civil Expenditure by Ministries & Government Organizations",
+292
+],
+"14-6": [
+"المصروفات الجارية للوزارات و الهيئات المدنية",
+"Current Expenditure by Civil Ministries & Government",
+294
+],
+"14-7": [
+"المصروفات الاستثمارية موزعة حسب الوزارات و الهيئات الحكومية",
+"Investment Expenditure by Ministries & Government Organizations",
+296
+],
+"14-8": [
+"التوزيع القطاعي للمصروفات الإنمائية الحكومية و الأهمية النسبية",
+"Sectoral Distribution of Government Development Expenditure & Relative Shares (%)",
+298
+],
+"14-9": [
+"إجمالي المصروفات للوزارات المدنية الجارية و الاستثمارية حسب القطاع",
+"Total Civilian Ministries Expenditure (Current & Investment) by Sector",
+299
+],
+"14-10": [
+"المصروفات الجارية للوزارات المدنية والهيئات الحكومية حسب نوع الإنفاق",
+"Current Expenditure of the Civil Ministries & Government Organizations by Type of Expenditure",
+301
+],
+"15-1": [
+"مؤشرات المؤسسات المالية",
+"Financial Institutions Indicators",
+306
+],
+"15-2": [
+"البنوك العاملة في سلطنة عمان",
+"Banks Operating in the Sultanate of Oman 2025",
+308
+],
+"15-3": [
+"الوضع النقدي",
+"Monetary Survey",
+309
+],
+"15-4": [
+"توزيع الائتمان المصرفي للبنوك على الأنشطة الاقتصادية",
+"Banks Lending by Economic Activities",
+309
+],
+"15-5": [
+"البنك المركزي العماني- الموجودات و المطلوبات",
+"Central Bank of Oman - Assets & Liabilities",
+310
+],
+"15-6": [
+"الميزانية الإجمالية لشركات الإيداع الأخرى",
+"Other Depository Corporations Combined Balance Sheet",
+311
+],
+"15-7": [
+"عدد وقيمة القروض الممنوحة من قبل بنك الإسكان العماني حسب فئة الدخل",
+"Loans Approved by Oman Housing Bank Distributed by Income Group",
+312
+],
+"15-8": [
+"عدد وقيمة القروض الممنوحة من قبل البنوك التقليدية والبنوك والنوافذ الإسلامية حسب فئة الدخل",
+"Loans Approved by Conventional Banks, Islamic Banks and Windows Distributed by Income Group",
+312
+],
+"15-9": [
+"القروض الممنوحة من قبل بنك الإسكان العماني موزعة حسب المحافظة",
+"Loans Approved by Oman Housing Bank Distributed by Governorate",
+313
+],
+"15-10": [
+"القروض الممنوحة من قبل بنك التنمية العماني موزعة حسب المحافظة",
+"Loans Approved by Oman Development Bank Distributed by Governorate",
+313
+],
+"15-11": [
+"توزيع القروض الممنوحة من قبل بنك التنمية العماني حسب النشاط الاقتصادي",
+"Distribution of Loans Granted by the Oman Development Bank by Economic Activity",
+314
+],
+"15-12": [
+"أسعار بيع و شراء العملات المختلفة بالريال العماني نهاية العام",
+"Buying & Selling Rates of Foreign Exchange in Rial Omani End Of The Year",
+315
+],
+"15-13": [
+"حركة تداول الاسهم والسندات في بورصة مسقط ومؤشر أسعار الاسهم",
+"Movements in Transacted Shares & Bonds in Muscat Stock Exchange & Share Price Index",
+316
+],
+"15-14": [
+"حركة تداول سندات التنمية الحكومية في بورصة مسقط",
+"Trading of Government Development Bonds in Muscat Stock Exchange",
+316
+],
+"15-15": [
+"نسبة مساهمة غير العمانيين في رؤوس أموال شركات المساهمة العامة",
+"Percentage of Non-Omani Ownership in Capital of SAOG Companies 2025",
+317
+],
+"15-16": [
+"شركات التأمين العاملة خلال",
+"Insurance Companies Operating During 2025",
+317
+],
+"15-17": [
+"أقساط التأمين المباشرة والتعويضات المدفوعة من قبل شركات التأمين العاملة",
+"Premium Received & Claims Paid-up by Insurance Companies",
+318
+],
+"15-18": [
+"الوثائق المسجلة بشركات التأمين حسب النوع",
+"Policies Registered with Insurance Companies by Type",
+319
+],
+"16-1": [
+"الأرقام القياسية للأسعار",
+"Price Index",
+324
+],
+"16-2": [
+"الأرقام القياسية لأسعار المستهلكين في سلطنة عمان حسب نوع الإنفاق",
+"Consumer Price Index in the Sultanate by Type of Expenditure",
+325
+],
+"16-3": [
+"الأرقام القياسية لأسعار المستهلكين حسب المحافظات",
+"Consumer Price Index by Governorates",
+328
+],
+"16-4": [
+"الأرقام القياسية لأسعار المنتجين",
+"Producer Price Index",
+330
+],
+"17-1": [
+"مؤشرات الصحة",
+"Health Indicators",
+338
+],
+"17-3": [
+"القوى العاملة الصحية للقطاعين الحكومي والخاص حسب التخصصات و الجنسية",
+"Health Manpower for both Government and Private Sectors by Specialization and Nationality",
+342
+],
+"17-4": [
+"الوفيات المسجلة بالمستشفيات التابعة لوزارة الصحة حسب نوع المرض",
+"Recorded Deaths in the MOH Hospitals by Disease Type 2025",
+343
+],
+"17-5": [
+"إستخدام خدمات التنويم بالمستشفيات التابعة لوزارة الصحة",
+"Ministry of Health Hospital Inpatient Services Utilization 2025",
+345
+],
+"17-6": [
+"الامراض المعدية المبلغ عنها",
+"Notifiable Infectious Diseases",
+347
+],
+"17-7": [
+"عدد الحوامل التي تلقين الجرعات حسب المحافظات",
+"No. of Pregnants who Received First and Second Dose by Governorates",
+349
+],
+"17-8": [
+"عدد زيارات المرضى للعيادات الخارجية للقطاعين الحكومي و الخاص حسب المحافظات والجنسية والجنس",
+"No.of Outpatient Visits in the Government and Private Sectors by Governorates, Nationality & Sex",
+350
+],
+"18-1": [
+"مؤشرات التعليم العالي",
+"Indicators of Higher Education",
+358
+],
+"18-2": [
+"المدارس والفصول والطلبة والمعلمين حسب المحافظات",
+"Schools, Classrooms, Students and Teachers by Governorate 2025/2026",
+360
+],
+"18-3": [
+"الطلاب حسب الصفوف، النوع والجنسية",
+"Students by Grades, Gender & Nationality 2025/2026",
+362
+],
+"18-4": [
+"الطلاب حسب العمر والجنسية",
+"Students by Age & Nationality 2025/2026",
+364
+],
+"18-5": [
+"طلبة الدبلوم العام (المقيدون، والحاضرون، والناجحون)",
+"General Diploma Students (Registered, the Attendees and Passed) 2024/2025",
+366
+],
+"18-6": [
+"معدلات الأمية لإجمالي السكان",
+"Illiteracy Rates for the Total Population 2025",
+367
+],
+"18-7": [
+"الطلبة الدارسون في فصول محو الامية حسب النوع و المحافظات",
+"Students in Literacy Classrooms by Gender & Governorates 2025/2026",
+368
+],
+"18-8": [
+"الطلبة الدارسون في فصول تعليم الكبار حسب النوع و المحافظات",
+"Students in Adult Education Classrooms by Gender & Governorate 2025/2026",
+369
+],
+"18-15": [
+"الطلبة في الكليات المهنية (المقيدون والخريجون)",
+"Students in Vocational Colleges and Vocational (Registered & Graduated )",
+376
+],
+"19-1": [
+"مؤشرات الخدمات الاجتماعية والأمن والسلامة",
+"Social Services , Security and Safety Indicators",
+382
+],
+"19-2": [
+"عدد المنتفعين من الحماية الاجتماعية حسب المنفعة والمحافظة",
+"No. of Beneficiaries of Social Protection by Benefit and Governorate 2025",
+384
+],
+"19-3": [
+"إجمالي وثائق الزواج والطلاق الصادرة من دوائر الكاتب بالعدل حسب المحافظات",
+"Total Marriage & Divorce Certificate Documents Issued by Notary Public Departments by Governorates",
+385
+],
+"19-4": [
+"عدد الحالات المستفيدة من مساعدات الإغاثة حسب المحافظات",
+"No. of Beneficiary Cases from Relifaid by Governorates 2025",
+385
+],
+"19-5": [
+"عدد جمعيات المرأة العمانية وعدد العضوات والمستفيدات حسب المحافظات",
+"Number of Omani Women 's Associations , Members and Beneficiaries by Governorate",
+386
+],
+"19-6": [
+"أعداد الأشخاص ذوي الإعاقة حسب النوع والمحافظات",
+"The Number of Persons with Disabilities by Sex & Governorates",
+387
+],
+"19-7": [
+"عدد الجوازات العمانية الجديدة والمجددة الصادرة حسب المحافظات",
+"No. of Omani Passports New and Renewal Issued by Governorate",
+388
+],
+"19-8": [
+"عدد الجوازات العمانية الجديدة والمجددة الصادرة حسب المحافظات والشهر",
+"No. of Omani Passports New and Renewal Issued by Governorate, & Month 2025",
+389
+],
+"19-9": [
+"عدد البطاقات الشخصية العمانية الجديدة الصادرة حسب المحافظات والنوع",
+"No. of Omani National Identity Cards New Issued by Governorate & Gender 2025",
+390
+],
+"19-10": [
+"عدد البطاقات الشخصية العمانية الجديدة الصادرة حسب النوع والشهر",
+"No. of Omani National Cards New Issued by Month & Gender 2025",
+390
+],
+"19-11": [
+"إحصائيات حوادث الحرائق حسب المحافظات والنوع",
+"Fire Incidents Statistics Governorates & Type",
+391
+],
+"19-12": [
+"إحصائيات خدمة الإسعاف حسب المحافظات ونوع الحالة",
+"Ambulance Service Statistics Governorates & Type of Case",
+392
+],
+"19-13": [
+"عدد الحوادث المرورية والإصابات والوفيات حسب المحافظات والنوع",
+"No. of Traffic Accidents , Injuries and Deaths by Governorates & Type 2025",
+393
+],
+"19-14": [
+"عدد الحوادث المرورية والإصابات والوفيات حسب المحافظات والجنسية",
+"No. of Traffic Accidents, Injuries and Deaths by Governorates and Nationality 2025",
+394
+],
+"19-15": [
+"عدد الحوادث المرورية والاصابات والوفيات حسب السبب",
+"No. of Traffic Accidents, Injuries and Deaths by Causes",
+395
+],
+"20-1": [
+"مؤشرات الإعلام والثقافة",
+"Information and Culture Indicators",
+400
+],
+"20-2": [
+"الصحف والمجلات المحلية حسب دورية إصدارها",
+"Local Newspapers & Magazines Issued of According to Periodic Release",
+402
+],
+"20-3": [
+"ساعات الإرسال التلفزيوني والإذاعي (الحكومي والخاص) حسب نوع البرنامج",
+"Television & Radio (Governorate & Private) by Type of Program 2025",
+403
+],
+"20-4": [
+"عدد الزائرين للمتاحف حسب الأشهر",
+"No. of Museums Visitors by Months 2025",
+404
+],
+"20-5": [
+"عدد الزائرين للقلاع والحصون حسب المحافظات",
+"No. of Castles & Forts Visitors by Governorate",
+405
+],
+"20-6": [
+"عدد الزائرين للقلاع والحصون حسب الأشهر",
+"No. of Castles & Forts Visitors by Months",
+407
+],
+"20-7": [
+"الجوامع والمساجد ومصليات العيد حسب المحافظات",
+"Mosques and Eid Prayer According to Governorate 2025",
+408
+],
+"21-1": [
+"المؤشرات الرئيسية للسياحة",
+"Tourism Indicators",
+414
+],
+"21-2": [
+"عدد الفنادق، حسب المحافظة ودرجة الفندق",
+"Number of Hotels, by Governorate & Class of Hotel",
+416
+],
+"21-3": [
+"عدد العاملين في خدمات وسائل الإيواء، حسب الجنسية ودرجة الفندق",
+"Number of Employees in Accommodation Services, by Nationality & Class of Hotel",
+418
+],
+"21-4": [
+"عدد العاملين في خدمات وسائل الإيواء، حسب الجنسية ودرجة الفندق، الأهمية النسبية",
+"Number of Employees in Accommodation Services , by Nationality & Class of Hotel, Relative Share (%)",
+419
+],
+"21-5": [
+"ايرادات الفنادق، حسب نوع الايراد ودرجة الفندق",
+"Hotels Revenues, by Type of Revenue & Class of Hotel",
+420
+],
+"21-6": [
+"ايرادات الفنادق، حسب نوع الايراد ودرجة الفندق، الأهمية النسبية",
+"Hotels Revenues by Type of Revenue & Class of Hotel, Relative Share (%)",
+421
+],
+"21-7": [
+"عدد نزلاء الفنادق وليالي الإقامة، حسب مجموعة الجنسيات والمحافظة",
+"Number of Hotel Guests & Nights Spent, by Nationality Group & Governorate",
+422
+],
+"21-8": [
+"عدد نزلاء الفنادق وليالي الإقامة، حسب مجموعة الجنسيات ودرجة الفندق",
+"Number of Hotel Guests & Nights Spent, by Nationality Group & Class of Hotel",
+424
+],
+"21-9": [
+"نسبة الإشغال، حسب المحافظة",
+"Occupancy Rates, by Governorate",
+425
+],
+"21-10": [
+"نسبة الإشغال، حسب درجة الفندق",
+"Occupancy Rates, by Class of Hotel",
+425
+]
+}
