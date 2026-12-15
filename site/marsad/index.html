@@ -3,322 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اسأل المرصد</title>
-<meta name="claude:search" content="بحث في مؤشرات منشورات المركز الوطني للإحصاء والمعلومات: تكتب كلمة فتظهر قائمة مؤشرات، وتختار مؤشراً فتظهر بطاقة بالرقم الرئيسي وتفصيله واتجاهه ومصدر واحد واضح مع أزرار النسخ. يمكن اختيار المرجع (الكتاب السنوي أو النشرة الشهرية). واجهة عربية بهوية زرقاء مع نقاط ولمسات أرجوانية وذهبية.">
+<title>OV360 – اسأل البيانات</title>
+<meta name="claude:search" content="محرك بحث عربي سريع عن الأرقام الرسمية: يكتب المستخدم اسم مؤشر أو سنة أو رقماً بعينه فيظهر الرقم مباشرة مع فترته ومصدره، ثم النتائج القريبة. ثلاثة تبويبات: البحث، المصادر، المنهجية. واجهة زرقاء مع لمسات أرجوانية وذهبية، مهيأة للهاتف.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="index.json" as="fetch" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--blue:#4E6BA6;--mag:#A8479A;--gold:#C3A13F;--teal:#006B83;--maroon:#A14B5C;--ok:#2F7D5B;
---bg:light-dark(#F3F5FA,#10162A);--card:light-dark(#fff,#18213A);--ink:light-dark(#1C2643,#E9EDF7);--mute:light-dark(#5D6885,#A3AECB);--line:light-dark(#DFE4F0,#2A3555);--soft:light-dark(#EEF1F8,#1F2946);--hi:light-dark(#3D5690,#9DB4EA);--link:light-dark(#006B83,#6FD0E0)}
+:root{color-scheme:light dark;--blue:#4E6BA6;--mag:#A8479A;--gold:#C3A13F;--teal:#006B83;--maroon:#A14B5C;
+--bg:light-dark(#fff,#10162A);--card:light-dark(#fff,#18213A);--ink:light-dark(#1C2643,#E9EDF7);--mute:light-dark(#57627F,#A9B4D0);--line:light-dark(#DDE2EE,#2C3859);--soft:light-dark(#F1F4FA,#1C2643);--num:light-dark(#2F4A8A,#A9BEF0);--link:light-dark(#006B83,#6FD0E0);--band:light-dark(#4E6BA6,#2C4272)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1180px;margin:0 auto;padding:0 18px}
-h1,h2,h3{line-height:1.15;margin:0;font-weight:800}
-button,input{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Tajawal,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;font-weight:800}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--link)}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scroll{overflow-x:auto}
+.w{max-width:760px;margin:0 auto;padding-inline:16px}
+.scroll{overflow-x:auto}.ltr{direction:ltr;unicode-bidi:isolate}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="home">
 
 <style>
-.band{position:relative;background:var(--blue);color:#fff;overflow:hidden;padding:30px 0 22px}
-.band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.75) 1.4px,transparent 1.9px) 0 0/15px 15px;-webkit-mask:radial-gradient(ellipse 60% 90% at 0% 100%,#000,rgba(0,0,0,.5) 35%,transparent 72%);mask:radial-gradient(ellipse 60% 90% at 0% 100%,#000,rgba(0,0,0,.5) 35%,transparent 72%);pointer-events:none}
-.band .w{position:relative}
-.kicker{display:inline-block;background:var(--mag);color:#fff;font-weight:700;font-size:15px;padding:5px 12px;margin-bottom:12px}
-.band h1{font-size:clamp(34px,6vw,52px)}
-.band p{margin:8px 0 0;color:#E4E9F6;max-width:64ch}
-.ask{margin-top:18px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 10px 30px rgba(20,30,70,.25)}
-.ask svg{flex:none;width:22px;height:22px;color:#5D6885}
-.ask input{flex:1;border:0;background:transparent;color:#1C2643;font-size:18px;padding:10px 4px;min-height:50px;outline:none}
-.ask button{border:0;background:transparent;color:#5D6885;font-size:15px;cursor:pointer;min-height:44px;padding:0 6px}
-.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
-.srcs span{font-size:14px;color:#D5DDF0;margin-inline-end:4px}
-.srcs button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:15px}
-.srcs button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff;font-weight:700}
-.srcs button small{opacity:.8;margin-inline-start:4px}
-.ex{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:15px;color:#D5DDF0}
-.ex button{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;min-height:36px}
-.goldline{height:5px;background:linear-gradient(90deg,var(--gold) 0 33%,var(--mag) 33% 66%,var(--teal) 66%)}
+.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.bar b{font-size:23px;font-weight:800}.bar b a{color:#fff;text-decoration:none;display:block;padding-block:8px}
+nav{display:flex}
+nav a{color:#E3E9F7;text-decoration:none;min-height:52px;display:flex;align-items:center;padding-inline:11px;font-size:16px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+nav a[aria-current]{color:#fff;font-weight:700;border-bottom-color:var(--gold)}
+.ask{display:flex;align-items:center;background:#fff;border-radius:14px;padding-inline:14px 4px;margin-bottom:12px}
+.ask:focus-within{box-shadow:0 0 0 3px var(--gold)}
+.ask svg{flex:none;width:22px;height:22px;color:#57627F}
+.ask input{flex:1;border:0;background:none;color:#1C2643;font-size:18px;height:54px;padding:0 10px;outline:none;-webkit-appearance:none}
+.ask input::placeholder{color:#6B7591;opacity:1}.ask input::-webkit-search-cancel-button{display:none}
+.ask button{border:0;background:none;color:#57627F;width:46px;height:46px;font-size:26px;line-height:1}
+.hello{display:none;padding:26px 0 20px}.hello h1{font-size:clamp(32px,8vw,46px)}.hello p{color:#E3E9F7;margin-top:6px}
+.home .hello{display:block}#find{display:flow-root}.home #find{padding-bottom:14px}
+.home .top{position:relative;background:var(--band) radial-gradient(circle,rgba(255,255,255,.34) 1.3px,transparent 1.8px) 0 0/15px 15px}
+.home .top::before{content:"";position:absolute;inset:0;background:linear-gradient(to top left,transparent,var(--band) 46%)}
+.home .top>*{position:relative}
 </style>
-<header class="band">
-  <div class="w">
-    <span class="kicker">مرصد رؤية عُمان 2040 · نموذج تجريبي</span>
-    <h1>اسأل المرصد</h1>
-    <p>ابحث عن أي مؤشر في منشورات المركز الوطني للإحصاء والمعلومات، واختر المرجع. كل رقم يظهر بمصدره ودرجة التحقق منه.</p>
+<header class="top">
+  <div class="w bar"><b><a href="#" id="name" dir="ltr">OV360</a></b>
+    <nav aria-label="الأقسام"><a href="#" data-p="">البحث</a><a href="#sources" data-p="sources">المصادر</a><a href="#method" data-p="method">المنهجية</a></nav></div>
+  <div class="w" id="find">
+    <div class="hello"><h1>اسأل عن أي رقم</h1><p>يظهر لك الرقم ومصدره مباشرة.</p></div>
     <form class="ask" id="f" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" autocomplete="off" aria-label="ابحث عن مؤشر" placeholder="مثال: المشتغلون التشييد 2025">
-      <button type="button" id="clr" hidden>مسح</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="ابحث عن مؤشر أو رقم" placeholder="مثال: المواليد 2023">
+      <button type="button" id="clr" aria-label="مسح البحث" hidden>×</button>
     </form>
-    <div class="srcs" id="srcs" role="group" aria-label="المرجع"><span>المرجع:</span></div>
-    <div class="ex" id="ex"></div>
   </div>
 </header>
-<div class="goldline"></div>
 
 <style>
-.layout{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:22px;padding:24px 0 10px;align-items:start}
-@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}#view{order:-1}}
-#list h2{font-size:15px;font-weight:700;color:var(--mute);margin:0 0 8px}
-.res{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
-.res:hover{border-color:var(--blue)}
-.res[aria-current=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
-.res b{display:block;font-weight:700}
-.res span{display:block;font-size:13.5px;color:var(--mute)}
-.res i{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-inline-end:6px;color:#fff;background:var(--blue)}
-.res i.bul{background:var(--teal)}
-.more{background:none;border:1px dashed var(--line);border-radius:12px;width:100%;padding:10px;cursor:pointer;color:var(--hi);min-height:44px}
-.empty{color:var(--mute);padding:10px 0}
+main{padding-block:18px 56px}
+.lbl{font-size:15px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;min-height:58px}
+a.row{color:inherit;text-decoration:none}.row:hover{background:var(--soft)}
+.row b{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.row small{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.row .n{text-align:left;white-space:nowrap}.row .n b{display:block;color:var(--num);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.row .n small{display:block}
+.ans{background:var(--soft);border-radius:16px;padding:18px;margin-bottom:22px}
+.ans h2{font-size:20px}.ans .ctx{font-size:15px;color:var(--mute);margin-top:2px}
+.big{font-size:clamp(42px,12vw,60px);font-weight:800;line-height:1.1;color:var(--num);margin-top:10px;font-variant-numeric:tabular-nums}
+.big small{font-size:18px;font-weight:500;color:var(--ink);margin-inline-start:8px}
+.per{margin-top:4px}.per span{color:var(--mute)}
+.from{font-size:15px;color:var(--mute);margin-top:10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act button,.more{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:46px;padding:0 16px;font-weight:700}
+.act .main{background:var(--band);border-color:var(--band);color:#fff}
+.more{width:100%;margin-top:14px}
+.pick{display:flex;gap:4px;margin:0 0 12px;overflow-x:auto}
+.pick button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 15px;font-size:15.5px}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.none{padding:8px 0 20px}.none p{color:var(--mute);margin-top:4px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.try button{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 15px}
 </style>
-<main class="w layout">
-  <section id="list" aria-live="polite"><p class="empty">جارٍ تحميل المؤشرات…</p></section>
-  <section id="view"></section>
-</main>
+<main class="w" id="main" aria-live="polite"><p class="lbl" id="wait">جارٍ التحميل…</p></main>
 
 <style>
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ch{padding:18px 20px 6px}
-.ch .t{font-size:13.5px;color:var(--mute)}
-.ch h2{font-size:clamp(22px,3.4vw,30px);margin:4px 0 2px}
-.ch .en{font-size:14px;color:var(--mute);direction:ltr;text-align:right}
-.pick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px 0}
-.pick button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;min-height:40px;cursor:pointer;font-size:14.5px}
-.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-.head{padding:14px 20px 4px}
-.head .v{font-size:clamp(38px,7vw,58px);font-weight:800;line-height:1;color:var(--hi);direction:ltr;text-align:right}
-.head .v small{font-size:17px;font-weight:500;color:var(--mute);margin-inline-start:6px}
-.head .p{color:var(--mute);margin-top:6px}
-.chg{display:inline-block;font-weight:700;font-size:14px;border-radius:999px;padding:1px 10px;margin-inline-start:6px;background:var(--soft)}
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px;padding:10px 20px}
-.part{background:var(--soft);border-radius:10px;padding:8px 12px}
-.part div{font-size:13.5px;color:var(--mute)}
-.part b{font-size:20px;font-weight:800;direction:ltr;display:block;text-align:right}
-.part b small{font-size:13px;font-weight:500;color:var(--mute)}
-.trend{padding:6px 20px 10px}
-.trend h3,.full summary{font-size:15px;font-weight:700;color:var(--hi);margin:6px 0}
-.tr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) minmax(0,7em);gap:10px;align-items:center;font-size:14.5px;padding:2px 0}
-.tr i{display:block;height:12px;border-radius:3px;background:var(--blue);min-width:2px}
-.tr i.neg{background:var(--maroon)}
-.tr b{font-weight:700;direction:ltr;text-align:right}
-.full{padding:0 20px 8px}
-.full summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-table{border-collapse:collapse;width:100%;font-size:14px}
-td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
-th{color:var(--mute);font-weight:500;white-space:nowrap}
-td.n{direction:ltr;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.raw{padding:4px 20px 10px}
-.raw p{font-size:14px;color:var(--mute);margin:4px 0 8px}
-.src{margin:6px 20px 0;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.src a{color:var(--link);font-weight:700}
-.badge{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff;background:#7C87A3}
-.b-excel,.b-validated{background:var(--ok)}.b-partial{background:var(--gold);color:#2b2200}.b-failed{background:var(--maroon)}
-.note{margin:8px 20px 0;padding:10px 14px;border-radius:10px;background:light-dark(#F6E9EE,#2E1D25);border-inline-start:4px solid var(--maroon);font-size:14.5px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:var(--soft);margin-top:12px}
-.acts button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700;font-size:15px}
-.acts button:first-child{background:var(--blue);border-color:var(--blue);color:#fff}
-.rel{padding:12px 20px 16px}
-.rel h3{font-size:15px;font-weight:700;color:var(--hi);margin:0 0 8px}
-.rel button{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;cursor:pointer;min-height:44px}
-.rel button b{font-weight:700}
-.rel button span{color:var(--mute);font-size:13.5px}
-.welcome{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.welcome h2{font-size:24px;margin-bottom:8px}
-.welcome ol{margin:0;padding-inline-start:1.2em;color:var(--mute)}
-#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#1C2643;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:9}
-#toast.on{opacity:1;transform:none}
+.back{border:0;background:none;color:var(--link);font-weight:700;min-height:44px;padding:0;margin-bottom:4px}
+.page h1{font-size:clamp(25px,6.5vw,34px)}.page h2{font-size:20px;margin:28px 0 8px}.page>p,.page li{max-width:66ch}.page>p{margin-top:8px}
+.page ul{margin:8px 0;padding-inline-start:20px}.page li{margin-bottom:8px}
+.tr{display:grid;grid-template-columns:7.6em minmax(0,1fr) 5.8em;gap:10px;align-items:center;padding:5px 0;font-size:16px}
+.tr i{display:block;height:14px;border-radius:3px;background:var(--blue)}.tr i.neg{background:var(--maroon)}.tr b{text-align:left;font-variant-numeric:tabular-nums}
+.tr.two{grid-template-columns:minmax(0,1fr) auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start;vertical-align:top}th{color:var(--mute);font-weight:500;white-space:nowrap}
+td:first-child,th:first-child{padding-inline-start:0}td.n{text-align:left;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}th.n{text-align:left}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;font-weight:400;color:var(--mute)}details[open] summary::after{content:"–"}
+details>div{padding-bottom:14px}
+.note{background:light-dark(#F9EEF1,#33202A);border-radius:10px;padding:10px 14px;margin-top:14px;font-size:16px}
+.lead{font-size:19px;font-weight:500}.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:2px 22px;margin-top:16px;border-top:1px solid var(--line)}.fx div{padding:12px 0;border-bottom:1px solid var(--line)}.fx b{display:block;font-size:34px;font-weight:800;line-height:1.15;color:var(--num);text-align:right}.fx span{display:block}.fx small{font-size:15px;color:var(--mute)}.fx small span{display:inline}
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}.src b{font-size:18px}.src span{color:var(--mute);font-size:15px}.src a{font-weight:700;grid-column:1/-1;padding-block:6px}
+#toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;background:#1C2643;color:#fff;border:1px solid #55648f;padding:11px 18px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
 </style>
-
-<style>
-.basis{padding:30px 0 50px}
-.basis h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
-.basis>.w>p{color:var(--mute);margin:0 0 18px;max-width:72ch}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
-.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.fig b{display:block;font-size:clamp(28px,4.5vw,38px);line-height:1.1;font-weight:800;color:var(--hi);direction:ltr;text-align:right}
-.fig span{color:var(--mute);font-size:14.5px}
-.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;padding:4px 0;font-size:15px}
-.bar i{display:block;height:14px;border-radius:4px;min-width:3px}
-@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3em;gap:4px 10px}.bar i{grid-column:1/-1;grid-row:2}}
-details.box{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
-details.box summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;color:var(--hi)}
-.issue{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.fine{font-size:13.5px;color:var(--mute);margin-top:16px}
-.fine a{color:var(--link)}
-</style>
-<section class="basis">
-  <div class="w">
-    <h2>على ماذا تقف الأرقام</h2>
-    <p>كل رقم مستخرج آلياً من الملف الرسمي ومحفوظ بمكانه. وكل جدول يُفحص بعلاقاته: ذكور + إناث = الجملة، عمانيون + وافدون = الإجمالي، مجموع البنود = الجملة.</p>
-    <div class="figs" id="figs"></div>
-    <h3 style="font-size:19px;margin:24px 0 10px;color:var(--hi)">الكتاب الإحصائي السنوي: نتيجة فحص الجداول</h3>
-    <div id="bars"></div>
-    <details class="box"><summary>ملاحظات على المصدر تستحق المتابعة</summary><div id="issues"></div></details>
-    <details class="box"><summary>أرقام عدّلها المركز بين آخر عددين من النشرة الشهرية</summary><div class="scroll"><table id="revs"><thead><tr><th>الجدول</th><th>البند</th><th>الفترة</th><th id="rp">العدد السابق</th><th id="rn">العدد الأحدث</th></tr></thead><tbody></tbody></table></div></details>
-    <details class="box"><summary>صفحات تحتاج مراجعة قبل الاعتماد</summary><p id="review" style="font-size:15px;color:var(--mute)"></p></details>
-    <p class="fine" id="fine"></p>
-  </div>
-</section>
 <div id="toast" role="status"></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
+// الاسم في مكان واحد: غيّره هنا وفي <title>
+const NAME='OV360',HOME='https://ov2040.github.io/reports-hub/ov360/';
+const $=s=>document.querySelector(s),M=$('#main'),Q=$('#q');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER={excel:['من ملف Excel الرسمي','b-excel'],validated:['متحقق حسابياً','b-validated'],partial:['متحقق جزئياً','b-partial'],unchecked:['غير مفحوص حسابياً','b-unchecked'],failed:['يحتاج مراجعة','b-failed']};
-const SRC={yb:'الكتاب السنوي',bul:'النشرة الشهرية'};
-const BASE='https://ov2040.github.io/reports-hub/marsad/';
-const SYN=[['باحث','بطال','job seek','unemploy'],['مشتغل','عامل','عاملين','موظف','worker','employ'],['سكان','population','نسمه'],['مواليد','ولادات','birth'],['وفيات','وفاه','death'],['تضخم','اسعار المستهلك','inflation','cpi','consumer price'],['ناتج','gdp','gross domestic'],['صادرات','export'],['واردات','import'],['نفط','بترول','oil','crude'],['غاز','gas'],['سياح','زوار','فنادق','tourism','hotel','visitor'],['كهرباء','electric'],['مياه','water'],['طلاب','طلبه','تلاميذ','student','pupil'],['مدارس','school'],['اطباء','doctor','physician'],['مستشفي','مستشفيات','hospital'],['ائتمان','قروض','credit','loan'],['تشييد','بناء','construction'],['اسماك','صيد','fish'],['سيارات','مركبات','vehicle','car'],['طيران','رحلات','مطار','flight','airport','air'],['تامين','insurance'],['انفاق','نفقات','spending','expenditure'],['ايرادات','revenue'],['محافظه','governorate']];
-let CAT=null,IND=[],src='all',sel=null,shown=30,lastQ='';
-const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^؀-ۿa-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const stem=w=>w.length>4?w.replace(/^(وال|بال|لل|فال|كال|ال|و)/,'').replace(/(ين|ون|ات|ه)$/,''):w.replace(/^(ال)/,'');
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800);}
-function fmt(v){if(typeof v!=='number')return String(v??'');const a=Math.abs(v);return v.toLocaleString('en',{maximumFractionDigits:a>=1000?0:a>=100?1:a>=1?2:3});}
-function pub(i){return i.src==='yb'?CAT.links.yearbook.name:CAT.links.bulletin.name;}
-function where(c){return /^page/.test(c)?('صفحة '+c.replace('page ','')):('خلية '+c);}
-function tlabel(i){return (i.tnum?('جدول '+i.tnum+': '):'')+(i.tar||i.ten||'');}
-function link(i,c){if(i.src==='yb')return CAT.links.yearbook.pdf+'#page='+String(c[4]).replace('page ','');return CAT.links.bulletin.xls;}
-function unitTxt(u){return u==='عدد'?'':u;}
+const MON=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const VER={excel:'مقروء من ملف Excel الرسمي',validated:'متحقق حسابياً',partial:'متحقق جزئياً',unchecked:'غير مفحوص حسابياً',failed:'يحتاج مراجعة',official:'من ملف المصدر الرسمي'};
+const SYN=[['باحث','بطال','job seek','unemploy'],['مشتغل','عامل','عاملين','موظف','worker','employ'],['سكان','population','نسمه'],['مواليد','ولادات','birth'],['وفيات','وفاه','death'],['تضخم','اسعار المستهلك','inflation','cpi','consumer price'],['ناتج','gdp','gross domestic'],['صادرات','export'],['واردات','import'],['نفط','بترول','oil','crude'],['غاز','gas'],['سياح','زوار','فنادق','tourism','hotel','visitor'],['كهرباء','electric'],['مياه','water'],['طلاب','طلبه','تلاميذ','student','pupil'],['مدارس','school'],['اطباء','doctor','physician'],['مستشفي','مستشفيات','hospital'],['ائتمان','قروض','credit','loan'],['تشييد','بناء','construction'],['اسماك','صيد','fish'],['سيارات','مركبات','vehicle','car'],['طيران','رحلات','مطار','flight','airport'],['تامين','insurance'],['انفاق','نفقات','spending','expenditure'],['ايرادات','revenue'],['محافظه','governorate']];
+const STOP=new Set('في من ما كم عن حسب على عدد هو هي بين مع الى لعام عام سنه اجمالي جمله معدل نسبه the of in how many'.split(' '));
+let D,R=[],byId=new Map(),byKey=new Map(),src='all',shown=12,cur=[],nums=null,about=null;const shards={};
 
-async function load(){
-  const res=await fetch('catalog.json');const rd=res.body.getReader();let got=0,ch=[];
-  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#list').innerHTML='<p class="empty">جارٍ تحميل المؤشرات… '+(got/1048576).toFixed(1)+' م.ب</p>';}
-  const all=new Uint8Array(got);let off=0;for(const c of ch){all.set(c,off);off+=c.length;}
-  CAT=JSON.parse(new TextDecoder().decode(all));IND=CAT.inds;
-  IND.forEach(i=>{i._n=norm(i.name+' '+i.en);i._t=norm(i.tar+' '+i.ten+' '+i.sec);i._y=i.years.length?i.years[1]:0;});
-  setup();route();
+const digits=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,',');
+const norm=s=>digits(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^؀-ۿa-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const stem=w=>w.length>4?w.replace(/^(وال|بال|لل|فال|كال|ال|و)/,'').replace(/(يين|يون|ين|ون|ات|ه|ي)$/,''):w.replace(/^ال/,'');
+const fmt=v=>{if(typeof v!=='number')return String(v??'');const a=Math.abs(v);return v.toLocaleString('en',{maximumFractionDigits:a>=1000?0:a>=100?1:a>=1?2:3});};
+const per=(t,k)=>{const y=Math.floor(k/100),m=Math.floor(k%100);return t==='y'?String(y):t==='q'?`الربع ${['','الأول','الثاني','الثالث','الرابع'][m/3]} ${y}`:t==='c'?`${m<99?'حتى نهاية '+MON[m]+' ':''}${y}`:`${MON[m]} ${y}`;};
+const S=r=>D.sources[r.s];
+const generic=/^[-\s]*(ال)?(جمل[ةه]|[إا]جمال[يى]|مجموع)( العام)?\s*$/;
+const clean=s=>s.replace(/^[-\s]+/,'').replace(/^\d+[.)-]\s*/,'').replace(/[\s:-]+$/,'').replace(/[⁽⁾¹²³*]/g,'');
+const title=r=>generic.test(r.name)&&r.T[1]?r.T[1]:clean(r.name);
+const ctx=r=>[generic.test(r.name)?'':r.T[1],clean(r.sec)].filter(Boolean).join(' · ');
+const place=w=>/^page/.test(w)?'صفحة '+w.replace('page ',''):/^[A-Z]+\d+$/.test(w)?'خلية '+w:w;
+const cite=(r,w)=>[S(r).name,r.T[0]&&'جدول '+r.T[0],w&&place(w)].filter(Boolean).join('، ');
+const link=(r,w,u)=>u||S(r).link+(S(r).page&&/^page/.test(w||'')?'#page='+w.replace('page ',''):'');
+const row=id=>byId.get(id);
+
+// صيغة موحدة لأي إجابة: {r, title, t, s, u, w, b}
+const ansOf=r=>({r,title:title(r),ctx:ctx(r),nu:r.nu,t:r.t,s:r.v,u:r.u,w:r.w,old:r.old,b:r.b});
+const quickAns=(q,a)=>({r:row(a[0]),title:q.t,ctx:'',t:a[1],s:a[2],u:a[3],w:a[4],b:a[5],old:a[6],quick:1});
+const W=(a,i)=>a.old&&a.s[i]<=a.old[0]?a.old[1]:a.w; // السلسلة الممتدة على صفحتين: لكل فترة صفحتها
+function at(a,yr){for(let i=0;i<a.s.length;i+=2)if(!yr||Math.floor(a.s[i]/100)===yr)return i;return -1;}
+function change(a,i){ // التغير عن الفترة المعروضة السابقة في المصدر
+  if(i+3>=a.s.length)return '';const v=a.s[i+1],p=a.s[i+3];
+  if(a.u==='%'){const d=v-p;return `<span class="ltr">${d>=0?'+':'−'}${Math.abs(d).toFixed(2)}</span> نقطة عن ${per(a.t,a.s[i+2])}`;}
+  if(!p||p<0||v<0)return '';const c=(v/p-1)*100;if(Math.abs(c)<.05)return 'دون تغير يُذكر عن '+per(a.t,a.s[i+2]);return `<span class="ltr">${c>=0?'+':'−'}${Math.abs(c).toFixed(1)}%</span> عن ${per(a.t,a.s[i+2])}`;}
+function copyText(a,i){return `${a.title}${a.b&&!a.quick?' ('+a.b+')':''}${a.ctx?' – '+a.ctx:''}، ${per(a.t,a.s[i])}: ${fmt(a.s[i+1])}${a.u?' '+a.u:''}\nالمصدر: ${cite(a.r,W(a,i))}\n${link(a.r,W(a,i))}`;}
+
+async function get(f){const x=await fetch(f);if(!x.ok)throw Error(f);return x.json();}
+async function detail(id){const n=Math.floor(id/D.shard);shards[n]??=get(`d/${n}.json`).catch(e=>{delete shards[n];throw e;});return (await shards[n])[id];}
+
+async function start(){
+  D=await get('index.json');
+  R=D.rows.map(x=>({id:x[0],k:x[1],s:x[2],name:x[3],en:x[4],T:D.tables[x[5]],sec:x[6],u:D.units[x[7]]==='?'?'':D.units[x[7]],nu:D.units[x[7]]==='?',y:x[8],t:x[9],v:x[10],w:x[11],b:x[12],old:x[13],aka:x[14],dup:x[15]}));
+  for(const r of R){byId.set(r.id,r);byKey.set(r.k,r);r._n=norm(r.name+' '+r.en);r._t=norm(r.T[1]+' '+r.T[2]+' '+r.sec+' '+r.aka);}
+  const toks=s=>norm(s).split(' ').filter(w=>w&&!STOP.has(w)).map(stem);
+  for(const q of D.quick)q._a=q.ask.map(toks);
+  start.toks=toks;route();
 }
 
-function setup(){
-  const s=CAT.stats;
-  const btn=(k,l,n)=>`<button type="button" data-s="${k}" aria-pressed="${src===k}">${esc(l)} <small>· ${n.toLocaleString('en')} مؤشر</small></button>`;
-  $('#srcs').insertAdjacentHTML('beforeend',btn('all','الكل',s.indicators)+btn('yb',CAT.links.yearbook.name.replace('الكتاب الإحصائي السنوي','الكتاب السنوي').replace(/\s*–\s*العدد\s*\d+/,''),s.yb)+btn('bul',CAT.links.bulletin.name.replace('النشرة الإحصائية الشهرية','النشرة الشهرية'),s.bul));
-  $('#srcs').onclick=e=>{const b=e.target.closest('button');if(!b)return;src=b.dataset.s;$('#srcs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));shown=30;search();};
-  const ex=['المشتغلون التشييد','الباحثون عن عمل','المواليد','التضخم','عدد السكان','الائتمان المصرفي','الصادرات غير النفطية'];
-  $('#ex').innerHTML='<span>جرّب:</span>'+ex.map(x=>`<button type="button">${esc(x)}</button>`).join('');
-  $('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#q').value=b.textContent;search();$('#q').focus();};
-  let t;$('#q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(search,160);$('#clr').hidden=!$('#q').value;});
-  $('#f').addEventListener('submit',e=>{e.preventDefault();search();const f=$('#list .res');if(f)f.click();});
-  $('#clr').onclick=()=>{$('#q').value='';$('#clr').hidden=true;search();$('#q').focus();};
-  basis();welcome();search();
+/* ---------- الإصدارات المنشورة ---------- */
+let lib=null;
+async function library(p){ // تُضاف تحت النتائج بعد ظهورها، فلا تؤخرها
+  const raw=Q.value;if(!lib)lib=(await get('library.json')).map(x=>({t:x[0],e:x[1],c:x[2],y:x[3],d:x[4],u:x[5],in:x[6],n:norm(x[0]+' '+x[1])}));
+  if(Q.value!==raw||M._row||$('#lib'))return;
+  const ts=p.words.map(w=>{const s=stem(w);return s.length>2?s:w.replace(/^ال/,'');}).filter(w=>w.length>2).map(w=>new RegExp('(^| )(و|ب|ل)?(ال|لل)?'+w));if(!ts.length)return;
+  const hit=lib.filter(x=>ts.every(t=>t.test(x.n))&&(!p.yr||x.y===p.yr));if(!hit.length)return;
+  const d=document.createElement('div');d.id='lib';d.style.marginTop='26px';
+  const draw=n=>{d.innerHTML=`<p class="lbl">إصدارات المركز بهذا العنوان (${hit.length.toLocaleString('en')})</p><div class="rows">${hit.slice(0,n).map(x=>`<a class="row" href="${esc(x.u)}" target="_blank" rel="noopener"><span><b>${esc(x.t)}</b><small>${esc([x.c,x.in?'أرقامه في البحث':''].filter(Boolean).join(' · '))}</small></span><span class="n"><small>فتح الملف</small></span></a>`).join('')}</div>${hit.length>n?'<button type="button" class="more">عرض المزيد من الإصدارات</button>':''}`;const b=d.querySelector('.more');if(b)b.onclick=e=>{e.stopPropagation();draw(n+20);};};
+  draw(3);M.append(d);
 }
 
-function search(){
-  const raw=$('#q').value;lastQ=raw;
-  const yrs=(raw.match(/(?:19|20)\d\d/g)||[]).map(Number);
-  const words=norm(raw.replace(/(?:19|20)\d\d/g,' ')).split(' ').filter(w=>w.length>1&&!['في','من','ما','كم','عن','حسب','على','عدد','هو','هي','بين','مع','الى','لعام','عام','سنه','اجمالي'].includes(w));
-  const groups=words.map(w=>{const s=stem(w);const g=[s.length>=3?s:w];SYN.forEach(set=>{if(set.some(x=>{const n=stem(norm(x));return n.length>=3&&(n.startsWith(s)||s.startsWith(n));}))set.forEach(x=>{const n=norm(x),st=stem(n);g.push(st.length>=4||/[a-z]/.test(st)?st:n);});});
-    return [...new Set(g)].filter(x=>x.length>1).map(t=>new RegExp('(^| )(و|ب|ل|ف|ك)?(ال|لل)?'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));});
-  let out=[];
-  for(const i of IND){
-    if(src!=='all'&&i.src!==src)continue;
-    if(yrs.length&&!(i.years.length&&yrs.some(y=>y>=i.years[0]&&y<=i.years[1])))continue;
-    let sc=0,hit=0;
-    for(const g of groups){let best=0;for(const t of g){if(t.test(i._n))best=Math.max(best,3);else if(best<1&&t.test(i._t))best=1;}if(best)hit++;sc+=best;}
-    if(groups.length&&hit<Math.max(1,groups.length-1))continue;
-    if(!groups.length&&!yrs.length)continue;
-    out.push([hit*10+sc+(i.clean?1.5:0)+(i._y/10000)-(i.name.length>60?1:0),i]);
+/* ---------- البحث ---------- */
+function parse(raw){
+  const s=digits(raw).trim(),bare=s.replace(/[,\s%]/g,'');
+  if(/^-?\d+(\.\d+)?$/.test(bare)&&!/^(19|20)\d\d$/.test(bare)&&bare.replace(/\D/g,'').length>1)return {num:bare};
+  const yr=+(s.match(/(?:^|\D)((?:19|20)\d\d)(?!\d)/)||[])[1]||0;
+  const words=norm(s.replace(/(^|\D)(?:19|20)\d\d(?!\d)/g,'$1 ')).split(' ').filter(w=>w.length>1&&!STOP.has(w));
+  return {yr,words};
+}
+function quick(p){
+  const t=p.words.map(stem);let best=null,n=0;
+  for(const q of D.quick)for(const a of q._a)if(a.length===t.length&&a.length>n&&a.every(x=>t.includes(x))){best=q;n=a.length;}
+  if(!best)return null;
+  const c=[best.now,best.year].filter(Boolean).map(a=>quickAns(best,a)).filter(a=>src==='all'||S(a.r).id===src);
+  if(p.yr){const y=c.filter(a=>at(a,p.yr)>=0).sort((a,b)=>(b.t==='y')-(a.t==='y'));return y.length?{a:y[0],also:y.slice(1)}:null;}
+  return c.length?{a:c[0],also:c.slice(1)}:null;
+}
+function search(p){
+  const groups=p.words.map(w=>{const s=stem(w),g=[s.length>=3?s:w];
+    for(const set of SYN)if(set.some(x=>{const n=stem(norm(x));return n.length>=3&&(n.startsWith(s)||s.startsWith(n));}))for(const x of set){const n=norm(x),st=stem(n);g.push(st.length>=4||/[a-z]/.test(st)?st:n);}
+    return [...new Set(g)].filter(x=>x.length>1).map((t,i)=>[new RegExp('(^| )(و|ب|ل|ف|ك)?(ال|لل)?'+t),!i]);});
+  let full=[],part=[];
+  for(const r of R){
+    if(r.dup>=0)continue; // نسخة مكررة: تُفتح من صفحة البند الأصلي
+    if(src!=='all'&&S(r).id!==src)continue;
+    if(p.yr&&!(r.y.length&&p.yr>=r.y[0]&&p.yr<=r.y[1]))continue;
+    let sc=0,hit=0,inName=0,own=0;
+    for(const g of groups){let b=0,o=0;for(const [t,x] of g){const n=t.test(r._n)?3:t.test(r._t)?1:0;if(n){b=Math.max(b,n+x/2);o=o||x;}}if(o)own++;if(b)hit++;if(b>=3)inName++;sc+=b;}
+    if(!hit)continue;
+    const a=at({s:r.v},p.yr);
+    sc+=(a>=0?2:0)+((r.y[1]||2022)-2000)/8-Math.min(r.name.length,90)/60;
+    if(!inName&&generic.test(r.name))sc+=2.5;
+    if(p.yr&&r.t==='y'&&a>=0)sc+=1;
+    (hit===groups.length?full:part).push([sc+own*3,r,own===groups.length]);
   }
-  out.sort((a,b)=>b[0]-a[0]);
-  renderList(out.map(x=>x[1]),groups.length||yrs.length,yrs);
+  const out=full.length?full:groups.length>2?part:[];
+  out.sort((a,b)=>b[0]-a[0]);search.sure=!!(full.length&&out[0]&&out[0][2]);return out.map(x=>x[1]);
 }
 
-function renderList(list,active,yrs){
-  const L=$('#list');
-  if(!active){L.innerHTML='<p class="empty">اكتب كلمة للبحث، أو جرّب أحد الأمثلة.</p>';return;}
-  if(!list.length){L.innerHTML='<p class="empty">لا توجد مؤشرات مطابقة'+(src!=='all'?' في هذا المرجع. جرّب «الكل».':'. جرّب كلمة أخرى أو بالإنجليزية.')+'</p>';return;}
-  L.innerHTML=`<h2>${list.length.toLocaleString('en')} مؤشراً مطابقاً</h2>`+list.slice(0,shown).map(i=>`<button class="res" type="button" data-id="${i.id}" aria-current="${sel&&sel.id===i.id}"><b>${esc(i.name)}</b><span><i class="${i.src}">${SRC[i.src]}</i>${esc(tlabel(i)).slice(0,90)}</span><span>${i.years.length?(i.years[0]===i.years[1]?i.years[0]:i.years[0]+'–'+i.years[1]):'الفترة كما في الجدول'}${i.clean?'':' · يُعرض كما في الجدول'}</span></button>`).join('')+(list.length>shown?`<button class="more" type="button">عرض ${Math.min(30,list.length-shown)} أخرى</button>`:'');
-  L.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('more')){shown+=30;renderList(list,active,yrs);return;}open(+b.dataset.id,yrs);};
+function card(a,yr,lead){
+  const i=Math.max(0,at(a,yr));
+  const c=change(a,i);
+  return `<section class="ans" data-a><h2>${esc(a.title)}</h2>${a.ctx?`<p class="ctx">${esc(a.ctx)}</p>`:''}
+  <div class="big"><span class="ltr">${esc(fmt(a.s[i+1]))}</span>${a.u?`<small>${esc(a.u)}</small>`:''}</div>
+  <p class="per"><b>${esc(per(a.t,a.s[i]))}</b>${a.b?' · '+esc(a.b):''}${c?` <span>· ${c}</span>`:''}</p>${a.nu?'<p class="from">لم تُقرأ وحدة القياس آلياً؛ تجدها في المصدر.</p>':''}
+  <p class="from">المصدر: <a href="${esc(link(a.r,W(a,i)))}" target="_blank" rel="noopener">${esc(cite(a.r,W(a,i)))}</a></p>
+  <div class="act">${lead?`<button type="button" class="main" data-k="${a.r.k}">التفاصيل</button>`:''}<button type="button" data-c="num"${lead?'':' class="main"'}>نسخ مع المصدر</button>${lead?'':'<button type="button" data-c="lnk">مشاركة</button>'}</div></section>`;}
+function line(a,yr,extra){
+  const i=at(a,yr),has=i>=0&&a.s.length;
+  return `<button type="button" class="row" data-k="${a.r.k}"><span><b>${esc(a.title)}</b><small>${esc([extra||a.ctx,S(a.r).short].filter(Boolean).join(' · '))}</small></span><span class="n">${has?`<b class="ltr">${esc(fmt(a.s[i+1]))}${a.u==='%'?'%':''}</b><small>${esc([a.u==='%'?'':a.u,per(a.t,a.s[i]),a.b&&!a.quick?a.b:''].filter(Boolean).join(' · '))}</small>`:'<small>عرض الجدول</small>'}</span></button>`;}
+function filter(){return D.sources.length<2?'':`<div class="pick" role="group" aria-label="المصدر">${[{id:'all',short:'كل المصادر'},...D.sources].map(s=>`<button type="button" data-s="${esc(s.id)}" aria-pressed="${s.id===src}">${esc(s.short)}</button>`).join('')}</div>`;}
+
+function home(){
+  const h=D.quick.filter(q=>q.home).map(q=>quickAns(q,q.now||q.year));
+  M.innerHTML=`<div class="try"><button type="button">الصادرات غير النفطية</button><button type="button">المواليد 2023</button><button type="button">العمر المتوقع</button></div><p class="lbl">آخر الأرقام</p><div class="rows">${h.map(a=>line(a,0,a.b)).join('')}</div>`;
+}
+function results(){
+  const raw=Q.value,p=parse(raw);
+  if(p.num)return byNumber(p.num);
+  if(!p.words.length){M.innerHTML=`<div class="none"><h2>${p.yr?`أضف اسم المؤشر مع ${p.yr}`:'اكتب اسم مؤشر'}</h2><p>مثال: المواليد ${p.yr||2023}</p></div>`;return;}
+  const q=quick(p);let list=search(p),top=q&&q.a;
+  const who=p.words.filter(w=>/^(ال)?(عماني|وافد|ذكور|اناث|نساء|رجال)/.test(w)).map(stem); // سؤال عن فئة: لا يُجاب بالمجموع
+  if(!top&&search.sure&&at({s:list[0].v},p.yr)>=0&&who.every(w=>norm(list[0].name+' '+list[0].b).includes(w)))top=ansOf(list[0]);
+  const skip=new Set([top&&top.r.id,...(q?q.also.map(a=>a.r.id):[])]);
+  cur=[...(q?q.also:[]),...list.filter(r=>!skip.has(r.id)).map(ansOf)];
+  if(!top&&!cur.length){
+    M.innerHTML=filter()+`<div class="none"><h2>لا يوجد رقم مطابق${src!=='all'?' في هذا المصدر':''}</h2><p>${p.yr?`قد لا تتوفر سنة ${p.yr}. جرّب البحث بلا سنة.`:'جرّب كلمة أقصر أو مرادفاً، بالعربية أو الإنجليزية.'}</p></div>`;M._top=null;library(p).catch(()=>{});return;}
+  M._top=top;M._yr=p.yr;
+  M.innerHTML=filter()+(top?card(top,p.yr,1):'')+(cur.length?`<p class="lbl">${top?'نتائج أخرى':'النتائج'} (${cur.length.toLocaleString('en')})</p><div class="rows">${cur.slice(0,shown).map(a=>line(a,p.yr)).join('')}</div>`:'')+(cur.length>shown?'<button type="button" class="more" data-more>عرض المزيد</button>':'');
+  library(p).catch(()=>{});
+}
+async function byNumber(n){
+  const raw=Q.value;
+  if(!nums){M.innerHTML='<p class="lbl">جارٍ البحث عن الرقم…</p>';nums=await get('numbers.json');if(Q.value!==raw)return;}
+  const v=+n,dec=(n.split('.')[1]||'').length,e=.5*10**-dec+1e-9;
+  // الرقم كما كُتب، أو كما يظهر بعد التقريب
+  let hit=nums.n.filter(x=>Math.abs(x[0]-v)<=e&&byId.has(x[1])).sort((a,b)=>Math.abs(a[0]-v)-Math.abs(b[0]-v));
+  M._top=null;
+  if(!hit.length){M.innerHTML=`<div class="none"><h2>الرقم <span class="ltr">${esc(fmt(v))}</span> غير موجود</h2><p>جرّب كتابته كما ورد في الجدول، أو ابحث باسم المؤشر.</p></div>`;return;}
+  const sn=new Set();hit=hit.filter(x=>{const r=row(x[1]),k=(r.dup>=0?r.dup:r.id)+'|'+x[0]+'|'+x[2];return sn.has(k)?0:sn.add(k);});
+  const tot=hit.length;hit=hit.slice(0,40);
+  M.innerHTML=`<p class="lbl">ورد هذا الرقم في ${tot===1?'موضع واحد':tot===2?'موضعين':tot.toLocaleString('en')+(tot>10?' موضعاً':' مواضع')}${tot>40?'، هذه أول 40':''}</p><div class="rows">${hit.map(x=>{const r=row(x[1]);return `<button type="button" class="row" data-k="${r.k}"><span><b>${esc(title(r))}</b><small>${esc([ctx(r),S(r).short].filter(Boolean).join(' · '))}</small></span><span class="n"><b class="ltr">${esc(fmt(x[0]))}</b><small>${esc([nums.p[x[2]],nums.b[x[3]]].filter(z=>z&&z!=='—').join(' · ')||'كما في الجدول')}</small></span></button>`;}).join('')}</div>`;
 }
 
-function route(){const m=location.hash.match(/^#i(\d+)$/);if(m&&IND[+m[1]])open(+m[1],[],true);}
-window.addEventListener('hashchange',route);
-
-function welcome(){$('#view').innerHTML=`<div class="welcome"><h2>كيف تستخدمه</h2><ol><li>اختر المرجع، أو اتركه على «الكل».</li><li>اكتب كلمة: «المواليد»، «التشييد 2025»، «الباحثون عن عمل».</li><li>اختر مؤشراً من القائمة لتظهر بطاقته: الرقم وتفصيله واتجاهه ومصدره.</li><li>انسخ الرقم مع مصدره، أو الجدول للإكسل، أو رابط المؤشر لمشاركته.</li></ol></div>`;}
-
-function periodsOf(i){const m=new Map();i.cells.forEach(c=>{if(c[0])m.set(c[0],c[1]);});return [...m.entries()].sort((a,b)=>a[0]-b[0]);}
-function breakdowns(i){const s=[];i.cells.forEach(c=>{if(!s.includes(c[2]))s.push(c[2]);});return s;}
-function val(i,p,b){const c=i.cells.find(c=>c[0]===p&&c[2]===b);return c||null;}
-function mainBd(bds){return bds.find(b=>b==='الجملة')||bds.find(b=>!/·/.test(b)&&!/إناث|ذكور/.test(b))||bds[0];}
-
-function open(id,yrs,fromHash){
-  const i=IND[id];sel=i;
-  document.querySelectorAll('.res').forEach(r=>r.setAttribute('aria-current',+r.dataset.id===id));
-  if(!fromHash)history.replaceState(null,'','#i'+id);
-  const V=$('#view');const ver=VER[i.verify]||VER.unchecked;
-  let h=`<article class="card"><div class="ch"><div class="t">${esc(SRC[i.src])} · ${esc(tlabel(i))}${i.sec?' · '+esc(i.sec):''}</div><h2>${esc(i.name)}</h2>${i.en?`<div class="en">${esc(i.en)}</div>`:''}</div>`;
-  const u=unitTxt(i.unit);
-  let copyMain='';let tsv='';
-  if(i.clean){
-    const P=periodsOf(i);const B=breakdowns(i);
-    let pi=P.length-1;if(yrs&&yrs.length){const k=P.map(p=>Math.floor(p[0]/100)).lastIndexOf(yrs[yrs.length-1]);if(k>=0)pi=k;}
-    const mb=mainBd(B);
-    const draw=()=>{
-      const [pk,pl]=P[pi];const c=val(i,pk,mb);const prev=pi>0?val(i,P[pi-1][0],mb):null;
-      let chg='';if(c&&prev&&prev[3]&&u!=='%'){const r=(c[3]-prev[3])/Math.abs(prev[3])*100;chg=`<span class="chg">${r>=0?'+':''}${r.toFixed(1)}% عن ${esc(P[pi-1][1])}</span>`;}
-      else if(c&&prev&&u==='%'){const d=c[3]-prev[3];chg=`<span class="chg">${d>=0?'+':''}${d.toFixed(2)} نقطة عن ${esc(P[pi-1][1])}</span>`;}
-      const others=B.filter(b=>b!==mb).map(b=>[b,val(i,pk,b)]).filter(x=>x[1]).slice(0,9);
-      const tot=c?c[3]:null;
-      $('#hd').innerHTML=c?`<div class="v">${esc(fmt(c[3]))}${u?`<small>${esc(u)}</small>`:''}</div><div class="p">${esc(mb)} · ${esc(pl)}${chg}</div>`:'<div class="p">لا قيمة لهذه الفترة</div>';
-      $('#pt').innerHTML=others.map(([b,x])=>`<div class="part"><div>${esc(b)}</div><b>${esc(fmt(x[3]))}${tot&&u===''&&!/·/.test(b)&&x[3]<=tot?` <small>(${(x[3]/tot*100).toFixed(1)}%)</small>`:''}</b></div>`).join('');
-      $('#pk').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===pi));
-      if(c){$('#srcl').innerHTML=srcLine(i,c,ver);}
-      copyMain=`${i.name}${mb!=='الجملة'?' ('+mb+')':''}، ${pl}: ${fmt(c?c[3]:'')}${u?' '+u:''}\nالمصدر: ${pub(i)}، ${tlabel(i)}، ${c?where(c[4]):''} — ${ver[0]}\n${c?link(i,c):''}`;
-    };
-    h+=`<div class="pick" id="pk" role="group" aria-label="الفترة">${P.length>1?P.map(([k,l])=>`<button type="button">${esc(l)}</button>`).join(''):''}</div><div class="head" id="hd"></div><div class="parts" id="pt"></div>`;
-    if(P.length>1){
-      const ser=P.map(([k,l])=>[l,val(i,k,mb)]).filter(x=>x[1]);const mx=Math.max(...ser.map(x=>Math.abs(x[1][3])))||1;
-      h+=`<div class="trend"><h3>الاتجاه: ${esc(mb)}</h3>${ser.map(([l,c])=>`<div class="tr"><span>${esc(l)}</span><i class="${c[3]<0?'neg':''}" style="width:${(Math.abs(c[3])/mx*100).toFixed(1)}%"></i><b>${esc(fmt(c[3]))}</b></div>`).join('')}</div>`;
-    }
-    const cols=P.slice(-10);
-    h+=`<details class="full"><summary>الجدول الكامل (${B.length} تفصيل × ${cols.length} فترة)</summary><div class="scroll"><table><tr><th>التفصيل</th>${cols.map(p=>`<th>${esc(p[1])}</th>`).join('')}</tr>${B.map(b=>`<tr><td>${esc(b)}</td>${cols.map(p=>{const c=val(i,p[0],b);return `<td class="n">${c?esc(fmt(c[3])):''}</td>`;}).join('')}</tr>`).join('')}</table></div></details>`;
-    tsv=['التفصيل\t'+cols.map(p=>p[1]).join('\t')].concat(B.map(b=>b+'\t'+cols.map(p=>{const c=val(i,p[0],b);return c?c[3]:'';}).join('\t'))).join('\n');
-    h+=`<div class="src" id="srcl"></div>`;
-    h+=noteAndRest(i,ver);
-    V.innerHTML=h;
-    $('#pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;pi=[...$('#pk').children].indexOf(b);draw();};
-    draw();
-  }else{
-    h+=`<div class="raw"><p>هذا المؤشر يُعرض كما في الجدول المطبوع، لأن أعمدته لم تُفرز آلياً إلى فترات وتفصيلات.</p><div class="scroll"><table><tr><th>العمود</th><th>القيمة</th></tr>${i.cells.map(c=>`<tr><td>${esc(c[5]||c[2])}${c[0]?' · '+esc(c[1]):''}</td><td class="n">${esc(fmt(c[3]))}</td></tr>`).join('')}</table></div></div>`;
-    tsv='العمود\tالقيمة\n'+i.cells.map(c=>(c[5]||c[2])+(c[0]?' · '+c[1]:'')+'\t'+c[3]).join('\n');
-    copyMain=`${i.name}\n`+i.cells.slice(0,8).map(c=>`• ${c[5]||c[2]}: ${fmt(c[3])}`).join('\n')+`\nالمصدر: ${pub(i)}، ${tlabel(i)}، ${where(i.cells[0][4])} — ${ver[0]}\n${link(i,i.cells[0])}`;
-    h+=`<div class="src">${srcLine(i,i.cells[0],ver)}</div>`+noteAndRest(i,ver);
-    V.innerHTML=h;
-  }
-  const head=`${i.name}\n${pub(i)}، ${tlabel(i)}\n`;
-  $('#acts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;
-    if(k==='num')copy(copyMain,'نُسخ الرقم مع مصدره');
-    if(k==='xls')copy(head+tsv+`\n\nالمصدر: ${pub(i)}، ${tlabel(i)}، ${where(i.cells[0][4])} — ${ver[0]}\n${link(i,i.cells[0])}`,'نُسخ الجدول — الصقه في Excel');
-    if(k==='lnk')copy(BASE+'#i'+i.id,'نُسخ رابط المؤشر');
-    if(k==='src')copy(`${pub(i)}، ${tlabel(i)}، ${where(i.cells[0][4])}\n${link(i,i.cells[0])}`,'نُسخ المصدر');};
-  $('#rel')&&($('#rel').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.id,[]);});
-  if(window.innerWidth<860)V.scrollIntoView({behavior:'smooth',block:'start'});
+/* ---------- صفحة المؤشر ---------- */
+async function show(r){
+  const a=ansOf(r);
+  const q=D.quick.flatMap(q=>[q.now,q.year].filter(Boolean).map(x=>quickAns(q,x))).find(x=>x.r.id===r.id&&!/عمانيون|وافدون/.test(x.b));
+  const best=q||(a.s.length?a:null);
+  M._top=best;M._yr=0;M._row=r;M._det=null;
+  const head=best?card(best,0,0):`<section class="ans"><h2>${esc(title(r))}</h2><p class="ctx">${esc(ctx(r))}</p><p class="per">لهذا المؤشر أكثر من رقم في الفترة نفسها، وهي في الجدول أدناه.</p><p class="from" id="from"></p><div class="act"><button type="button" class="main" data-c="tab">نسخ الجدول</button><button type="button" data-c="lnk">مشاركة</button></div></section>`;
+  M.innerHTML=`<button type="button" class="back" data-back>→ رجوع</button>${head}<div id="det" class="page"><p class="lbl">جارٍ تحميل التفاصيل…</p></div>`;
+  scrollTo(0,0);
+  let d;try{d=await detail(r.id);}catch(e){if(M._row===r)$('#det').innerHTML='<p>تعذّر تحميل التفاصيل. تحقق من الاتصال ثم أعد فتح المؤشر.</p>';return;}
+  if(M._row!==r||!$('#det'))return;M._det=d;
+  if(!best&&d.c[0])$('#from').innerHTML=`المصدر: <a href="${esc(link(r,d.c[0][4],d.url))}" target="_blank" rel="noopener">${esc(cite(r,d.c[0][4]))}</a>`;
+  let h='';
+  if(best&&best.s.length>2){const s=[];for(let i=0;i<best.s.length;i+=2)s.push([best.s[i],best.s[i+1]]);const mx=Math.max(...s.map(x=>Math.abs(x[1])))||1;
+    h+=`<h2>عبر الفترات</h2>${s.map(([k,v])=>`<div class="tr"><span>${esc(per(best.t,k))}</span><i class="${v<0?'neg':''}" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%"></i><b class="ltr">${esc(fmt(v))}</b></div>`).join('')}`;}
+  if(best){const k=best.s[0],parts=d.c.filter(c=>c[0]===k&&c[6]===best.t&&c[2]&&c[2]!==best.b&&c[3]!==best.s[1]&&!/نسبة|النسبة/.test(c[2]));
+    if(parts.length&&parts.length<13)h+=`<h2>التفصيل، ${esc(per(best.t,k))}</h2>${parts.map(c=>`<div class="tr two"><span>${esc(c[2])}</span><b class="ltr">${esc(fmt(c[3]))}</b></div>`).join('')}`;}
+  if(r.T[4])h+=`<p class="note">ملاحظة على المصدر: ${esc(r.T[4])}</p>`;
+  h+=`<h2>${best?'المزيد':'الجدول'}</h2><details${best?'':' open'}><summary>كل الأرقام كما في المصدر (${d.c.length})</summary><div class="scroll">${tbl(d)}</div></details>`;
+  const rel=d.rel.map(row).filter(Boolean).filter(x=>x.dup>=0||!generic.test(x.name));
+  if(rel.length)h+=`<details><summary>البند نفسه في جداول أخرى (${rel.length})</summary><div class="rows">${rel.map(x=>line(ansOf(x),0)).join('')}</div></details>`;
+  if(S(r).sum)h+=`<p style="margin-top:14px"><a href="#book-${esc(S(r).id)}"><b>ملخص كتاب ${esc(S(r).short)}</b></a></p>`;
+  h+=`<p class="from">درجة التحقق: ${esc(VER[r.T[3]]||VER.unchecked)}. <a href="#method">ماذا يعني ذلك؟</a></p>${best?'<div class="act"><button type="button" data-c="tab">نسخ الجدول إلى Excel</button></div>':''}`;
+  $('#det').innerHTML=h;
 }
-function srcLine(i,c,ver){return `<span>المصدر: ${esc(pub(i))}، ${esc(tlabel(i))}، ${esc(where(c[4]))}</span><span class="badge ${ver[1]}">${esc(ver[0])}</span><a href="${esc(link(i,c))}" target="_blank" rel="noopener">فتح الصفحة الرسمية</a>`;}
-function noteAndRest(i,ver){
-  let h=i.note?`<div class="note">ملاحظة على المصدر: ${esc(i.note)}</div>`:'';
-  h+=`<div class="acts" id="acts"><button type="button" data-a="num">نسخ الرقم مع المصدر</button><button type="button" data-a="xls">نسخ الجدول للإكسل</button><button type="button" data-a="lnk">نسخ رابط المؤشر</button><button type="button" data-a="src">نسخ المصدر فقط</button></div>`;
-  const rel=i.rel.map(j=>IND[j]).filter(Boolean);
-  if(rel.length)h+=`<div class="rel" id="rel"><h3>متوفر أيضاً في</h3>${rel.map(r=>`<button type="button" data-id="${r.id}"><b>${esc(SRC[r.src])}</b> <span>· ${esc(tlabel(r)).slice(0,80)}${r.years.length?' · '+r.years[0]+(r.years[1]!==r.years[0]?'–'+r.years[1]:''):''}</span></button>`).join('')}</div>`;
-  return h+'</article>';
-}
-async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?msg:'تعذّر النسخ تلقائياً');}}
+const cell=c=>[c[0]?(c[6]==='c'&&!/–/.test(c[1])?'حتى نهاية '+c[1]:c[1]):'',c[2]||(c[0]?'':c[5])||'الإجمالي'];
+const tbl=d=>`<table><tr><th>الفترة</th><th>التفصيل</th><th class="n">القيمة</th></tr>${d.c.map(c=>{const [p,l]=cell(c);return `<tr><td>${esc(p||'—')}</td><td>${esc(l)}</td><td class="n"><span class="ltr">${esc(fmt(c[3]))}</span></td></tr>`;}).join('')}</table>`;
 
-function basis(){
-  const s=CAT.stats,y=CAT.yb;
-  $('#figs').innerHTML=[[s.indicators.toLocaleString('en'),'مؤشراً قابلاً للبحث'],[s.cells.toLocaleString('en'),'رقماً بمصدره'],[y.validated,'جدولاً اجتاز كل الفحوص'],[y.passed.toLocaleString('en'),'فحصاً حسابياً ناجحاً من '+y.checks.toLocaleString('en')]].map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
-  const bars=[['اجتاز كل الفحوص',y.validated,'var(--ok)'],['اجتاز أغلب الفحوص',y.partial,'var(--gold)'],['لا توجد علاقة حسابية لفحصه',y.unchecked,'#7C87A3'],['يحتاج مراجعة',y.failed,'var(--maroon)']];
-  $('#bars').innerHTML=bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><i style="width:${Math.max(.4,100*b[1]/y.tables).toFixed(1)}%;background:${b[2]}"></i><b>${b[1]}</b></div>`).join('')+`<p class="fine">${y.pages} صفحة: ${y.tables} جدولاً مستخرجاً، و${y.image} صفحة صور بلا نص لم تُقرأ بعد.</p>`;
-  $('#issues').innerHTML=CAT.tables.filter(t=>t.note).map(t=>`<div class="issue"><b>${esc(t.id.replace('YB ','الكتاب السنوي – جدول '))}</b> (صفحة ${esc((t.pages||[]).join('، '))}): ${esc(t.note)}</div>`).join('');
-  const L=CAT.links.bulletin;$('#rp').textContent='عدد '+((L.prev_name||'').split('– ')[1]||'سابق');$('#rn').textContent='عدد '+((L.name||'').split('– ')[1]||'أحدث');
-  const MON=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  $('#revs tbody').innerHTML=CAT.revisions.map(r=>`<tr><td>${esc(r.table)}</td><td>${esc(r.item_ar||r.item_en)}</td><td>${esc((r.month?MON[r.month]:'الربع '+r.quarter)+' '+r.year)}</td><td class="n">${esc(fmt(r.oct_issue))}</td><td class="n">${esc(fmt(r.nov_issue))}</td></tr>`).join('');
-  $('#review').textContent=CAT.review.length?('في الكتاب السنوي، الصفحات التالية فيها أرقام لم تُقرأ تسمياتها آلياً، فلا تظهر في البحث: '+CAT.review.map(p=>p.replace('page ','')).join('، ')+'.'):'لا توجد.';
-  $('#fine').innerHTML=`المراجع: ${esc(CAT.links.bulletin.name)} (Excel) و${esc(CAT.links.yearbook.name)} (PDF)، من أرشيف «مستودع البيانات والتقارير». آخر بناء: ${esc(CAT.built)}. أداة مستقلة للرصد والتحليل؛ راجع الصفحة الرسمية قبل الاعتماد. <a href="https://ov2040.github.io/reports-hub/">لوحة المستودع</a>`;
+/* ---------- المصادر والمنهجية ---------- */
+async function page(p){
+  M.innerHTML='<p class="lbl">جارٍ التحميل…</p>';about??=await get('about.json');if(location.hash.slice(1)!==p)return;
+  const A=about,y=A.yb,n=x=>x.toLocaleString('en');
+  if(p.startsWith('book-')){const s=A.summaries[p.slice(5)],o=D.sources.find(x=>x.id===p.slice(5)),pg=k=>`<a href="${esc(o.link)}#page=${k}" target="_blank" rel="noopener">صفحة ${k}</a>`;
+    M.innerHTML=`<div class="page book"><button type="button" class="back" data-go="sources">→ المصادر</button><h1>${esc(o.name)}</h1><p class="lead">${esc(s.lead)}</p><div class="fx">${s.facts.map(f=>`<div><b class="ltr">${esc(f[0])}</b><span>${esc(f[1])}</span><small><span class="ltr">${esc(f[2].split(' ')[0])}</span> ${esc(f[2].split(' ').slice(1).join(' '))} · ${pg(f[3])}</small></div>`).join('')}</div>${s.sections.map(x=>`<h2>${esc(x[0])}</h2><ul>${x[1].map(y=>`<li>${esc(y[0])} ${pg(y[1])}</li>`).join('')}</ul>`).join('')}<h2>${esc(s.vision.title)}</h2><p>${esc(s.vision.text)} ${pg(s.vision.page)}</p><p class="note">${esc(s.vision.note)}</p><p class="from">${esc(s.caution)}</p></div>`;
+  }else if(p==='sources'){
+    const bul=D.sources.some(s=>s.id==='bul');
+    M.innerHTML=`<div class="page"><h1>المصادر</h1><p>الإجابات من هذه الملفات الرسمية فقط. آخر تحديث للبيانات: <span class="ltr">${esc(A.built)}</span>.</p><div style="margin-top:14px;border-top:1px solid var(--line)">${D.sources.map(s=>`<div class="src"><b>${esc(s.name)}</b><span>${n(s.n)} مؤشراً</span>${A.summaries[s.id]?`<a href="#book-${esc(s.id)}">ملخص الكتاب</a>`:''}<a href="${esc(s.link)}" target="_blank" rel="noopener">فتح الملف الرسمي</a></div>`).join('')}</div>
+    <h2>مكتبة الإصدارات</h2><p>البحث يشمل أيضاً عناوين ${n(A.library)} إصدار رصدها مستودع البيانات والتقارير. تظهر تحت النتائج مع رابط الملف الرسمي.</p><h2>ملاحظات</h2>
+    ${bul?`<details><summary>أرقام عدّلها المركز بين آخر عددين (${A.revisions.length})</summary><div class="scroll"><table><tr><th>البند</th><th>الفترة</th><th class="n">السابق</th><th class="n">الأحدث</th></tr>${A.revisions.map(r=>`<tr><td>${esc(clean(r.item_ar||r.item_en||''))}</td><td>${esc((r.month?MON[r.month]:'الربع '+r.quarter)+' '+r.year)}</td><td class="n"><span class="ltr">${esc(fmt(r.oct_issue))}</span></td><td class="n"><span class="ltr">${esc(fmt(r.nov_issue))}</span></td></tr>`).join('')}</table></div></details>`:''}
+    <details><summary>ملاحظات على ملفات المصدر (${A.notes.length})</summary><div>${A.notes.map(t=>`<p style="margin-top:8px"><b>${esc(t.id.replace('YB ','الكتاب السنوي، جدول '))}:</b> ${esc(t.note)}</p>`).join('')}</div></details>
+    <details><summary>صفحات لم تُقرأ بعد</summary><div><p>${y.image} صفحة في الكتاب السنوي صور بلا نص.${A.review.length?` و${A.review.length} صفحة فيها أرقام بلا تسميات مقروءة: ${esc(A.review.map(x=>x.replace('page ','')).join('، '))}.`:''}</p></div></details></div>`;
+  }else M.innerHTML=`<div class="page"><h1>المنهجية</h1><p>كل رقم منقول من ملف رسمي ومحفوظ مع مكانه فيه. لا يُولَّد أي رقم، ولا يُستخدم الذكاء الاصطناعي في الإجابة. ملخصات الكتب وحدها أُعدت بمساعدته، ومع كل معلومة فيها صفحتها.</p>
+    <h2>كيف تظهر الإجابة</h2><ul><li>يظهر رقم مباشر فقط عندما يكون محدداً بوضوح في المصدر. غير ذلك يُعرض الجدول كما هو.</li><li>نسبة التغير محسوبة بين الفترتين المذكورتين بجانبها.</li><li>عند كتابة سنة، تُقدَّم الأرقام السنوية على الشهرية.</li><li>كل رقم يبقى منسوباً إلى مصدره.</li></ul>
+    <h2>المكرر</h2><p>لا يُحذف أي رقم. المكرر يُخفى من النتائج فقط:</p><ul><li>${n(A.cleaning.series_joined)} مؤشراً مقسوماً على صفحتين في الكتاب يُعرض سلسلة واحدة.</li><li>${n(A.cleaning.repeat_inds)} بنداً مطبوعاً في أكثر من جدول يظهر مرة واحدة. افتحه لتجد نسخه تحت «البند نفسه في جداول أخرى».</li></ul>
+    <h2>درجات التحقق</h2><ul><li><b>مقروء من ملف Excel الرسمي:</b> من خلية الملف مباشرة.</li><li><b>متحقق حسابياً:</b> اجتاز الجدول كل الفحوص، مثل ذكور + إناث = الجملة.</li><li><b>متحقق جزئياً:</b> اجتاز أغلبها.</li><li><b>غير مفحوص حسابياً:</b> لا توجد في الجدول علاقة حسابية تُفحص.</li><li><b>يحتاج مراجعة:</b> لم يجتز الفحص. ارجع إلى الملف الرسمي.</li></ul>
+    <h2>نتيجة فحص الكتاب السنوي</h2><p>نجح ${n(y.passed)} من ${n(y.checks)} فحصاً حسابياً، في ${y.tables} جدولاً:</p><div style="margin-top:8px">${[['متحقق حسابياً',y.validated],['متحقق جزئياً',y.partial],['غير مفحوص',y.unchecked],['يحتاج مراجعة',y.failed]].map(b=>`<div class="tr"><span>${b[0]}</span><i style="width:${(100*b[1]/y.unchecked).toFixed(1)}%"></i><b>${b[1]}</b></div>`).join('')}</div>
+    <p class="from">راجع الملف الرسمي قبل الاعتماد على أي رقم في وثيقة رسمية.</p></div>`;
+  scrollTo(0,0);
 }
-load().catch(()=>{$('#list').innerHTML='<p class="empty">تعذّر تحميل المؤشرات.</p>';});
+
+/* ---------- التنقل ---------- */
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
+  const bk=h.startsWith('book-')&&D.sources.some(s=>'book-'+s.id===h&&s.sum),pg=h==='sources'||h==='method'||bk,old=h.match(/^i(\d+)$/),r=byKey.get(h)||(old&&row(+old[1]));
+  document.querySelectorAll('nav a').forEach(x=>x.dataset.p===(bk?'sources':pg?h:'')?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  $('#find').hidden=pg;M._row=null;
+  document.body.classList.toggle('home',!pg&&!r&&!Q.value.trim());
+  $('#clr').hidden=!Q.value;
+  if(pg)page(h).catch(fail);else if(r)show(r);else if(Q.value.trim())Promise.resolve(results()).catch(fail);else home();
+}
+const fail=()=>{M.innerHTML='<div class="none"><h2>تعذّر تحميل البيانات</h2><p>تحقق من الاتصال ثم حدّث الصفحة.</p></div>';};
+function go(){shown=12;if(location.hash){history.pushState(null,'',location.pathname+location.search);}route();}
+let tm;Q.addEventListener('input',()=>{clearTimeout(tm);$('#clr').hidden=!Q.value;tm=setTimeout(()=>D&&go(),140);});
+$('#f').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tm);if(D)go();Q.blur();});
+$('#clr').onclick=()=>{Q.value='';if(D)go();Q.focus();};
+$('#name').onclick=()=>{Q.value='';};
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(D)go();scrollTo(0,0);}));
+addEventListener('hashchange',()=>D&&route());addEventListener('popstate',()=>D&&!location.hash&&route());
+let moved=0;
+M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.k){moved++;M._y=scrollY;location.hash=d.k;}
+  else if(b.hasAttribute('data-back')){if(moved){moved--;history.back();}else go();}
+  else if(d.go)location.hash=d.go;
+  else if(d.s){src=d.s;shown=12;results();}
+  else if('more' in d){const y=scrollY;shown+=20;results();scrollTo(0,y);}
+  else if(d.c==='num')copy(copyText(M._top,Math.max(0,at(M._top,M._yr))),'نُسخ الرقم مع مصدره');
+  else if(d.c==='lnk')share(M._row);
+  else if(d.c==='tab'&&M._det){const r=M._row;copy(`${title(r)}${ctx(r)?' – '+ctx(r):''}\nالفترة\tالتفصيل\tالقيمة\n${M._det.c.map(c=>[...cell(c),c[3]].join('\t')).join('\n')}\nالمصدر: ${cite(r,M._det.c[0][4])}\n${link(r,M._det.c[0][4],M._det.url)}`,'نُسخ الجدول');}
+  else if(b.closest('.try')){Q.value=b.textContent;go();scrollTo(0,0);}
+});
+async function share(r){const url=HOME+'#'+r.k;if(navigator.share){try{await navigator.share({title:title(r),url});return;}catch(e){if(e.name==='AbortError')return;}}copy(url,'نُسخ الرابط');}
+async function copy(t,msg){let ok=true;try{await navigator.clipboard.writeText(t);}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy');}catch(_){ok=false;}x.remove();}
+  const o=$('#toast');o.textContent=ok?msg:'تعذّر النسخ';o.classList.add('on');clearTimeout(copy.t);copy.t=setTimeout(()=>o.classList.remove('on'),1800);}
+$('#name').textContent=NAME;
+start().catch(fail);
 }
 </script>
 </body>
