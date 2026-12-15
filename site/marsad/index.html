@@ -222,11 +222,13 @@ function search(p){
 }
 
 // بند له عدة أرقام في الفترة نفسها: الرقم الذي سُئل عنه إن حُدد، وإلا أهم الأرقام معاً
+const like=t=>SYN.filter(g=>g.some(x=>{const n=stem(norm(x));return n.startsWith(t)||t.startsWith(n);})).flat().map(x=>stem(norm(x))).filter(x=>x.length>2);
 function narrow(r,words){
   const ts=words.map(stem).filter(w=>w.length>1&&!norm(r.name).split(' ').some(n=>stem(n)===w));
-  const sc=r.m.l.map(x=>{const p=x[2].split(' ').map(stem);return ts.filter(t=>p.some(q=>q.startsWith(t))).length;}),mx=Math.max(...sc);
+  const sc=r.m.l.map(x=>{const p=x[2].split(' ').map(stem);return ts.filter(t=>p.some(q=>q.startsWith(t)||like(t).some(s=>q.startsWith(s)))).length;}),mx=Math.max(...sc);
   let l=r.m.l.filter((x,i)=>sc[i]===mx);
   if(mx&&l.length>1){const n=Math.min(...l.map(x=>x[2].split(' ').length)),s=l.filter(x=>x[2].split(' ').length===n);if(s.length===1)l=s;}
+  const all=x=>/اجمالي|جمله|مجموع/.test(x[2])?0:1;l=[...l].sort((a,b)=>all(a)-all(b));
   return {l,hit:mx>0};
 }
 function ansM(r,words){const n=narrow(r,words);return n.l.length===1?{...ansOf(r),t:r.m.t,s:[r.m.k,n.l[0][1]],w:r.m.w,b:n.l[0][0]}:null;}
@@ -349,6 +351,7 @@ function route(){
   let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
   const bk=h.startsWith('book-')&&D.sources.some(s=>'book-'+s.id===h&&s.sum),pg=h==='sources'||h==='method'||bk,sc=h.match(/^s-(\d+)$/),old=h.match(/^i(\d+)$/),r=byKey.get(h)||(old&&row(+old[1]));
   document.querySelectorAll('nav a').forEach(x=>x.dataset.p===(bk?'sources':pg?h:'')?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  if(sc)Q.value='';
   $('#find').hidden=pg;M._row=null;
   document.body.classList.toggle('home',!pg&&!r&&!sc&&!Q.value.trim());
   $('#clr').hidden=!Q.value;
