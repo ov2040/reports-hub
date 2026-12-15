@@ -4,3 +4,9 @@ __pycache__/
 _site/
 data/*.tmp
 marsad/work/
+# تُبنى عند النشر من catalog.json
+site/marsad/index.json
+site/marsad/numbers.json
+site/marsad/about.json
+site/marsad/library.json
+site/marsad/d/
