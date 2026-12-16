@@ -1,4 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-09T17:05:46Z</updated><entry><title>[بيانات SDMX: فترة جديدة] التبادل التجاري حسب الدول</title><link href="https://github.com/ov2040/reports-hub/issues/22"/><id>nsdp-DirectionofTrade:2026-12-09T17:05:46Z:None:nsdp_new_period</id><updated>2026-12-09T17:05:46Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar"><title>مستودع البيانات والتقارير — التنبيهات</title><link href="https://ov2040.github.io/reports-hub/"/><id>https://ov2040.github.io/reports-hub/feed.xml</id><updated>2026-12-16T14:40:22Z</updated><entry><title>[إصدار جديد] تقرير التضخم لأسعار المستهلكين :نوفمبر 2026</title><link href="https://github.com/ov2040/reports-hub/issues/28"/><id>ncsi-pub-1988:2026-12-16T14:40:22Z:all:new</id><updated>2026-12-16T14:40:22Z</updated><content type="text">**إصدار جديد**
+
+- العنوان: تقرير التضخم لأسعار المستهلكين :نوفمبر 2026
+- Title: Consumer Price Inflation Reportr :November 2026
+- الملف: كل الملفات
+- وقت الرفع لدى المركز (UTC): 2026-12-15T08:47:15Z
+- الرابط: https://api.ncsi.gov.om/uploads/pdfs/consumer_price_inflation_reportr__november_2026_1797324435.pdf
+
+اللوحة: https://ov2040.github.io/reports-hub/
+
+_أُنشئ تلقائياً بواسطة مستودع البيانات والتقارير._</content></entry><entry><title>[بيانات SDMX: فترة جديدة] التبادل التجاري حسب الدول</title><link href="https://github.com/ov2040/reports-hub/issues/22"/><id>nsdp-DirectionofTrade:2026-12-09T17:05:46Z:None:nsdp_new_period</id><updated>2026-12-09T17:05:46Z</updated><content type="text">**بيانات SDMX: فترة جديدة**
 
 - العنوان: التبادل التجاري حسب الدول
 - Title: Direction of Trade

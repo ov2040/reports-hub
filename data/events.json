@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T09:26:02Z",
+ "updated_at": "2026-12-16T14:43:03Z",
  "events": [
   {
    "at": "2026-11-15T17:16:06Z",
@@ -291,6 +291,19 @@
     "to": "2026-09"
    },
    "issue_url": "https://github.com/ov2040/reports-hub/issues/22"
+  },
+  {
+   "at": "2026-12-16T14:40:22Z",
+   "type": "new",
+   "id": "ncsi-pub-1988",
+   "slot": "all",
+   "version": 1,
+   "title_ar": "تقرير التضخم لأسعار المستهلكين :نوفمبر 2026",
+   "title_en": "Consumer Price Inflation Reportr :November 2026",
+   "url": "https://api.ncsi.gov.om/uploads/pdfs/consumer_price_inflation_reportr__november_2026_1797324435.pdf",
+   "uploaded": "2026-12-15T08:47:15Z",
+   "previous": null,
+   "issue_url": "https://github.com/ov2040/reports-hub/issues/28"
   }
  ]
 }
