@@ -1,7 +1,7 @@
 {
  "endpoints": [],
  "last_discovery": {
-  "at": "2026-12-19T05:47:08Z",
+  "at": "2026-12-19T14:44:39Z",
   "responses": [
    {
     "url": "https://api.ncsi.gov.om/V1/publications/list",
@@ -180,6 +180,13 @@
     }
    },
    {
+    "url": "https://www.ncsi.gov.om/_next/data/G_7uO2uZfya9RY5W4SWSi/ar/events.json",
+    "method": "GET",
+    "post_data": "",
+    "records": 0,
+    "top_keys": []
+   },
+   {
     "url": "https://www.ncsi.gov.om/_next/data/G_7uO2uZfya9RY5W4SWSi/ar/event-details/34.json?id=34",
     "method": "GET",
     "post_data": "",
@@ -188,13 +195,6 @@
    },
    {
     "url": "https://www.ncsi.gov.om/_next/data/G_7uO2uZfya9RY5W4SWSi/ar/event-details/35.json?id=35",
-    "method": "GET",
-    "post_data": "",
-    "records": 0,
-    "top_keys": []
-   },
-   {
-    "url": "https://www.ncsi.gov.om/_next/data/G_7uO2uZfya9RY5W4SWSi/ar/events.json",
     "method": "GET",
     "post_data": "",
     "records": 0,
